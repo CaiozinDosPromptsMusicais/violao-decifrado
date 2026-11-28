@@ -182,9 +182,9 @@ details.sec>summary{font-size:18px;padding:12px 16px;border-radius:16px}
 #lp-quick .seg button.on{background:var(--amber,#ffa62b);color:var(--amber-ink,#1d1305)}
 :root{
   color-scheme:dark;
-  --bg:#111215; --paper:#1a1c21; --raise:#20232a; --ink:#ecebe6; --muted:#9b9ea8; --line:#2a2d35; --chip:#23262d; --faint:#666a75;
-  --root:#ff5a4e; --tone:#14a394; --scale:#17181c; --bead:#ece6da;
-  --amber:#ffa62b; --amber-ink:#1d1305;
+  --bg:#2b3039; --paper:#353b46; --raise:#3e4551; --ink:#f4f2ed; --muted:#c0c5cf; --line:#4b5262; --chip:#414856; --faint:#929aa9;
+  --root:#ff6b5e; --tone:#22c3ad; --tone-ink:#062420; --scale:#17181c; --bead:#ece6da;
+  --amber:#ffb53d; --amber-ink:#2a1700; --violet:#8f7dff; --violet-ink:#ffffff; --deep:#22262e;
   --wood:#4a2e1b; --wood2:#5b3a22; --fretwire:#b8a27f; --string:#e9dfcc;
   --shadow:none;
 }
@@ -196,10 +196,12 @@ h3{font-weight:600}
 a{color:var(--amber)}
 :focus-visible{outline-color:var(--amber)}
 /* topo */
-.hero{margin:0 -16px;padding:26px 20px 22px;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink)}
+.hero{margin:0 -16px;padding:26px 20px 22px;background:linear-gradient(115deg,rgba(143,125,255,.32),rgba(34,195,173,.22) 55%,rgba(255,181,61,.16));box-shadow:none;border-radius:0 0 18px 18px;border-bottom:3px solid var(--amber);color:var(--ink)}
 .hero .wm{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font:800 clamp(28px,5vw,40px)/1 Sora,sans-serif;letter-spacing:-.02em}
 .hero .pill{background:none;color:var(--amber);padding:0;margin-top:8px;border-radius:0;font:700 12px Manrope,sans-serif;letter-spacing:.34em}
-.hero p{color:var(--muted)}
+.hero p{color:#dfe2e8}
+h2{color:var(--ink)}
+h2::after{content:'';display:block;width:44px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--violet),var(--tone))}
 /* abas */
 .tabs{background:var(--bg);border-bottom:1px solid var(--line)}
 .tab{background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:10px;transition:background .15s,color .15s}
@@ -208,7 +210,7 @@ a{color:var(--amber)}
 .tab.gl{border-color:transparent;color:var(--muted)}
 /* superfícies */
 .card,.boardbox,.fm,.gli,.deg,details.sec>summary{background:var(--paper);border:1px solid var(--line);box-shadow:none}
-.card,.boardbox{border-radius:14px}
+.card,.boardbox{border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 details.sec>summary{border-radius:12px}
 details.sec>summary:hover{background:var(--raise)}
 .tens,.card .tens{background:var(--chip);color:var(--ink)}
@@ -218,24 +220,24 @@ details.sec>summary:hover{background:var(--raise)}
 table{background:var(--paper)}
 th{background:var(--chip);color:var(--muted)}
 th,td{border-bottom-color:var(--line)}
-pre.tab{background:#0b0c0e;color:#e9dfcc;border:1px solid var(--line)}
+pre.tab{background:var(--deep);color:#e9dfcc;border:1px solid var(--line)}
 /* botões e controles */
 .chipb{background:var(--chip);border-color:var(--line);color:var(--ink);border-radius:10px}
-.chipb:hover{border-color:#3b3f4a}
-.chipb.on,.chipb.tg.on{background:var(--tone);border-color:var(--tone);color:#fff;box-shadow:none}
+.chipb:hover{border-color:#6a7284}
+.chipb.on,.chipb.tg.on{background:var(--tone);border-color:var(--tone);color:var(--tone-ink);box-shadow:none}
 .play{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);border-radius:10px}
 .play:hover{filter:brightness(1.08)}
 .play.playing{background:var(--root);border-color:var(--root);color:#fff}
 .seg{background:var(--paper);border-color:var(--line);border-radius:10px}
 .seg button{color:var(--muted)}
-.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button.on{background:var(--violet);color:var(--violet-ink)}
 .viewbar,#dic-view{background:var(--chip)!important;border-radius:12px!important}
 .viewbar .chipb.on,#dic-view .chipb.on{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:none}
 select{background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:10px}
 input[type=range]{accent-color:var(--amber)}
-h3 .n{background:transparent;color:var(--amber);border:1.5px solid var(--amber)}
+h3 .n{background:var(--violet);color:#fff;border:0}
 .glsearch{background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:12px}.glsearch:focus{border-color:var(--amber)}
-.stepgrid .st{background:var(--paper)}.stepgrid .st.bt{border-color:#4a4e59}
+.stepgrid .st{background:var(--paper)}.stepgrid .st.bt{border-color:#6a7284}
 .metdots i{background:var(--chip);border-color:var(--line)}
 .seqbox{border-color:var(--line)}.seqbox .sq{background:var(--chip)}
 .fm .c a{background:var(--chip);color:var(--ink)}
@@ -2896,7 +2898,7 @@ const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'], FL=['
 const SOLF=['Dó','Dó♯ · Ré♭','Ré','Ré♯ · Mi♭','Mi','Fá','Fá♯ · Sol♭','Sol','Sol♯ · Lá♭','Lá','Lá♯ · Si♭','Si'];
 const NATS=[0,2,4,5,7,9,11], both=i=>NATS.includes(i)?SH[i]:SH[i]+'/'+FL[i];
 const nt=(m,t,ch)=>{const [s,f]=sfNear(m,5); pluck(m,t,{vol:0.38,dur:1.5,ch,si:s,f});};
-document.getElementById('f-notes').innerHTML=SH.map((n,i)=>{const nat=NATS.includes(i); return `<button class='chipb' data-fnote='${i}' style='min-width:62px;text-align:center;${nat?'':'background:#0b0c0e;color:var(--muted);border-color:var(--line)'}'><b>${both(i)}</b><br><small style='font-weight:500'>${SOLF[i]}</small></button>`;}).join('');
+document.getElementById('f-notes').innerHTML=SH.map((n,i)=>{const nat=NATS.includes(i); return `<button class='chipb' data-fnote='${i}' style='min-width:62px;text-align:center;${nat?'':'background:var(--deep);color:var(--muted);border-color:var(--line)'}'><b>${both(i)}</b><br><small style='font-weight:500'>${SOLF[i]}</small></button>`;}).join('');
 function playSeq(ms,b){if(!toggleBtn(b)) return; playList(ms.map((m,k)=>({t:k*0.3,fn:t=>nt(m,t,'sq')})),1.4);}
 
 /* braço: notas, achar nota, quiz */

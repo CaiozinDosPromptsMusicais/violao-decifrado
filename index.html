@@ -176,6 +176,10 @@ details.sec>summary{font-size:18px;padding:12px 16px;border-radius:16px}
 #gl-btn::before{content:'📖';font-size:21px}
 @media (max-width:520px){.hero{padding:14px 16px;gap:12px;border-radius:0 0 22px 22px}.hero svg{flex-basis:46px;width:46px;height:46px}.hero .wm{font-size:26px}.hero .pill{font-size:10px;margin-top:4px}.hero p{display:none}h2{font-size:24px}}
 /* ===== tema "palco noturno" ===== */
+#lp-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,420px);margin:0 auto 4px}
+#lp-quick .seg{display:flex;width:100%;border-radius:12px}
+#lp-quick .seg button{flex:1;min-height:46px;font:700 15px Manrope,system-ui,sans-serif;padding:6px 8px;touch-action:manipulation}
+#lp-quick .seg button.on{background:var(--amber,#ffa62b);color:var(--amber-ink,#1d1305)}
 :root{
   color-scheme:dark;
   --bg:#111215; --paper:#1a1c21; --raise:#20232a; --ink:#ecebe6; --muted:#9b9ea8; --line:#2a2d35; --chip:#23262d; --faint:#666a75;
@@ -1922,6 +1926,10 @@ function renderLooper(){
      <div style="flex:1;min-width:0"><div id="lp-name" style="font:800 30px Sora,sans-serif;line-height:1.1"></div><div id="lp-fn" class="hint"></div>
        <div style="display:flex;gap:5px;margin-top:8px" id="lp-beats">${Array.from({length:bpb},()=>`<span style="flex:1;height:9px;border-radius:5px;background:var(--paper)"></span>`).join('')}</div></div></div>
    <div id="lp-st" class="hint" style="margin:8px 2px;font-weight:700;min-height:1.4em"></div>
+   <div id="lp-quick">
+     <div class="seg" id="lp-kind" title="Tecla M troca maior/menor"><button data-lk="0" class="${k===0?'on':''}">Maior</button><button data-lk="1" class="${k===1?'on':''}">Menor</button></div>
+     <div class="seg" id="lp-form" title="Tecla T troca tríade/tétrade"><button data-f="tri" class="${LP.form==='tri'?'on':''}">Tríades</button><button data-f="tet" class="${LP.form==='tet'?'on':''}">Tétrades</button></div>
+   </div>
    <div id="lp-pads" style="position:relative;width:min(100%,360px);aspect-ratio:1;margin:6px auto 0">
      <div style="position:absolute;inset:13%;border-radius:50%;border:2px dashed var(--chip)"></div>
      <div style="position:absolute;inset:31%;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none"><div id="lp-cname" style="font:800 clamp(22px,7vw,30px) Sora,sans-serif;line-height:1"></div><div id="lp-crn" class="hint" style="font-size:13px;margin-top:2px"></div></div>
@@ -1939,13 +1947,12 @@ function renderLooper(){
      <div class="controls"><span class="hint">Batida</span><select id="lp-rhy" class="chipb" style="flex:1 1 200px;min-width:0">${LRHY.map((r,i)=>`<option value="${i}" ${i===LP.rhy?'selected':''}>${i?r.n+' ('+r.sig+')':'🎹 '+r.n}</option>`).join('')}</select><button class="chipb tg ${LP.clk?'on':''}" id="lp-clk">⏱ Metrônomo</button></div>
      <div class="controls" style="margin-top:8px"><span class="hint">Timbre</span><div class="seg" id="lp-tim"><button data-tm="pn" class="${LP.tim==='pn'?'on':''}">🎹 Piano</button><button data-tm="ep" class="${LP.tim==='ep'?'on':''}">🎹 Piano elétrico</button></div></div>
      <label class="hint" style="display:flex;align-items:center;gap:10px;margin-top:8px">Andamento <input type="range" id="lp-r" min="40" max="220" value="${LP.bpm}" style="flex:1"> <input type="number" id="lp-v" min="40" max="220" value="${LP.bpm}" inputmode="numeric" style="width:64px;font:800 20px Sora,sans-serif;text-align:center;border:2px solid var(--chip);border-radius:10px;padding:4px;background:var(--paper);color:var(--ink)"> bpm</label>
-     <div class="controls" style="margin-top:8px"><span class="hint">Acordes</span><div class="seg" id="lp-kind"><button data-lk="0" class="${k===0?'on':''}">Campo maior</button><button data-lk="1" class="${k===1?'on':''}">Campo menor</button></div><div class="seg" id="lp-form"><button data-f="tri" class="${LP.form==='tri'?'on':''}">Tríades</button><button data-f="tet" class="${LP.form==='tet'?'on':''}">Tétrades</button></div></div>
-     <div class="hint" style="font-size:13px;margin-top:6px">Campo de <b>${F.rn} ${k?'menor':'maior'}</b>, puxado do acorde escolhido lá em cima. Se trocar o acorde lá, o loop é transposto junto.</div></div>`;
+     <div class="hint" style="font-size:13px;margin-top:8px">Campo de <b>${F.rn} ${k?'menor':'maior'}</b>${LP.form==='tet'?' em tétrades':''}, puxado do acorde escolhido lá em cima. Se trocar o acorde lá, o loop é transposto junto. Os botões <b>Maior/Menor</b> e <b>Tríades/Tétrades</b> acima da roda trocam na hora, sem parar a música e sem apagar o loop.</div></div>`;
   if(pl){const P=PLAYERS['p-dic'], nb=document.getElementById('lp-play'); nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='■ Parar'; P.btn=nb;}
   lpPaint();
   el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>lpPad(+b.dataset.lp));
-  el.querySelectorAll('#lp-kind button').forEach(b=>b.onclick=()=>{const v=+b.dataset.lk; if(v===lpField().k) return; LP.kind=v; LP.loop=[];LP.useLoop=false;LP.startLoop=false; if(LP.rec!=='off'){LP.rec='off';LP.buf=[];} renderLooper();});
-  el.querySelectorAll('#lp-form button').forEach(b=>b.onclick=()=>{LP.form=b.dataset.f; renderLooper();});
+  el.querySelectorAll('#lp-kind button').forEach(b=>b.onclick=()=>lpSwitch({kind:+b.dataset.lk}));
+  el.querySelectorAll('#lp-form button').forEach(b=>b.onclick=()=>lpSwitch({form:b.dataset.f}));
   document.getElementById('lp-play').onclick=e=>lpPlay(e.currentTarget);
   document.getElementById('lp-rec').onclick=lpRec;
   const ul=document.getElementById('lp-useloop'); if(ul) ul.onclick=()=>{ if(LP.useLoop&&lpPlaying()){LP.useLoop=false;} else {LP.startLoop=true; if(!lpPlaying()) lpPlay(document.getElementById('lp-play'));} renderLooper();};
@@ -1957,6 +1964,20 @@ function renderLooper(){
   r.oninput=()=>{LP.bpm=+r.value; v.value=LP.bpm;};
   v.oninput=()=>{const n=+v.value; if(n>=40&&n<=220){LP.bpm=n; r.value=n;}};
   v.onchange=()=>{LP.bpm=Math.max(40,Math.min(220,Math.round(+v.value)||LP.bpm)); v.value=LP.bpm; r.value=LP.bpm;};
+}
+/* troca maior/menor ou tríade/tétrade no meio da música: não para, não apaga o loop (os graus continuam os mesmos) */
+function lpSwitch(o){
+  const cur=lpField().k, nk=o.kind!==undefined?o.kind:cur, nf=o.form||LP.form;
+  if(nk===cur&&nf===LP.form) return;
+  const n=computeField(dic.root,nk,nf,false).chords.length, fx=i=>i>=n?4:i;   /* o V emprestado do menor (H) vira o V do maior */
+  LP.kind=nk; LP.form=nf;
+  LP.cur=fx(LP.cur); if(LP.next!==null) LP.next=fx(LP.next);
+  LP.loop=LP.loop.map(fx); LP.buf=LP.buf.map(fx);
+  if(LP.lq){LP.lq.c0=fx(LP.lq.c0); LP.lq.ev.forEach(e=>e.c=fx(e.c));}
+  (LP.plog||[]).forEach(p=>{p.c=fx(p.c); p.prev=fx(p.prev);});
+  renderLooper();
+  if(lpPlaying()) lpCut(LP.cur);
+  else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[LP.cur],c.currentTime);}}
 }
 function lpBars(seq){const n=lpBeatsPerBar(), out=[]; for(let i=0;i<seq.length;i+=n){const names=[...new Set(seq.slice(i,i+n).map(x=>LP.F.chords[x]?LP.F.chords[x].name:'?'))]; out.push(names.join(' → '));} return out;}
 function lpDia(){const c=LP.F&&LP.F.chords[LP.cur], d=document.getElementById('lp-dia'); if(!d||!c) return;
@@ -3249,7 +3270,7 @@ try{render();}catch(e){console.error(e);}
     if(!document.getElementById('lp-kbhelp')){
       const pads=document.getElementById('lp-pads'); if(!pads) return;
       const k=s=>s.split(' ').map(x=>`<kbd>${x}</kbd>`).join('');
-      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9">⌨️ <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6 7')}.${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('Espaço')} tocar/parar · ${k('R')} gravar loop</div>`);
+      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9">⌨️ <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6 7')}.${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('Espaço')} tocar/parar · ${k('R')} gravar loop · ${k('M')} maior/menor · ${k('T')} tríades/tétrades</div>`);
     }
   }
   const _rl=renderLooper; renderLooper=function(){_rl.apply(this,arguments); badges();};
@@ -3272,6 +3293,10 @@ try{render();}catch(e){console.error(e);}
       lpPlay(document.getElementById('lp-play')); return; }
     if(e.repeat&&(code==='KeyR'||degreeOf(code)>=0)){e.preventDefault(); return;}
     if(code==='KeyR'){ const b=document.getElementById('lp-rec'); if(b&&!b.disabled){e.preventDefault(); lpRec();} return; }
+    if(code==='KeyM'||code==='KeyT'){ e.preventDefault(); if(e.repeat) return;
+      if(code==='KeyM') lpSwitch({kind:1-lpField().k}); else lpSwitch({form:LP.form==='tri'?'tet':'tri'});
+      const q=document.getElementById(code==='KeyM'?'lp-kind':'lp-form'); if(q&&q.animate) q.animate([{filter:'brightness(1.4)'},{filter:'none'}],{duration:260});
+      return; }
     const i=degreeOf(code); if(i<0) return;
     if(!LP.F||i>=LP.F.chords.length) return;   // H só existe no campo menor
     e.preventDefault();

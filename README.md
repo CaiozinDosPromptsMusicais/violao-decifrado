@@ -4,6 +4,8 @@ App web interativo para aprender teoria musical aplicada ao violão: acordes, es
 
 O projeto inteiro é **um único arquivo HTML**, sem frameworks e sem bibliotecas externas. Abre direto no navegador, sem instalação nem servidor.
 
+![Tela do Dicionário de acordes: Dó maior no braço do violão, com fundamental, notas do acorde e notas de passagem](docs/app.png)
+
 ## 🎯 O problema
 
 Material de teoria musical costuma separar a explicação do instrumento: o aluno lê sobre "campo harmônico" ou "modos gregos" e não sabe onde aquilo fica no braço nem como soa. O Violão Decifrado junta as duas coisas. Cada conceito vem com o desenho no violão e um botão para ouvir.

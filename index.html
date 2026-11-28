@@ -2977,7 +2977,8 @@ function plBuild(p,tn,pc,col,sc7,scale){
       if(s2){shape=s2; let bn=spellName(nm,r,tok.b,GDEG[tok.b]); if(/𝄪|𝄫/.test(bn)) bn=NAMES[(r+tok.b)%12]; bass='/'+bn;}}
     const tones=T[2].map(x=>(r+x)%12);
     const eq=/^(B♯|E♯|C♭|F♭)/.test(nm)?` (= ${NAMES[r]}${T[1]})`:'';
-    return {name:nm+T[1]+bass+eq,rn:plRN(tok,t),root:r,tones,shape,u:tok.u,out:scale?tones.some(x=>!scale.includes(x)):false};
+    const sp={}; T[2].forEach(x=>{let n=spellName(nm,r,x%12,GDEG[x%12]); if(/𝄪|𝄫/.test(n)) n=NAMES[(r+x)%12]; sp[(r+x)%12]=n;});
+    return {name:nm+T[1]+bass+eq,rn:plRN(tok,t),root:r,tones,sp,shape,u:tok.u,out:scale?tones.some(x=>!scale.includes(x)):false};
   });
 }
 window.VD_PL={PLIB,plBuild,plRN,plUpg,plSlash,SIMPLE,get PLS(){return PLS;}};
@@ -3015,13 +3016,15 @@ function plRender(key){
   const uniq=[]; C.forEach(x=>{if(!uniq.some(u=>u.name===x.name)) uniq.push(x);});
   const anyOut=C.some(x=>x.out), units=C.reduce((a,x)=>a+x.u,0);
   el.innerHTML=`<div class="hint">Progressões <b>${LIBNAME[c.lib]}</b> · <b>${c.label}</b>${key==='dic'?' (o acorde escolhido vira a tônica)':''}. ${L.length>1?L.length+' progressões, do básico ao avançado.':'1 progressão.'}${L[0].off!==undefined?` A ${c.label} entra no acorde de tensão (V7, SubV7 ou °7), por isso a progressão resolve em outro tom.`:''}</div>
-   ${key==='dic'?`<div class="controls" style="margin-top:8px"><div class="seg" id="pl-dic-kind"><button data-k="0" class="${c.k===0?'on':''}">Tom maior</button><button data-k="1" class="${c.k===1?'on':''}">Tom menor</button></div></div>`:''}
+   ${key==='dic'?`<div class="controls" style="margin-top:8px"><div class="seg" id="pl-dic-kind"><button data-tk="0" class="${c.k===0?'on':''}">Tom maior</button><button data-tk="1" class="${c.k===1?'on':''}">Tom menor</button></div></div>`:''}
    <div class="chips" style="margin-top:6px">${['Todas'].concat(LV).map((n,i)=>`<button class="chipb ${st.lvl===i-1?'on':''}" data-plv="${i-1}">${n}</button>`).join('')}</div>
    <div class="chips" style="max-height:290px;overflow-y:auto;padding:2px;border-bottom:1px solid var(--line)">${vis.map(([q,i])=>`<button class="chipb ${i===st.sel?'on':''}" data-pls="${i}" style="text-align:left"><b>${q.n}</b><br><small style="font-weight:500">${prev(q).map(x=>x.name).join(' – ')}</small></button>`).join('')||'<span class="hint">Nenhuma nesse nível.</span>'}</div>
    <div class="card" style="margin-top:10px;background:var(--bg)">
      <div class="top"><span class="name" style="font-size:20px">${p.n}</span><span class="tag">${LV[p.L]}</span></div>
      <div class="feel">${p.d}</div>
      <div id="pl-${key}-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0">${C.map((x,j)=>`<div data-plb="${j}" style="grid-column:span ${Math.min(4,x.u)};border:1.5px solid ${x.out?'#e0892b':'var(--line)'};border-radius:12px;padding:6px 4px;text-align:center;background:var(--paper)"><b style="display:block;font-size:15px;line-height:1.2">${x.name}</b><small style="color:var(--root);font-weight:700;font-size:11px">${x.rn}</small>${x.u>1?`<small style="display:block;color:var(--muted);font-size:10px">${x.u} compassos</small>`:''}</div>`).join('')}</div>
+     <div class="hint" style="margin:8px 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:var(--ink)">No braço, acompanhando a música</b><div class="seg" id="pl-${key}-bm"><button data-m="nota" class="${plBS(key).mode==='nota'?'on':''}">Notas</button><button data-m="grau" class="${plBS(key).mode==='grau'?'on':''}">Graus</button></div><span>Toque num acorde acima pra ver e ouvir.</span></div>
+     <div class="scroll"><svg id="board-pl${key}"></svg></div><div class="legend" id="leg-pl${key}"></div>
      <div class="hint">${units} compasso${units>1?'s':''} em loop${anyOut?' · <span style="color:#e0892b;font-weight:700">borda laranja</span> = acorde de fora do '+(key==='esc'?'campo da escala':'campo'):''}.</div>
      <div class="controls" style="margin-top:8px"><button class="play big" id="${plBtnId(key)}"><i class=lc-play></i> Tocar (loop)</button><button class="chipb tg ${st.mel?'on':''}" id="pl-${key}-mel"><i class=lc-music></i> Melodia</button><button class="chipb tg ${st.clk?'on':''}" id="pl-${key}-clk"><i class=lc-timer></i> Metrônomo</button></div>
      <div class="controls"><span class="hint">Cor</span><div class="seg" id="pl-${key}-col"><button data-c="0" class="${st.col===0?'on':''}">Tríades</button><button data-c="1" class="${st.col===1?'on':''}">Como escrito</button><button data-c="2" class="${st.col===2?'on':''}">Tétrades</button></div></div>
@@ -3034,7 +3037,7 @@ function plRender(key){
   const pick=i=>{st.sel=i; if(!st.usr){st.pat=PLIB[c.lib][i].r; st.bpm=RHY[st.pat].bpm;}};
   el.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{st.lvl=+b.dataset.plv; const f=PLIB[c.lib].findIndex(q=>st.lvl<0||q.L===st.lvl); if(st.lvl>=0&&PLIB[c.lib][st.sel].L!==st.lvl&&f>=0) pick(f); re();});
   el.querySelectorAll('[data-pls]').forEach(b=>b.onclick=()=>{pick(+b.dataset.pls); re();});
-  const kd=document.getElementById('pl-dic-kind'); if(kd) kd.querySelectorAll('button').forEach(b=>b.onclick=()=>{PLS.dic.kind=+b.dataset.k; const L2=PLIB[PLS.dic.kind?'min':'maj']; const f=L2.findIndex(q=>st.lvl<0||q.L===st.lvl); st.sel=Math.max(0,f); if(!st.usr){st.pat=L2[st.sel].r; st.bpm=RHY[st.pat].bpm;} re();});
+  const kd=key==='dic'&&el.querySelector('#pl-dic-kind'); if(kd) kd.querySelectorAll('button').forEach(b=>b.onclick=()=>{PLS.dic.kind=+b.dataset.tk; const L2=PLIB[PLS.dic.kind?'min':'maj']; const f=L2.findIndex(q=>st.lvl<0||q.L===st.lvl); st.sel=Math.max(0,f); if(!st.usr){st.pat=L2[st.sel].r; st.bpm=RHY[st.pat].bpm;} re();});
   document.getElementById(`pl-${key}-mel`).onclick=()=>{st.mel=!st.mel; re();};
   document.getElementById(`pl-${key}-clk`).onclick=e=>{st.clk=!st.clk; e.currentTarget.classList.toggle('on',st.clk);};
   el.querySelectorAll(`#pl-${key}-col button`).forEach(b=>b.onclick=()=>{st.col=+b.dataset.c; re();});
@@ -3042,16 +3045,31 @@ function plRender(key){
   document.getElementById(`pl-${key}-pat`).onchange=e=>{st.pat=+e.target.value; st.bpm=RHY[st.pat].bpm; st.usr=true; re();};
   const r=document.getElementById(`pl-${key}-bpm`); r.oninput=()=>{st.bpm=+r.value; document.getElementById(`pl-${key}-bpmv`).textContent=st.bpm;};
   el.querySelectorAll('[data-shape]').forEach(b=>b.onclick=e=>{e.stopPropagation(); strum(JSON.parse(b.dataset.shape));});
+  plBoardSet(key,R);
+  el.querySelectorAll(`#pl-${key}-bm button`).forEach(b=>b.onclick=()=>{plBS(key).mode=b.dataset.m; el.querySelectorAll(`#pl-${key}-bm button`).forEach(y=>y.classList.toggle('on',y===b)); renderBoard('pl'+key);});
+  el.querySelectorAll(`#pl-${key}-grid [data-plb]`).forEach(b=>{b.style.cursor='pointer'; b.onclick=()=>{const j=+b.dataset.plb; if(!plPlaying(key)){plHL(key,j); strum(R.C[j].shape);}};});
   const pb=document.getElementById(plBtnId(key));
   if(plPlaying(key)){const P=PLAYERS['p-'+key]; pb.dataset.lbl=P.btn.dataset.lbl; pb.classList.add('playing'); pb.innerHTML='<i class=lc-square></i> Parar'; P.btn=pb;}
   pb.onclick=e=>{const b=e.currentTarget; if(toggleBtn(b)) plStart(key);};
 }
-function plHL(key,j){document.querySelectorAll(`#pl-${key}-grid [data-plb]`).forEach(x=>{const on=+x.dataset.plb===j; x.style.background=on?'var(--root)':'var(--paper)'; x.style.color=on?'#fff':''; x.querySelectorAll('small').forEach((s,i)=>s.style.color=on?'#fff':(i?'var(--muted)':'var(--root)'));});}
+/* braço da progressão: escala da música + notas do acorde da vez */
+function plBS(key){return state['pl'+key]||(state['pl'+key]={mode:'nota',chord:null});}
+function plMel(R){const c=R.c, ko=R.p.off!==undefined?(c.pc+R.p.off)%12:null;
+  return {ko,mel:ko!==null?(R.p.km?[0,2,3,5,7,8,11]:MAJ).map(v=>(ko+v)%12):c.mel||c.scale||c.sc7||(c.lib==='blues'?[0,3,5,6,7,10].map(v=>(c.pc+v)%12):MAJ.map(v=>(c.pc+v)%12))};}
+function plBoardSet(key,R){
+  const {ko,mel}=plMel(R), c=R.c; let spell=null;
+  if(ko===null){ if(key==='campo') spell=DATA.campo.spell; else if(key==='esc') spell=window.ESC_SPELL;
+    else {spell={}; (c.k?NAT_MIN:MAJ).forEach((v,i)=>{let n=spellName(c.tn,c.pc,v,i); if(/𝄪|𝄫/.test(n)) n=NAMES[(c.pc+v)%12]; spell[(c.pc+v)%12]=n;});} }
+  DATA['pl'+key]={scale:mel,spell,chords:R.C.map(x=>Object.assign({},x,{borrowed:x.out})),frets:12};
+  const st=plBS(key); if(!plPlaying(key)||(st.chord!==null&&st.chord>=R.C.length)) st.chord=null;
+  renderBoard('pl'+key);
+}
+function plHL(key,j){if(document.getElementById('board-pl'+key)&&DATA['pl'+key]){const st=plBS(key), nc=j>=0?j:null; if(st.chord!==nc){st.chord=nc; renderBoard('pl'+key);}}
+document.querySelectorAll(`#pl-${key}-grid [data-plb]`).forEach(x=>{const on=+x.dataset.plb===j; x.style.background=on?'var(--root)':'var(--paper)'; x.style.color=on?'#fff':''; x.querySelectorAll('small').forEach((s,i)=>s.style.color=on?'#fff':(i?'var(--muted)':'var(--root)'));});}
 function plStart(key){
   const R=plChords(key); if(!R) return; const st=PLS[key], c=R.c, ex=[], map=[];
   R.C.forEach((x,j)=>{for(let k=0;k<x.u;k++){ex.push(x); map.push(j);}});
-  const ko=R.p.off!==undefined?(c.pc+R.p.off)%12:null;
-  const mel=ko!==null?(R.p.km?[0,2,3,5,7,8,11]:MAJ).map(v=>(ko+v)%12):c.mel||c.scale||c.sc7||(c.lib==='blues'?[0,3,5,6,7,10].map(v=>(c.pc+v)%12):MAJ.map(v=>(c.pc+v)%12));
+  const {ko,mel}=plMel(R);
   S_().what='· progressão';
   playSong({chords:ex,scale:mel,tonic:ko!==null?ko:c.pc,pat:RHY[st.pat],bpm:()=>st.bpm,loops:Infinity,melody:st.mel,seed:st.seed*5+st.sel,get click(){return st.clk;},onChord:k=>plHL(key,map[k])});
   S_().onStop=()=>plHL(key,-1);

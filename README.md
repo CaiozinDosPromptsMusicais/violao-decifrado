@@ -38,7 +38,8 @@ O conteúdo segue uma trilha de estudo em três níveis (🌱 iniciante, 🌿 in
 
 ## 🛠 Tecnologias
 
-- **HTML, CSS e JavaScript puro**: nenhum framework e nenhuma biblioteca externa. O único recurso de fora são as fontes do Google Fonts.
+- **HTML, CSS e JavaScript puro**: nenhum framework e nenhuma biblioteca de código. De fora vêm só fontes: Sora e Manrope (Google Fonts), a fonte do LaTeX (via KaTeX) para ♯ ♭ ♮ e a Noto Music para os outros símbolos de partitura.
+- **Ícones [Lucide](https://lucide.dev) e [Simple Icons](https://simpleicons.org)**, embutidos no próprio arquivo como máscaras CSS, sem emojis.
 - **Web Audio API**: todo o som (acordes, arpejos, batidas, metrônomo, melodias) é **sintetizado em tempo real** no navegador, sem nenhum arquivo de áudio.
 - **SVG gerado por código**: o braço do violão, os diagramas de acorde e o ciclo das quintas são desenhados dinamicamente conforme o tom e o tipo escolhidos.
 - **Captura de áudio pelo microfone** (`getUserMedia`) para detectar a altura das notas cantadas e estimar o tom.

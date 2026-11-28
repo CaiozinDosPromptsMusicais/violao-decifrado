@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Violão Decifrado · App (v4)</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 #vio-name{position:relative;display:inline-block}
 #vio-name[data-ext]{cursor:help;text-decoration:underline dotted rgba(122,106,90,.45);text-decoration-thickness:2px;text-underline-offset:6px}
-#vio-name[data-ext]::after{content:attr(data-ext);position:absolute;left:0;top:calc(100% + 8px);z-index:25;width:max-content;max-width:min(320px,80vw);padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--paper);font:600 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+#vio-name[data-ext]::after{content:attr(data-ext);position:absolute;left:0;top:calc(100% + 8px);z-index:25;width:max-content;max-width:min(320px,80vw);padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--paper);font:600 14px/1.35 Manrope,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
 #vio-name[data-ext]:hover::after,#vio-name[data-ext]:focus::after{opacity:1;visibility:visible;transform:none}
 #vio-board .cell{cursor:pointer}#vio-board .cell:hover rect{fill:rgba(255,255,255,.12)}#vio-board .oc{cursor:pointer}
 :root{
@@ -18,15 +18,15 @@
   --chip:#efe3d1;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
-h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 6px}
-h2{font-family:Fraunces,serif;font-weight:800;font-size:26px;margin:28px 0 8px}
-h3{font-family:Fraunces,serif;font-weight:600;font-size:19px;margin:22px 0 8px}
+h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 6px}
+h2{font-family:Sora,sans-serif;font-weight:800;font-size:26px;margin:28px 0 8px}
+h3{font-family:Sora,sans-serif;font-weight:600;font-size:19px;margin:22px 0 8px}
 p{margin:6px 0 10px}
 .sub{color:var(--muted);font-size:15px;max-width:680px}
 .tabs{display:flex;flex-wrap:nowrap;gap:6px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;overflow-x:auto}
-.tab{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;border-radius:999px;font:600 14px Inter;cursor:pointer;white-space:nowrap}
+.tab{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;border-radius:999px;font:600 14px Manrope;cursor:pointer;white-space:nowrap}
 .tab.on{background:var(--ink);color:var(--paper)}
 .panel{display:none}.panel.on{display:block}
 .formula{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -36,10 +36,10 @@ p{margin:6px 0 10px}
 .boardbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:transparent;padding:6px 12px;font:600 13px Inter;color:var(--muted);cursor:pointer}
+.seg button{border:0;background:transparent;padding:6px 12px;font:600 13px Manrope;color:var(--muted);cursor:pointer}
 .seg button.on{background:var(--ink);color:var(--paper)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
-.chipb{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 11px;font:600 13px Inter;cursor:pointer;color:var(--ink)}
+.chipb{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 11px;font:600 13px Manrope;cursor:pointer;color:var(--ink)}
 .chipb.on{background:var(--tone);color:#fff;border-color:var(--tone)}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 .scroll svg{display:block;min-width:700px;width:100%;height:auto}
@@ -50,7 +50,7 @@ p{margin:6px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card .name{font-family:Fraunces,serif;font-weight:800;font-size:24px}
+.card .name{font-family:Sora,sans-serif;font-weight:800;font-size:24px}
 .card .rn{font-weight:700;color:var(--root);font-size:14px}
 .card .notes{font-size:13px;color:var(--muted)}
 .card .feel{font-size:14px}
@@ -58,13 +58,13 @@ p{margin:6px 0 10px}
 .card .tens{font-size:13px;background:var(--chip);border-radius:8px;padding:6px 8px}
 .card .ex{font-size:13px;color:var(--wood);font-weight:600}
 .card .row{display:flex;gap:10px;align-items:center}
-.play{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px Inter;cursor:pointer;color:var(--ink);align-self:flex-start}
+.play{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px Manrope;cursor:pointer;color:var(--ink);align-self:flex-start}
 .play:active{background:var(--ink);color:var(--paper)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tone)}
 .note{background:#fff3df;border-left:4px solid #e0a43b;padding:10px 12px;border-radius:8px;font-size:14px;margin:12px 0}
 .feelmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
 .fm{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
-.fm b{font-family:Fraunces,serif;font-size:17px}
+.fm b{font-family:Sora,sans-serif;font-size:17px}
 .fm .c{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .fm .c a{background:var(--chip);border-radius:999px;padding:3px 9px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
@@ -82,7 +82,7 @@ circle.ring{fill:none;stroke:#ffd27a;stroke-width:3;animation:ringout .6s ease-o
 .stepgrid .st.cur{background:var(--root);border-color:var(--root);color:#fff}.stepgrid .st.cur small{color:#fff}
 .play.big{padding:8px 18px;font-size:15px}.play.playing{background:var(--root);border-color:var(--root);color:#fff}
 .chipb.tg.on{background:var(--tone);color:#fff;border-color:var(--tone)}
-.now{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.now .big{font:800 34px Fraunces,serif}.now .rn{color:var(--root);font-weight:700;font-size:14px}
+.now{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.now .big{font:800 34px Sora,sans-serif}.now .rn{color:var(--root);font-weight:700;font-size:14px}
 .metdots{display:flex;gap:10px;margin:12px 0}.metdots i{width:22px;height:22px;border-radius:50%;background:var(--chip);border:2px solid var(--line)}.metdots i.acc{border-color:var(--root)}.metdots i.cur{background:var(--tone);border-color:var(--tone)}.metdots i.acc.cur{background:var(--root)}
 pre.tab{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:#2b2118;color:#f3e7d3;border-radius:10px;padding:10px;overflow-x:auto;margin:8px 0}
 pre.tab .tc.cur{background:#d9482b;color:#fff;border-radius:3px}
@@ -92,14 +92,14 @@ details summary{cursor:pointer;margin:10px 0}
 .seqbox{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;margin:10px 0;padding:8px;border:1.5px dashed var(--line);border-radius:12px}
 .seqbox .sq{background:var(--chip);border-radius:10px;padding:4px 10px;text-align:center;min-width:58px}.seqbox .sq b{display:block;font-size:16px}.seqbox .sq small{color:var(--root);font-weight:700;font-size:11px;display:block}.seqbox .sq i{font-style:normal;font-size:11px;color:var(--muted)}
 .seqbox .sq.cur{background:var(--root);color:#fff}.seqbox .sq.cur small,.seqbox .sq.cur i{color:#fff}
-select{font:600 13px Inter;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+select{font:600 13px Manrope;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .play[disabled]{opacity:.4}
-details.sec{margin:14px 0}details.sec>summary{font:800 21px Fraunces,serif;cursor:pointer;list-style:none;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
-details.sec>summary::after{content:' ▾';color:var(--muted)}details.sec[open]>summary::after{content:' ▴'}details.sec>summary small{display:block;font:500 12px Inter;color:var(--muted)}
+details.sec{margin:14px 0}details.sec>summary{font:800 21px Sora,sans-serif;cursor:pointer;list-style:none;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+details.sec>summary::after{content:' ▾';color:var(--muted)}details.sec[open]>summary::after{content:' ▴'}details.sec>summary small{display:block;font:500 12px Manrope;color:var(--muted)}
 details.sec>summary::-webkit-details-marker,details.more>summary::-webkit-details-marker{display:none}
-details.more>summary{font:600 13px Inter;color:var(--tone);cursor:pointer;list-style:none}details.more>summary::after{content:' ▾'}details.more[open]>summary::after{content:' ▴'}
+details.more>summary{font:600 13px Manrope;color:var(--tone);cursor:pointer;list-style:none}details.more>summary::after{content:' ▾'}details.more[open]>summary::after{content:' ▴'}
 details.more>div{margin-top:6px}
-#gl-btn{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font:800 22px Fraunces,serif;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#gl-btn{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font:800 22px Sora,sans-serif;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
 #gl{position:fixed;inset:0;background:rgba(43,33,24,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}#gl[hidden]{display:none}
 .glin{background:var(--paper);width:100%;max-width:560px;max-height:75vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
 .glin dl{margin:8px 0}.glin dt{font-weight:700;margin-top:8px}.glin dd{margin:0;color:var(--muted);font-size:14px}
@@ -111,16 +111,16 @@ body{background:radial-gradient(1200px 500px at 50% -200px,#efe2cc,transparent),
 .wrap{padding-top:0}
 .hero{margin:0 -16px;padding:22px 20px 20px;background:radial-gradient(500px 260px at 85% 20%,rgba(217,72,43,.25),transparent),linear-gradient(160deg,#2b1c12,#1a110b);color:#f6ead6;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 30px rgba(26,17,11,.25)}
 .hero svg{flex:0 0 74px;width:74px;height:74px}
-.hero .wm{font:900 clamp(26px,6vw,40px)/1 Fraunces,serif;letter-spacing:.02em;background:linear-gradient(180deg,#f7dc9c,#d9a54a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .pill{display:inline-block;margin-top:6px;background:var(--root);color:#fff;font:800 12px Inter;letter-spacing:.28em;padding:4px 10px 4px 13px;border-radius:999px}
+.hero .wm{font:900 clamp(26px,6vw,40px)/1 Sora,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#f7dc9c,#d9a54a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .pill{display:inline-block;margin-top:6px;background:var(--root);color:#fff;font:800 12px Manrope;letter-spacing:.28em;padding:4px 10px 4px 13px;border-radius:999px}
 .hero p{margin:10px 0 0;color:#d9c8ae;font-size:14px;max-width:560px}
 .tabs{gap:6px;margin:14px -16px 8px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{border:1px solid var(--line);background:var(--paper);padding:9px 14px;font:600 14px Inter;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:all .15s}
+.tab{border:1px solid var(--line);background:var(--paper);padding:9px 14px;font:600 14px Manrope;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:all .15s}
 .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 4px 12px rgba(43,33,24,.25)}
 .tab.gl{border-color:var(--root);color:var(--root)}.tab.gl.on{background:var(--root);color:#fff;border-color:var(--root)}
 h2{margin-top:18px}
-h3 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--root);color:#fff;font:800 12px Inter;margin-right:8px;vertical-align:2px}
+h3 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--root);color:#fff;font:800 12px Manrope;margin-right:8px;vertical-align:2px}
 .card,.boardbox,.fm,details.sec>summary{box-shadow:var(--shadow);border-color:#eadfcd}
 .card{border-radius:18px}
 .chipb{padding:7px 13px;min-height:34px;transition:background .12s,transform .08s}
@@ -133,14 +133,14 @@ h3 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radiu
 details.sec>summary{transition:background .15s}details.sec>summary:hover{background:#fff}
 .lead{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid #eadfcd;border-radius:14px;padding:10px 12px;margin:8px 0 4px;font-size:14px;box-shadow:var(--shadow)}
 .lead b.i{flex:0 0 auto;font-size:18px;line-height:1.2}
-#gl-btn{width:auto;height:auto;padding:11px 16px;border-radius:999px;background:var(--root);font:700 14px Inter;display:flex;align-items:center;gap:6px}
-.glsearch{width:100%;font:500 16px Inter;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);margin:8px 0 12px;outline:none}.glsearch:focus{border-color:var(--root)}
+#gl-btn{width:auto;height:auto;padding:11px 16px;border-radius:999px;background:var(--root);font:700 14px Manrope;display:flex;align-items:center;gap:6px}
+.glsearch{width:100%;font:500 16px Manrope;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);margin:8px 0 12px;outline:none}.glsearch:focus{border-color:var(--root)}
 .gllist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .gli{background:var(--paper);border:1px solid #eadfcd;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
-.gli b{font:800 17px Fraunces,serif;display:block}.gli span{font-size:14px;color:var(--muted)}
-.gli small{display:inline-block;margin-top:6px;font:700 10px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--tone)}
+.gli b{font:800 17px Sora,sans-serif;display:block}.gli span{font-size:14px;color:var(--muted)}
+.gli small{display:inline-block;margin-top:6px;font:700 10px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--tone)}
 #gl-btn[hidden]{display:none}
-#np-btn{position:fixed;left:14px;bottom:14px;z-index:20;border:0;border-radius:999px;padding:11px 16px;background:var(--ink);color:var(--paper);font:700 14px Inter;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;gap:6px;animation:nppulse 1.6s ease-in-out infinite}
+#np-btn{position:fixed;left:14px;bottom:14px;z-index:20;border:0;border-radius:999px;padding:11px 16px;background:var(--ink);color:var(--paper);font:700 14px Manrope;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;gap:6px;animation:nppulse 1.6s ease-in-out infinite}
 #np-btn small{font-weight:500;opacity:.75}#np-btn[hidden]{display:none}
 @keyframes nppulse{50%{box-shadow:0 4px 22px rgba(217,72,43,.55)}}.foot{text-align:center;color:var(--faint);font-size:12px;margin-top:40px}
 @media (max-width:520px){.hero svg{flex-basis:58px;width:58px;height:58px}.hero{padding:18px 16px}.hero p .x{display:none}}
@@ -175,6 +175,74 @@ details.sec>summary{font-size:18px;padding:12px 16px;border-radius:16px}
 #gl-btn{font-size:0;padding:0;width:50px;height:50px;justify-content:center;gap:0}
 #gl-btn::before{content:'📖';font-size:21px}
 @media (max-width:520px){.hero{padding:14px 16px;gap:12px;border-radius:0 0 22px 22px}.hero svg{flex-basis:46px;width:46px;height:46px}.hero .wm{font-size:26px}.hero .pill{font-size:10px;margin-top:4px}.hero p{display:none}h2{font-size:24px}}
+/* ===== tema "palco noturno" ===== */
+:root{
+  color-scheme:dark;
+  --bg:#111215; --paper:#1a1c21; --raise:#20232a; --ink:#ecebe6; --muted:#9b9ea8; --line:#2a2d35; --chip:#23262d; --faint:#666a75;
+  --root:#ff5a4e; --tone:#14a394; --scale:#17181c; --bead:#ece6da;
+  --amber:#ffa62b; --amber-ink:#1d1305;
+  --wood:#4a2e1b; --wood2:#5b3a22; --fretwire:#b8a27f; --string:#e9dfcc;
+  --shadow:none;
+}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(255,166,43,.35)}
+h1,h2,h3{letter-spacing:-.015em}
+h2{font-weight:700}
+h3{font-weight:600}
+a{color:var(--amber)}
+:focus-visible{outline-color:var(--amber)}
+/* topo */
+.hero{margin:0 -16px;padding:26px 20px 22px;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink)}
+.hero .wm{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font:800 clamp(28px,5vw,40px)/1 Sora,sans-serif;letter-spacing:-.02em}
+.hero .pill{background:none;color:var(--amber);padding:0;margin-top:8px;border-radius:0;font:700 12px Manrope,sans-serif;letter-spacing:.34em}
+.hero p{color:var(--muted)}
+/* abas */
+.tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+.tab{background:transparent;border:1px solid transparent;color:var(--muted);box-shadow:none;border-radius:10px;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink);background:var(--chip)}
+.tab.on,.tab.gl.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);box-shadow:none}
+.tab.gl{border-color:transparent;color:var(--muted)}
+/* superfícies */
+.card,.boardbox,.fm,.gli,.deg,details.sec>summary{background:var(--paper);border:1px solid var(--line);box-shadow:none}
+.card,.boardbox{border-radius:14px}
+details.sec>summary{border-radius:12px}
+details.sec>summary:hover{background:var(--raise)}
+.tens,.card .tens{background:var(--chip);color:var(--ink)}
+.note{background:rgba(255,166,43,.08);border-left-color:var(--amber);color:var(--ink)}
+.card .ex{color:var(--amber)}
+.tblwrap{border-color:var(--line)}
+table{background:var(--paper)}
+th{background:var(--chip);color:var(--muted)}
+th,td{border-bottom-color:var(--line)}
+pre.tab{background:#0b0c0e;color:#e9dfcc;border:1px solid var(--line)}
+/* botões e controles */
+.chipb{background:var(--chip);border-color:var(--line);color:var(--ink);border-radius:10px}
+.chipb:hover{border-color:#3b3f4a}
+.chipb.on,.chipb.tg.on{background:var(--tone);border-color:var(--tone);color:#fff;box-shadow:none}
+.play{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);border-radius:10px}
+.play:hover{filter:brightness(1.08)}
+.play.playing{background:var(--root);border-color:var(--root);color:#fff}
+.seg{background:var(--paper);border-color:var(--line);border-radius:10px}
+.seg button{color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.viewbar,#dic-view{background:var(--chip)!important;border-radius:12px!important}
+.viewbar .chipb.on,#dic-view .chipb.on{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:none}
+select{background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:10px}
+input[type=range]{accent-color:var(--amber)}
+h3 .n{background:transparent;color:var(--amber);border:1.5px solid var(--amber)}
+.glsearch{background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:12px}.glsearch:focus{border-color:var(--amber)}
+.stepgrid .st{background:var(--paper)}.stepgrid .st.bt{border-color:#4a4e59}
+.metdots i{background:var(--chip);border-color:var(--line)}
+.seqbox{border-color:var(--line)}.seqbox .sq{background:var(--chip)}
+.fm .c a{background:var(--chip);color:var(--ink)}
+/* botões flutuantes */
+#gl-btn{width:auto;height:auto;padding:12px 16px;gap:0;background:var(--amber);color:var(--amber-ink);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:0}
+#gl-btn::before{content:'Glossário';font:700 13px Manrope,sans-serif}
+#np-btn{background:var(--ink);color:var(--bg)}
+@keyframes nppulse{50%{box-shadow:0 0 0 6px rgba(255,90,78,.28)}}
+#gl{background:rgba(0,0,0,.6)}
+/* nome do acorde montado */
+#vio-name[data-ext]{text-decoration-color:rgba(236,235,230,.35)}
 </style>
 </head>
 <body>
@@ -182,7 +250,7 @@ details.sec>summary{font-size:18px;padding:12px 16px;border-radius:16px}
   <header class="hero"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="lgw" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#e0a85a"/><stop offset="1" stop-color="#8a5326"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="url(#lgw)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#f3d08b" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="50" cy="50" r="33" fill="#1a110b"/><g stroke="#e8dcc6" stroke-width="1.1"><line x1="38.0" y1="8" x2="38.0" y2="92"/><line x1="42.8" y1="8" x2="42.8" y2="92"/><line x1="47.6" y1="8" x2="47.6" y2="92"/><line x1="52.4" y1="8" x2="52.4" y2="92"/><line x1="57.2" y1="8" x2="57.2" y2="92"/><line x1="62.0" y1="8" x2="62.0" y2="92"/></g><circle cx="42.8" cy="38" r="4.5" fill="#d9482b"/><circle cx="52.4" cy="50" r="4.5" fill="#2f9d86"/><circle cx="62" cy="61" r="4.5" fill="#2f9d86"/></svg><div><div class="wm">VIOLÃO</div><span class="pill">DECIFRADO</span>
   <p>Teoria musical no braço do violão, com som e em qualquer tom.<span class="x"> Toque em qualquer casa pra ouvir a nota.</span></p></div></header>
 
-  <details class="sec trail" id="trail"><summary>🗺 Trilha de estudo <small id='trail-prog'>do básico ao avançado · toque num passo pra ir direto</small></summary>
+  <details class="sec trail" id="trail"><summary>Trilha de estudo <small id='trail-prog'>do básico ao avançado · toque num passo pra ir direto</small></summary>
   <div class="card" style="margin-top:8px">
     <div class='hint' style='margin-top:0'>Cada passo usa o que veio antes. Os passos que você já abriu ficam com ✓.</div>
     <div class='grp'>🌱 Básico</div><div class='chips'>
@@ -222,22 +290,22 @@ details.sec>summary{font-size:18px;padding:12px 16px;border-radius:16px}
   </details>
 
   <div class='tabs' role='tablist'>
-    <button class='tab on' data-p='dic'>🎸 Acordes</button>
-    <button class='tab' data-p='vio'>🖐 Violão</button>
-    <button class='tab' data-p='tons'>🧭 Tons</button>
-    <button class='tab' data-p='cant'>🎤 Descobrir tom</button>
-    <button class='tab' data-p='campo'>🏠 Campo harmônico</button>
-    <button class='tab' data-p='esc'>🎼 Escalas</button>
-    <button class='tab' data-p='rit'>🥁 Ritmos</button>
-    <button class='tab' data-p='ouv'>👂 Ouvido</button>
-    <button class='tab' data-p='fund'>🧱 Fundamentos</button>
-    <button class='tab gl' data-p='gl'>📖 Glossário</button>
+    <button class='tab on' data-p='dic'>Acordes</button>
+    <button class='tab' data-p='vio'>Violão</button>
+    <button class='tab' data-p='tons'>Tons</button>
+    <button class='tab' data-p='cant'>Descobrir tom</button>
+    <button class='tab' data-p='campo'>Campo harmônico</button>
+    <button class='tab' data-p='esc'>Escalas</button>
+    <button class='tab' data-p='rit'>Ritmos</button>
+    <button class='tab' data-p='ouv'>Ouvido</button>
+    <button class='tab' data-p='fund'>Fundamentos</button>
+    <button class='tab gl' data-p='gl'>Glossário</button>
   </div>
 
   <!-- FUNDAMENTOS -->
   <section class='panel' id='p-fund'>
     <h2>Fundamentos</h2>
-    <div class='lead'><b class='i'>👉</b><div>A base de tudo o que vem depois. Se você nunca estudou teoria, comece aqui e siga a <b>🗺 Trilha de estudo</b> lá em cima. Os botões ▶ e as casas do braço tocam o som.</div></div>
+    <div class='lead'><b class='i'>👉</b><div>A base de tudo o que vem depois. Se você nunca estudou teoria, comece aqui e siga a <b>Trilha de estudo</b> lá em cima. Os botões ▶ e as casas do braço tocam o som.</div></div>
 
     <details class='sec' id='f-notas' open><summary>🌱 Notas, tom e semitom <small>as 7 notas, os 12 sons, ♯ e ♭, cifra</small></summary><div class='card' style='margin-top:8px'>
       <p>A música ocidental usa <b>7 notas naturais</b>: Dó, Ré, Mi, Fá, Sol, Lá, Si. Na <b>cifra</b> elas viram letras, começando pelo Lá: <b>A</b> Lá · <b>B</b> Si · <b>C</b> Dó · <b>D</b> Ré · <b>E</b> Mi · <b>F</b> Fá · <b>G</b> Sol.</p>
@@ -308,14 +376,14 @@ E|-----------------|</pre>
         <tr><td><b>x</b></td><td>nota abafada (som percussivo)</td></tr>
         <tr><td><b>&lt;12&gt;</b></td><td>harmônico natural (encosta o dedo bem em cima do traste)</td></tr>
         <tr><td><b>PM</b></td><td>palm mute: abafar com a lateral da mão direita</td></tr></table></div>
-      <p class='hint' style='margin-top:8px'>A tablatura mostra <b>onde</b> tocar, mas não o ritmo. Por isso costuma vir junto da partitura ou de uma gravação. As tablaturas dos solos do app ficam na aba 🎼 Escalas.</p>
+      <p class='hint' style='margin-top:8px'>A tablatura mostra <b>onde</b> tocar, mas não o ritmo. Por isso costuma vir junto da partitura ou de uma gravação. As tablaturas dos solos do app ficam na aba Escalas.</p>
     </div></details>
 
     <details class='sec' id='f-int'><summary>🌱 Intervalos <small>a distância entre duas notas, com som</small></summary><div class='card' style='margin-top:8px'>
       <p><b>Intervalo</b> é a distância entre duas notas. Ele tem um <b>número</b> (conta as letras: de C até E são C-D-E, 3 letras = <b>3ª</b>) e uma <b>qualidade</b> (conta os semitons: C–E tem 4 = 3ª <b>maior</b>; C–E♭ tem 3 = 3ª <b>menor</b>).</p>
       <div class='tens'>• <b>Justos</b>: 1ª, 4ª, 5ª e 8ª. Mudando 1 semitom viram <b>aumentados</b> ou <b>diminutos</b>.<br>• <b>Maiores e menores</b>: 2ª, 3ª, 6ª e 7ª. O menor tem 1 semitom a menos que o maior.<br>• <b>Melódico</b>: uma nota depois da outra. <b>Harmônico</b>: as duas juntas.<br>• <b>Inversão</b>: virar o intervalo de cabeça pra baixo. Os números somam 9 (3ª ↔ 6ª), maior vira menor e justo continua justo.<br>• <b>Compostos</b>: maiores que a oitava. 9ª = 2ª + oitava, 11ª = 4ª + oitava, 13ª = 6ª + oitava.</div>
       <div class='tblwrap' style='margin-top:10px'><table><tr><th>Semitons</th><th>Intervalo</th><th>Na mesma corda</th><th>Inversão</th><th>Som</th><th></th></tr><tbody id='f-ivtb'></tbody></table></div>
-      <p class='hint' style='margin-top:8px'>Atalhos no braço: a <b>4ª justa</b> é a mesma casa na corda vizinha mais aguda; a <b>5ª justa</b> é 2 casas pra frente na corda vizinha mais aguda. Atravessando da corda G pra B, some 1 casa. Pra treinar o ouvido: 👂 Ouvido → Intervalos.</p>
+      <p class='hint' style='margin-top:8px'>Atalhos no braço: a <b>4ª justa</b> é a mesma casa na corda vizinha mais aguda; a <b>5ª justa</b> é 2 casas pra frente na corda vizinha mais aguda. Atravessando da corda G pra B, some 1 casa. Pra treinar o ouvido: Ouvido → Intervalos.</p>
     </div></details>
 
     <details class='sec' id='f-acc'><summary>🌱→🌿 Como se forma um acorde <small>tríades, tétrades e tensões empilhando terças</small></summary><div class='card' style='margin-top:8px'>
@@ -325,7 +393,7 @@ E|-----------------|</pre>
       <h3>Tétrades (com a 7ª) 🌿</h3><div class='tblwrap'><table><tr><th>Tipo</th><th>Fórmula</th><th>Terças empilhadas</th><th>Em Dó</th><th>Cifra</th><th>Onde aparece</th><th></th></tr><tbody id='f-tet'></tbody></table></div>
       <h3>Tensões (9, 11, 13) 🌳</h3>
       <div class='tens'>Continuando a pilha depois da 7ª vêm a <b>9ª</b> (a 2ª uma oitava acima), a <b>11ª</b> (a 4ª) e a <b>13ª</b> (a 6ª). Elas dão cor sem mudar a função do acorde.<br>• Com 7ª no acorde a nota vira tensão: C7(9), Cm7(11), G7(13).<br>• Sem 7ª, o nome muda: Cadd9 (tríade + 9ª), C6 (tríade + 6ª), Csus4.<br>• <b>Naturais</b> (9, 11, 13 e a ♯11 do lídio) vêm da escala do acorde. <b>Alteradas</b> (♭9, ♯9, ♭5, ♯5/♭13) aparecem quase só no acorde dominante e aumentam a tensão antes de resolver.<br>• Evite a 11ª justa sobre acorde maior (ela fica a um semitom da 3ª e briga) e a ♭9 sobre acordes que não são dominantes.</div>
-      <p class='hint' style='margin-top:8px'>Todos os tipos, em todos os tons e com desenhos: aba 🎸 Acordes. Pra montar um acorde intervalo por intervalo: 🎸 Acordes → 🧩 Monte seu acorde.</p>
+      <p class='hint' style='margin-top:8px'>Todos os tipos, em todos os tons e com desenhos: aba Acordes. Pra montar um acorde intervalo por intervalo: Acordes → Monte seu acorde.</p>
     </div></details>
 
     <details class='sec' id='f-rit'><summary>🌱 Figuras rítmicas e compasso <small>quanto dura cada nota e como contar</small></summary><div class='card' style='margin-top:8px'>
@@ -334,12 +402,12 @@ E|-----------------|</pre>
       <p class='hint' style='margin-top:6px'>Cada figura tem uma <b>pausa</b> de mesmo valor (silêncio). O <b>ponto de aumento</b> soma metade do valor (semínima pontuada = 1½ tempo). A <b>ligadura</b> junta duas notas de mesma altura num som só.</p>
       <h3>Tempos fortes e fracos</h3>
       <div class='tens'>• <b>2/4</b>: forte – fraco (marcha, samba, baião).<br>• <b>3/4</b>: forte – fraco – fraco (valsa).<br>• <b>4/4</b>: forte – fraco – meio-forte – fraco (pop, rock, quase tudo).<br>• <b>6/8</b>: compasso <b>composto</b>: 6 colcheias em 2 grupos de 3. Sente-se em 2 tempos, cada um dividido em 3.<br>• <b>Simples × composto:</b> no simples cada tempo se divide em 2; no composto, em 3.</div>
-      <p class='hint' style='margin-top:8px'>Pratique com o metrônomo na aba 🥁 Ritmos. Na grade das batidas, “1 e & a” é a contagem das semicolcheias.</p>
+      <p class='hint' style='margin-top:8px'>Pratique com o metrônomo na aba Ritmos. Na grade das batidas, “1 e & a” é a contagem das semicolcheias.</p>
     </div></details>
 
     <details class='sec' id='f-sinc'><summary>🌿 Contratempo, síncope e swing <small>o que faz o ritmo balançar</small></summary><div class='card' style='margin-top:8px'>
       <div class='tblwrap'><table><tr><th>Nome</th><th>O que é</th><th></th></tr><tbody id='f-sync'></tbody></table></div>
-      <p class='hint' style='margin-top:8px'>A síncope é o coração do samba, do choro, do baião e da bossa. Ouça na aba 🥁 Ritmos as batidas de samba e bossa nova e repare nos acordes “picados” fora do tempo.</p>
+      <p class='hint' style='margin-top:8px'>A síncope é o coração do samba, do choro, do baião e da bossa. Ouça na aba Ritmos as batidas de samba e bossa nova e repare nos acordes “picados” fora do tempo.</p>
     </div></details>
 
     <details class='sec' id='f-forma'><summary>🌿 Forma musical <small>frases, seções e como uma música se organiza</small></summary><div class='card' style='margin-top:8px'>
@@ -369,14 +437,14 @@ E|-----------------|</pre>
       <div class='grp' style='margin-top:10px'>Tom</div><div class='chips' id='f-gtk'></div>
       <div class='controls'><div class='seg' id='f-gtm'><button data-gtm='0' class='on'>Maior: ii7 – V7 – I7M</button><button data-gtm='1'>Menor: iiø – V7 – i7</button></div></div>
       <div id='f-gtbox'></div>
-      <p class='hint' style='margin-top:8px'>Os desenhos com fundamental na 5ª e na 6ª corda se alternam e a mão quase não sai do lugar. No acompanhamento de bossa e jazz essas são as bases mais usadas. Depois tente o mesmo nas progressões da aba 🏠 Campo harmônico.</p>
+      <p class='hint' style='margin-top:8px'>Os desenhos com fundamental na 5ª e na 6ª corda se alternam e a mão quase não sai do lugar. No acompanhamento de bossa e jazz essas são as bases mais usadas. Depois tente o mesmo nas progressões da aba Campo harmônico.</p>
     </div></details>
 
     <details class='sec' id='f-mod'><summary>🌳 Modulação <small>mudar de tom no meio da música</small></summary><div class='card' style='margin-top:8px'>
       <p><b>Modular</b> é mudar o centro tonal: a “casa” passa a ser outra e a música fica lá por um tempo. Se o novo centro dura só um ou dois acordes, é <b>tonicização</b> (é o que os dominantes secundários fazem).</p>
       <div class='tens'>• <b>Tons vizinhos</b> (lado a lado no ciclo das quintas, e as relativas) têm 6 das 7 notas em comum: a mudança soa natural.<br>• <b>Tons afastados</b> pedem uma ponte: um acorde pivô, um empréstimo ou um dominante.<br>• Pra perceber que modulou: aparece uma nota nova que se repete (ex.: F♯ numa música em Dó) e uma cadência V – I no tom novo.</div>
       <div id='f-modbox' style='margin-top:10px'></div>
-      <p class='hint'>Os exemplos estão em Dó maior. Na aba 🎸 Acordes → Progressões tem também “Modulação: sobe um tom” em qualquer tom.</p>
+      <p class='hint'>Os exemplos estão em Dó maior. Na aba Acordes → Progressões tem também “Modulação: sobe um tom” em qualquer tom.</p>
     </div></details>
   </section>
 
@@ -384,10 +452,10 @@ E|-----------------|</pre>
   <section class='panel on' id='p-dic'>
     <h2>Dicionário de acordes</h2>
     
-    <div class="lead"><b class="i">👉</b><div>Escolha a <b>nota</b> e o <b>tipo</b>. Toque nos desenhos pra ouvir. Termo estranho? Abra o <b>📖 Glossário</b>.<br><span class='hint'>🌱 Começando? Fique nos grupos marcados com 🌱. Os 🌿 e 🌳 vêm depois (veja a 🗺 Trilha). Nunca viu cifra? Comece em 🧱 Fundamentos.</span></div></div>
+    <div class="lead"><b class="i">👉</b><div>Escolha a <b>nota</b> e o <b>tipo</b>. Toque nos desenhos pra ouvir. Termo estranho? Abra o <b>Glossário</b>.<br><span class='hint'>🌱 Começando? Fique nos grupos marcados com 🌱. Os 🌿 e 🌳 vêm depois (veja a Trilha). Nunca viu cifra? Comece em Fundamentos.</span></div></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Nota</h3><div class="chips" id="dic-roots"></div>
-    <h3><span class="n">2</span>Tipo de acorde <small style="font:500 12px Inter;color:var(--muted)">· toque de novo pra voltar ao maior</small></h3><div id="dic-types"></div>
-    <h3><span class="n">3</span>No braço <small style="font:500 12px Inter;color:var(--muted)" id="dic-bsub"></small></h3>
+    <h3><span class="n">2</span>Tipo de acorde <small style="font:500 12px Manrope;color:var(--muted)">· toque de novo pra voltar ao maior</small></h3><div id="dic-types"></div>
+    <h3><span class="n">3</span>No braço <small style="font:500 12px Manrope;color:var(--muted)" id="dic-bsub"></small></h3>
     <div class="boardbox">
       <div class="controls" style="margin-bottom:8px"><button class="play" id="dic-feel">▶ Sentir o acorde</button><div class="seg" data-board="dic"><button class="on" data-m="nota">Notas</button><button data-m="grau">Graus</button></div></div>
       <div class="controls" id="dic-show" style="margin-bottom:8px"><span class="hint">Mostrar:</span><button class="chipb tg on" data-sh="r">🔴 Fundamental</button><button class="chipb tg on" data-sh="c">🟢 Notas do acorde</button><button class="chipb tg on" data-sh="p">⚪ Notas de passagem</button></div>
@@ -402,17 +470,17 @@ E|-----------------|</pre>
       <div class="tens" id="dic-solo"></div>
       <div class="grid" id="dic-shapes" style="margin-top:4px"></div>
     </div>
-    <h3>🎼 Progressões neste tom <span class='hint'>(básico ao avançado)</span></h3>
+    <h3>Progressões neste tom <span class='hint'>(básico ao avançado)</span></h3>
     <div class='card' id='pl-dic'></div>
-    <h3>🔁 Looper</h3>
+    <h3>Looper</h3>
     <div class='card' id='lp'></div>
-    <details class="sec"><summary>🧩 Monte seu acorde <small>🌿 escolha os intervalos e descubra o nome</small></summary><div class="card" id="dic-mk"></div></details>
+    <details class="sec"><summary>Monte seu acorde <small>🌿 escolha os intervalos e descubra o nome</small></summary><div class="card" id="dic-mk"></div></details>
   </section>
   <section class="panel" id="p-vio">
     <h2>Monte acordes no violão</h2>
     <div class="lead"><b class="i">👉</b><div>Toque nas <b>casas</b> pra colocar os dedos, um por corda. Toque na casa de novo pra tirar. Na coluna da esquerda, cada corda alterna entre <b>solta (○)</b> e <b>abafada (×)</b>. O app diz <b>que acorde você montou</b>.</div></div>
     <div class="card" style="margin:12px 0">
-      <div class="top" style="align-items:center"><div><span class="name" id="vio-name" style="font:800 40px Fraunces,serif">—</span><div class="rn" id="vio-alt" style="color:var(--root);font-weight:700;font-size:14px"></div></div><div id="vio-dia"></div></div>
+      <div class="top" style="align-items:center"><div><span class="name" id="vio-name" style="font:800 40px Sora,sans-serif">—</span><div class="rn" id="vio-alt" style="color:var(--root);font-weight:700;font-size:14px"></div></div><div id="vio-dia"></div></div>
       <div class="notes" id="vio-notes"></div>
       <div class="controls" style="margin-top:8px"><button class="play big" id="vio-strum">▶ Tocar acorde</button><button class="play" id="vio-arp">↗ Arpejo</button><button class="chipb" id="vio-clear">Limpar</button><button class="chipb tg" id="vio-lab">Ver todas as notas</button></div>
     </div>
@@ -461,7 +529,7 @@ E|-----------------|</pre>
     <div class="controls" style="margin-top:6px"><button class="chipb tg" id="solo-clk">⏱ Metrônomo</button></div>
     <label class="hint" style="display:flex;align-items:center;gap:10px">Andamento <input type="range" id="solo-bpm" min="40" max="180" value="80" style="flex:1"> <b id="solo-bpmv">80</b> bpm</label></div>
     <div class="chips" id="prog-campo"></div>
-    <h3>🎼 Biblioteca de progressões <span class="hint">(básico ao avançado)</span></h3>
+    <h3>Biblioteca de progressões <span class="hint">(básico ao avançado)</span></h3>
     <div class="card" id="pl-campo"></div>
     <h3>Os acordes do campo</h3>
     <div class="grid" id="cards-campo"></div>
@@ -488,14 +556,14 @@ E|-----------------|</pre>
     <h3 style="margin-top:18px"><span class="n">3</span>Solos com essa escala <span class="hint">(melodia por cima dos acordes, em loop até você parar)</span></h3>
     <div class="card" id="esc-prog"></div>
     <div class="card" id="esc-solo" style="margin-top:12px"></div>
-    <h3 style="margin-top:18px">🎼 Progressões pra essa escala <span class="hint">(básico ao avançado)</span></h3>
+    <h3 style="margin-top:18px">Progressões pra essa escala <span class="hint">(básico ao avançado)</span></h3>
     <div class="card" id="pl-esc"></div>
     <details class="sec" id="esc-mel-w"><summary>🎼 Melodias pra treinar</summary><div class="card" id="esc-mel"></div></details>
     <details class="sec" id="esc-dim-w"><summary>🎹 Progressões com diminutos</summary><div class="card" id="esc-dim"></div></details>
   </section>
   <section class="panel" id="p-rit">
     <h2>Ritmos e batidas</h2>
-    <div class="lead"><b class="i">👉</b><div>Escolha a <b>batida</b>, o <b>tom</b> e a <b>progressão</b> e aperte <b>▶ Tocar</b>. Toque junto seguindo a grade.<br><span class='hint'>Não sabe contar “1 e 2 e”? Veja 🧱 Fundamentos → Figuras rítmicas. As batidas estão separadas por nível.</span></div></div>
+    <div class="lead"><b class="i">👉</b><div>Escolha a <b>batida</b>, o <b>tom</b> e a <b>progressão</b> e aperte <b>▶ Tocar</b>. Toque junto seguindo a grade.<br><span class='hint'>Não sabe contar “1 e 2 e”? Veja Fundamentos → Figuras rítmicas. As batidas estão separadas por nível.</span></div></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Batida</h3><div id="rit-types"></div>
     <div class="card" style="margin:12px 0">
       <div class="top"><span class="name" id="rit-name"></span></div>
@@ -518,7 +586,7 @@ E|-----------------|</pre>
     </div>
     <h2>Metrônomo</h2>
     <div class="card">
-      <div class="controls"><button class="chipb" id="met-minus">−</button><b style="font:800 34px Fraunces,serif" id="met-bpmv">80</b><span class="hint">bpm</span><button class="chipb" id="met-plus">+</button><button class="play big" id="met-play">▶ Começar</button><button class="chipb" id="met-tap">👆 Tap (bata no ritmo)</button></div>
+      <div class="controls"><button class="chipb" id="met-minus">−</button><b style="font:800 34px Sora,sans-serif" id="met-bpmv">80</b><span class="hint">bpm</span><button class="chipb" id="met-plus">+</button><button class="play big" id="met-play">▶ Começar</button><button class="chipb" id="met-tap">👆 Tap (bata no ritmo)</button></div>
       <input type="range" id="met-bpm" min="30" max="240" value="80" style="width:100%">
       <div class="controls"><span class="hint">Compasso</span><div class="seg" id="met-sig"><button data-sg="2">2/4</button><button data-sg="3">3/4</button><button class="on" data-sg="4">4/4</button><button data-sg="6">6/8</button></div></div>
       <div class="metdots" id="met-dots"></div>
@@ -541,7 +609,7 @@ E|-----------------|</pre>
   </section>
 
 <section class="panel" id="p-gl">
-    <h2>📖 Glossário</h2>
+    <h2>Glossário</h2>
     <div class="lead"><b class="i">💡</b><div>Todos os termos do app em linguagem simples. Digite pra buscar.</div></div>
     <input class="glsearch" id="gl-q" type="search" placeholder="Buscar: dominante, modo, sus4…" autocomplete="off">
     <div class="gllist" id="gl-list"><div class="gli" data-q="7 · 7m 7ª menor (acorde dominante) · 7ª maior. cifras"><b>7 · 7M</b><span>7ª menor (acorde dominante) · 7ª maior.</span><br><small>Cifras</small></div><div class='gli' data-q='anacruse nota ou notas antes do primeiro tempo forte que puxam a frase. ritmo'><b>Anacruse</b><span>Nota ou notas antes do primeiro tempo forte, que “puxam” a frase (o “Pa-ra” de “Parabéns a você”).</span><br><small>Ritmo</small></div><div class="gli" data-q="arpejo tocar as notas do acorde uma de cada vez, em vez de juntas. acordes"><b>Arpejo</b><span>Tocar as notas do acorde uma de cada vez, em vez de juntas.</span><br><small>Acordes</small></div><div class="gli" data-q="armadura de clave os ♯ ou ♭ no começo da pauta que dizem o tom da música. tons"><b>Armadura de clave</b><span>Os ♯ ou ♭ no começo da pauta que dizem o tom da música.</span><br><small>Tons</small></div><div class='gli' data-q='bequadro ♮ cancela um sustenido ou bemol e volta a nota natural. base'><b>Bequadro (♮)</b><span>Cancela um ♯ ou ♭ e volta a nota natural.</span><br><small>Base</small></div><div class='gli' data-q='blue note a ♭5 da escala blues, o gemido do blues. a ♭3 e a ♭7 também são blue notes. escalas'><b>Blue note</b><span>A ♭5 da escala blues, o “gemido” do blues. A ♭3 e a ♭7 tocadas sobre acordes maiores também são chamadas de blue notes.</span><br><small>Escalas</small></div><div class="gli" data-q="blues de 12 compassos forma do blues: i7, iv7 e v7 em 12 compassos que se repetem. formas"><b>Blues de 12 compassos</b><span>Forma do blues: I7, IV7 e V7 em 12 compassos que se repetem.</span><br><small>Formas</small></div><div class="gli" data-q="bpm batidas por minuto: a velocidade da música. ritmo"><b>BPM</b><span>Batidas por minuto: a velocidade da música.</span><br><small>Ritmo</small></div><div class="gli" data-q="cadência o jeito como uma frase musical termina. campo"><b>Cadência</b><span>O jeito como uma frase musical termina.</span><br><small>Campo</small></div><div class="gli" data-q="caged as 5 formas do acorde maior (c, a, g, e, d) que cobrem o braço todo. braço"><b>CAGED</b><span>As 5 formas do acorde maior (C, A, G, E, D) que cobrem o braço todo.</span><br><small>Braço</small></div><div class="gli" data-q="campo harmônico os acordes formados só com as notas de uma escala. campo"><b>Campo harmônico</b><span>Os acordes formados só com as notas de uma escala.</span><br><small>Campo</small></div><div class="gli" data-q="ciclo das quintas os 12 tons em roda, cada um uma 5ª acima do anterior. tons"><b>Ciclo das quintas</b><span>Os 12 tons em roda, cada um uma 5ª acima do anterior.</span><br><small>Tons</small></div><div class='gli' data-q='cifra letras que dão nome aos acordes: a lá, b si, c dó, d ré, e mi, f fá, g sol. cifras'><b>Cifra</b><span>Letras e símbolos que dão nome aos acordes: A Lá, B Si, C Dó, D Ré, E Mi, F Fá, G Sol (C7M, Am, G/B…).</span><br><small>Cifras</small></div><div class="gli" data-q="compasso como os tempos se agrupam: 4/4 conta 4, 3/4 conta 3 (valsa). ritmo"><b>Compasso</b><span>Como os tempos se agrupam: 4/4 conta 4, 3/4 conta 3 (valsa).</span><br><small>Ritmo</small></div><div class='gli' data-q='contratempo nota na parte fraca do tempo, com silêncio no tempo forte. ritmo'><b>Contratempo</b><span>Nota na parte fraca do tempo (no “e”), com silêncio no tempo forte.</span><br><small>Ritmo</small></div><div class='gli' data-q='diagrama de acorde desenho do braço em pé que mostra onde pôr os dedos. braço'><b>Diagrama de acorde</b><span>Desenho do braço em pé: linhas verticais são as cordas, bolinhas são os dedos, ○ solta, ✕ não toca.</span><br><small>Braço</small></div><div class="gli" data-q="dominante secundário v7 de um acorde que não é a tônica (ex.: a7 → dm em dó). campo"><b>Dominante secundário</b><span>V7 de um acorde que não é a tônica (ex.: A7 → Dm em Dó).</span><br><small>Campo</small></div><div class="gli" data-q="empréstimo modal acorde pego do tom paralelo (ex.: fm em dó maior). campo"><b>Empréstimo modal</b><span>Acorde pego do tom paralelo (ex.: Fm em Dó maior).</span><br><small>Campo</small></div><div class="gli" data-q="enarmonia mesmo som com nomes diferentes (c♯ = d♭). base"><b>Enarmonia</b><span>Mesmo som com nomes diferentes (C♯ = D♭).</span><br><small>Base</small></div><div class="gli" data-q="escala sequência de notas que forma a paleta de uma música. escalas"><b>Escala</b><span>Sequência de notas que forma a "paleta" de uma música.</span><br><small>Escalas</small></div><div class='gli' data-q='figuras rítmicas semibreve mínima semínima colcheia semicolcheia fusa: quanto cada nota dura. ritmo'><b>Figuras rítmicas</b><span>Semibreve (4 tempos), mínima (2), semínima (1), colcheia (½), semicolcheia (¼), fusa (⅛).</span><br><small>Ritmo</small></div><div class='gli' data-q='forma musical como as partes da música se organizam: verso, refrão, ponte, aaba, rondó. formas'><b>Forma musical</b><span>Como as partes da música se organizam: verso–refrão, AABA, blues de 12, rondó.</span><br><small>Formas</small></div><div class="gli" data-q="fundamental a nota que dá nome ao acorde ou à escala. acordes"><b>Fundamental</b><span>A nota que dá nome ao acorde ou à escala.</span><br><small>Acordes</small></div><div class="gli" data-q="graus (i, ii, v…) posição do acorde no tom. maiúsculo = maior, minúsculo = menor. campo"><b>Graus (I, ii, V…)</b><span>Posição do acorde no tom. Maiúsculo = maior, minúsculo = menor.</span><br><small>Campo</small></div><div class="gli" data-q="intervalo distância entre duas notas, contada em tons e semitons ou em graus (3ª, 5ª…). base"><b>Intervalo</b><span>Distância entre duas notas, contada em tons e semitons ou em graus (3ª, 5ª…).</span><br><small>Base</small></div><div class="gli" data-q="inversão acorde com outra nota que não a fundamental no baixo (ex.: c/e). acordes"><b>Inversão</b><span>Acorde com outra nota que não a fundamental no baixo (ex.: C/E).</span><br><small>Acordes</small></div><div class="gli" data-q="modo escala começando em outra nota da mesma escala (ré dórico = notas de dó maior a partir de ré). escalas"><b>Modo</b><span>Escala começando em outra nota da mesma escala (ré dórico = notas de Dó maior a partir de Ré).</span><br><small>Escalas</small></div><div class='gli' data-q='modulação mudar o centro tonal da música e ficar no tom novo. tons'><b>Modulação</b><span>Mudar a “casa” da música pra outro tom e ficar lá. Se for rápido, é tonicização.</span><br><small>Tons</small></div><div class='gli' data-q='notas-guia notas guia a 3ª e a 7ª do acorde, que definem o tipo dele. acordes'><b>Notas-guia</b><span>A 3ª e a 7ª do acorde: dizem se ele é maior, menor, 7 ou 7M.</span><br><small>Acordes</small></div><div class="gli" data-q="oitava a mesma nota mais aguda ou mais grave: 12 casas acima ou abaixo. base"><b>Oitava</b><span>A mesma nota mais aguda ou mais grave: 12 casas acima ou abaixo.</span><br><small>Base</small></div><div class="gli" data-q="pentatônica escala de 5 notas, sem os semitons que brigam. escalas"><b>Pentatônica</b><span>Escala de 5 notas, sem os semitons que "brigam".</span><br><small>Escalas</small></div><div class="gli" data-q="pestana dedo indicador prendendo várias cordas na mesma casa. braço"><b>Pestana</b><span>Dedo indicador prendendo várias cordas na mesma casa.</span><br><small>Braço</small></div><div class="gli" data-q="posição região do braço onde a escala cabe sem deslocar a mão. braço"><b>Posição</b><span>Região do braço onde a escala cabe sem deslocar a mão.</span><br><small>Braço</small></div><div class="gli" data-q="power chord (5) acorde só com fundamental e 5ª: nem maior nem menor. cifras"><b>Power chord (5)</b><span>Acorde só com fundamental e 5ª: nem maior nem menor.</span><br><small>Cifras</small></div><div class="gli" data-q="semitom a menor distância do violão: 1 casa. um tom = 2 casas. base"><b>Semitom</b><span>A menor distância do violão: 1 casa. Um tom = 2 casas.</span><br><small>Base</small></div><div class="gli" data-q="sensível 7ª maior da escala: fica a um semitom da tônica e puxa pra ela. escalas"><b>Sensível</b><span>7ª maior da escala: fica a um semitom da tônica e puxa pra ela.</span><br><small>Escalas</small></div><div class="gli" data-q="shuffle ritmo balançado em tercinas: longo-curto, longo-curto. ritmo"><b>Shuffle</b><span>Ritmo balançado em tercinas: longo-curto, longo-curto.</span><br><small>Ritmo</small></div><div class='gli' data-q='síncope sincope nota que começa no tempo fraco e se prolonga sobre o forte. ritmo'><b>Síncope</b><span>Nota que começa num tempo fraco e se prolonga sobre o forte: o acento “foge” do lugar. Base do samba e do choro.</span><br><small>Ritmo</small></div><div class="gli" data-q="subv7 acorde 7 um trítono acima do v7, que o substitui (d♭7 → c). campo"><b>SubV7</b><span>Acorde 7 um trítono acima do V7, que o substitui (D♭7 → C).</span><br><small>Campo</small></div><div class="gli" data-q="sus2 · sus4 a 3ª é trocada pela 2ª ou pela 4ª: som suspenso, sem ser maior nem menor. cifras"><b>sus2 · sus4</b><span>A 3ª é trocada pela 2ª ou pela 4ª: som "suspenso", sem ser maior nem menor.</span><br><small>Cifras</small></div><div class='gli' data-q='sustenido bemol ♯ sobe um semitom, ♭ desce um semitom. base'><b>Sustenido (♯) · bemol (♭)</b><span>♯ sobe a nota 1 semitom (1 casa); ♭ desce 1 semitom.</span><br><small>Base</small></div><div class='gli' data-q='tablatura tab 6 linhas, uma por corda, com o número da casa. braço'><b>Tablatura</b><span>6 linhas, uma por corda (a de cima é a 1ª, aguda), com o número da casa a tocar.</span><br><small>Braço</small></div><div class="gli" data-q="t e s (fórmulas) tom (2 casas) e semitom (1 casa). escalas"><b>T e S (fórmulas)</b><span>Tom (2 casas) e semitom (1 casa).</span><br><small>Escalas</small></div><div class="gli" data-q="t · sd · d tônica (repouso) · subdominante (movimento) · dominante (tensão, pede a tônica). campo"><b>T · SD · D</b><span>Tônica (repouso) · Subdominante (movimento) · Dominante (tensão, pede a tônica).</span><br><small>Campo</small></div><div class="gli" data-q="tensões (9, 11, 13) notas acima da 7ª que dão cor ao acorde. acordes"><b>Tensões (9, 11, 13)</b><span>Notas acima da 7ª que dão cor ao acorde.</span><br><small>Acordes</small></div><div class='gli' data-q='tercina três notas no lugar de duas, dividindo o tempo em 3. ritmo'><b>Tercina</b><span>Três notas no lugar de duas: divide o tempo em 3 partes iguais.</span><br><small>Ritmo</small></div><div class="gli" data-q="tríade / tétrade acorde de 3 notas (1 3 5) / de 4 notas (com a 7ª). acordes"><b>Tríade / tétrade</b><span>Acorde de 3 notas (1 3 5) / de 4 notas (com a 7ª).</span><br><small>Acordes</small></div><div class='gli' data-q='tom tonalidade a escala e o centro de uma música. tons'><b>Tom (tonalidade)</b><span>A escala e a nota central de uma música (“está em Sol maior”). Não confundir com o tom de distância (2 casas).</span><br><small>Tons</small></div><div class='gli' data-q='tom paralelo homônimo maior e menor com a mesma tônica (dó maior e dó menor). tons'><b>Tom paralelo (homônimo)</b><span>Maior e menor com a mesma tônica (Dó maior ↔ Dó menor). É de onde vêm os empréstimos modais.</span><br><small>Tons</small></div><div class="gli" data-q="tom relativo tom maior e tom menor com a mesma armadura (dó maior ↔ lá menor). tons"><b>Tom relativo</b><span>Tom maior e tom menor com a mesma armadura (Dó maior ↔ Lá menor).</span><br><small>Tons</small></div><div class="gli" data-q="tons vizinhos os tons ao lado no ciclo das quintas e as relativas deles: os mais fáceis pra modular. tons"><b>Tons vizinhos</b><span>Os tons ao lado no ciclo das quintas e as relativas deles: os mais fáceis pra modular.</span><br><small>Tons</small></div><div class="gli" data-q="tônica a nota casa do tom, onde a música repousa. base"><b>Tônica</b><span>A nota "casa" do tom, onde a música repousa.</span><br><small>Base</small></div><div class='gli' data-q='tonicização fazer um acorde soar como tônica por um instante, com o dominante dele. campo'><b>Tonicização</b><span>Fazer um acorde soar como “casa” por um instante (com o V7 dele), sem mudar de tom.</span><br><small>Campo</small></div><div class="gli" data-q="turnaround final da forma que leva de volta ao começo (no blues, o v7 do compasso 12). formas"><b>Turnaround</b><span>Final da forma que leva de volta ao começo (no blues, o V7 do compasso 12).</span><br><small>Formas</small></div><div class='gli' data-q='voicing disposição das notas do acorde: qual vai no baixo, quais dobram, quais saem. acordes'><b>Voicing</b><span>O jeito de distribuir as notas do acorde no instrumento: ordem, oitava, notas dobradas ou omitidas.</span><br><small>Acordes</small></div><div class='gli' data-q='° · ø · + diminuto · meio-diminuto, m7(♭5) · aumentado, também escrito (♯5). cifras'><b>° · ø · +</b><span>Diminuto · meio-diminuto, m7(♭5) · aumentado (na cifra também aparece como (♯5): C+ = C(♯5)).</span><br><small>Cifras</small></div></div>
@@ -549,7 +617,7 @@ E|-----------------|</pre>
   </section>
   <div class="foot">Violão Decifrado · bons estudos 🎸</div>
 
-<button id="gl-btn" aria-label="Abrir glossário">📖 Glossário</button>
+<button id="gl-btn" aria-label="Abrir glossário">Glossário</button>
 <button id="np-btn" hidden aria-label="Parar o som">■ Parar som <small id="np-lbl"></small></button>
 </div>
 
@@ -845,15 +913,15 @@ function renderBoard(key){
       if(ch){
         if(pc===ch.root) fill='var(--root)';
         else if(inChord) fill=(!inScale)?'#e0892b':'var(--tone)';
-        else {fill='var(--paper)';txt='var(--faint)';rad=9;op=0.55;}
+        else {fill='var(--bead)';txt='var(--faint)';rad=9;op=0.55;}
       } else {
-        fill=pc===d.scale[0]?'var(--root)':'var(--paper)';
+        fill=pc===d.scale[0]?'var(--root)':'var(--bead)';
         txt=pc===d.scale[0]?'#fff':'var(--scale)';
         if(d.pos&&!d.pos.has(si+','+f)){rad=8;op=0.3;}
         else if(d.pos&&d.extra&&d.extra.has(pc)&&pc!==d.scale[0]){fill='#3d6fb0';txt='#fff';}
       }
       const label=st.mode==='nota'?((ch&&ch.sp&&ch.sp[pc])||(d.spell&&d.spell[pc])||NAMES[pc]):((!ch&&d.degs&&d.scale.indexOf(pc)>=0)?d.degs[d.scale.indexOf(pc)][1]:INT[(pc-refRoot+12)%12]);
-      s+=`<g data-s="${si}" data-f="${f}" style="cursor:pointer" opacity="${op}"><circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="${fill==='var(--paper)'?'#cbb89c':stroke}" stroke-width="1.5"/>`;
+      s+=`<g data-s="${si}" data-f="${f}" style="cursor:pointer" opacity="${op}"><circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="${fill==='var(--bead)'?'#cbb89c':stroke}" stroke-width="1.5"/>`;
       if(rad>9||true) s+=`<text x="${x}" y="${y+4}" font-size="${rad>9?11:9}" text-anchor="middle" fill="${txt}" font-weight="700">${label}</text>`;
       s+='</g>';
     }
@@ -1628,7 +1696,7 @@ function renderEscProg(){
    <div class="chips">${[1,2,3,4].map(n=>`<button class="chipb ${n===ESCP.seed?'on':''}" data-esd="${n}">Frase ${n}</button>`).join('')}</div>
    <div style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0;background:var(--paper);border-radius:12px;padding:6px" id="escp-line">${bars}</div>
    <div class="controls"><button class="play big" id="escp-play">▶ Tocar solo</button><button class="chipb tg ${ESCP.mel?'':'on'}" id="escp-mel">🎸 Só a base (eu solo)</button><button class="chipb tg ${ESCP.clk?'on':''}" id="escp-clk">⏱ Metrônomo</button></div>
-   <div class="controls" style="margin-top:6px"><span class="hint">Andamento</span><button class="chipb" id="escp-m">−</button><b style="font:800 26px Fraunces,serif" id="escp-v">${ESCP.bpm}</b><span class="hint">bpm</span><button class="chipb" id="escp-p">+</button><div class="seg" id="escp-form" style="margin-left:auto"><button data-f="tri" class="${ESCP.form==='tri'?'on':''}">Tríades</button><button data-f="tet" class="${ESCP.form==='tet'?'on':''}">Tétrades</button></div></div>`;
+   <div class="controls" style="margin-top:6px"><span class="hint">Andamento</span><button class="chipb" id="escp-m">−</button><b style="font:800 26px Sora,sans-serif" id="escp-v">${ESCP.bpm}</b><span class="hint">bpm</span><button class="chipb" id="escp-p">+</button><div class="seg" id="escp-form" style="margin-left:auto"><button data-f="tri" class="${ESCP.form==='tri'?'on':''}">Tríades</button><button data-f="tet" class="${ESCP.form==='tet'?'on':''}">Tétrades</button></div></div>`;
   const P=PLAYERS['p-esc'], playing=P&&P.btn&&P.btn.id==='escp-play';
   if(playing){const nb=document.getElementById('escp-play'); nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='■ Parar'; P.btn=nb;}
   const restart=()=>{const Q=PLAYERS['p-esc']; if(Q&&Q.btn&&Q.btn.id==='escp-play'){withPl(Q,stopAll); renderEscProg(); playEscSolo(document.getElementById('escp-play'));} else renderEscProg();};
@@ -1851,13 +1919,13 @@ function renderLooper(){
   el.innerHTML=`<div class="hint" style="margin-bottom:10px"><b>1.</b> Aperte ▶ Tocar &nbsp;<b>2.</b> Toque nos graus pra trocar o acorde &nbsp;<b>3.</b> Quer repetir? ⏺ Gravar loop</div>
    <div style="display:flex;gap:12px;align-items:center;background:var(--chip);border-radius:16px;padding:10px 12px">
      <div id="lp-dia" style="flex:0 0 auto;width:96px"></div>
-     <div style="flex:1;min-width:0"><div id="lp-name" style="font:800 30px Fraunces,serif;line-height:1.1"></div><div id="lp-fn" class="hint"></div>
+     <div style="flex:1;min-width:0"><div id="lp-name" style="font:800 30px Sora,sans-serif;line-height:1.1"></div><div id="lp-fn" class="hint"></div>
        <div style="display:flex;gap:5px;margin-top:8px" id="lp-beats">${Array.from({length:bpb},()=>`<span style="flex:1;height:9px;border-radius:5px;background:var(--paper)"></span>`).join('')}</div></div></div>
    <div id="lp-st" class="hint" style="margin:8px 2px;font-weight:700;min-height:1.4em"></div>
    <div id="lp-pads" style="position:relative;width:min(100%,360px);aspect-ratio:1;margin:6px auto 0">
      <div style="position:absolute;inset:13%;border-radius:50%;border:2px dashed var(--chip)"></div>
-     <div style="position:absolute;inset:31%;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none"><div id="lp-cname" style="font:800 clamp(22px,7vw,30px) Fraunces,serif;line-height:1"></div><div id="lp-crn" class="hint" style="font-size:13px;margin-top:2px"></div></div>
-     ${F.chords.map((c,i)=>{const n=F.chords.length, a=-Math.PI/2+i*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a); return `<button class="lp-pad" data-lp="${i}" data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border:3px solid ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:12px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(15px,4.6vw,20px) Fraunces,serif;line-height:1.1">${c.name}</span></button>`;}).join('')}
+     <div style="position:absolute;inset:31%;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none"><div id="lp-cname" style="font:800 clamp(22px,7vw,30px) Sora,sans-serif;line-height:1"></div><div id="lp-crn" class="hint" style="font-size:13px;margin-top:2px"></div></div>
+     ${F.chords.map((c,i)=>{const n=F.chords.length, a=-Math.PI/2+i*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a); return `<button class="lp-pad" data-lp="${i}" data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border:3px solid ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:12px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(15px,4.6vw,20px) Sora,sans-serif;line-height:1.1">${c.name}</span></button>`;}).join('')}
    </div>
    <div class="hint" style="margin-top:6px;font-size:13px"><span style="color:${FN.T}">●</span> repouso &nbsp;<span style="color:${FN.S}">●</span> afastamento &nbsp;<span style="color:${FN.D}">●</span> tensão (pede volta ao I)</div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
@@ -1870,7 +1938,7 @@ function renderLooper(){
    <div style="margin-top:14px;border-top:1px solid var(--chip);padding-top:10px">
      <div class="controls"><span class="hint">Batida</span><select id="lp-rhy" class="chipb" style="flex:1 1 200px;min-width:0">${LRHY.map((r,i)=>`<option value="${i}" ${i===LP.rhy?'selected':''}>${i?r.n+' ('+r.sig+')':'🎹 '+r.n}</option>`).join('')}</select><button class="chipb tg ${LP.clk?'on':''}" id="lp-clk">⏱ Metrônomo</button></div>
      <div class="controls" style="margin-top:8px"><span class="hint">Timbre</span><div class="seg" id="lp-tim"><button data-tm="pn" class="${LP.tim==='pn'?'on':''}">🎹 Piano</button><button data-tm="ep" class="${LP.tim==='ep'?'on':''}">🎹 Piano elétrico</button></div></div>
-     <label class="hint" style="display:flex;align-items:center;gap:10px;margin-top:8px">Andamento <input type="range" id="lp-r" min="40" max="220" value="${LP.bpm}" style="flex:1"> <input type="number" id="lp-v" min="40" max="220" value="${LP.bpm}" inputmode="numeric" style="width:64px;font:800 20px Fraunces,serif;text-align:center;border:2px solid var(--chip);border-radius:10px;padding:4px;background:var(--paper);color:var(--ink)"> bpm</label>
+     <label class="hint" style="display:flex;align-items:center;gap:10px;margin-top:8px">Andamento <input type="range" id="lp-r" min="40" max="220" value="${LP.bpm}" style="flex:1"> <input type="number" id="lp-v" min="40" max="220" value="${LP.bpm}" inputmode="numeric" style="width:64px;font:800 20px Sora,sans-serif;text-align:center;border:2px solid var(--chip);border-radius:10px;padding:4px;background:var(--paper);color:var(--ink)"> bpm</label>
      <div class="controls" style="margin-top:8px"><span class="hint">Acordes</span><div class="seg" id="lp-kind"><button data-lk="0" class="${k===0?'on':''}">Campo maior</button><button data-lk="1" class="${k===1?'on':''}">Campo menor</button></div><div class="seg" id="lp-form"><button data-f="tri" class="${LP.form==='tri'?'on':''}">Tríades</button><button data-f="tet" class="${LP.form==='tet'?'on':''}">Tétrades</button></div></div>
      <div class="hint" style="font-size:13px;margin-top:6px">Campo de <b>${F.rn} ${k?'menor':'maior'}</b>, puxado do acorde escolhido lá em cima. Se trocar o acorde lá, o loop é transposto junto.</div></div>`;
   if(pl){const P=PLAYERS['p-dic'], nb=document.getElementById('lp-play'); nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='■ Parar'; P.btn=nb;}
@@ -2053,12 +2121,12 @@ function renderDicSolo(){
   const scName=o.off?scaleInfo((pc+o.off)%12,o.base,DIC_ROOTS[(pc+o.off)%12]).spell:scaleInfo(pc,o.iv,DIC_ROOTS[pc]).spell; Object.keys(scName).forEach(x=>{if(!tones.includes(+x)) spell[x]=scName[x];});
   const nm=x=>spell[x]||NAMES[x];
   const lab=x=>x.off?`${DIC_ROOTS[(pc+x.off)%12]} ${x.n.toLowerCase()} <small>(${x.alias})</small>`:`${nmR} ${x.n.replace(/ \(.*\)/,'').toLowerCase()}`;
-  const ST={r:'background:var(--root);color:#fff;border-color:var(--root)',a:'background:var(--tone);color:#fff;border-color:var(--tone)',s:'background:var(--paper)',p:'background:#fff3df;border:1.5px dashed #e0892b;color:#9a5a12'};
+  const ST={r:'background:var(--root);color:#fff;border-color:var(--root)',a:'background:var(--tone);color:#fff;border-color:var(--tone)',s:'background:var(--paper)',p:'background:rgba(224,137,43,.1);border:1.5px dashed #e0892b;color:#f0a65a'};
   const chip=(v,c)=>`<span class="chipb" style="pointer-events:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:0;padding:4px 10px;line-height:1.15;${ST[c]}"><b style="font-size:16px">${nm((pc+v)%12)}</b><small style="font-size:10px;opacity:.85">${ivLab(t[0],ints,v)}</small></span>`;
   const sure=[...new Set([...ints.map(i=>i%12),...o.iv.filter(v=>cls(v,o.n)!=='p')])].sort((a,b)=>a-b), pas=o.iv.filter(v=>cls(v,o.n)==='p');
   const chName=document.getElementById('dic-name').textContent;
-  el.innerHTML=`<div style="font:800 20px Fraunces,serif">🎸 Solar sobre ${chName}</div>
-   <div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:14px;border:1px solid #bfe3d6;background:#eef7f3;font-size:14px"><b style="font-size:18px">✅</b><div><b>Notas que não erram em cima do ${chName}:</b>
+  el.innerHTML=`<div style="font:800 20px Sora,sans-serif">🎸 Solar sobre ${chName}</div>
+   <div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(20,163,148,.4);background:rgba(20,163,148,.1);font-size:14px"><b style="font-size:18px">✅</b><div><b>Notas que não erram em cima do ${chName}:</b>
      <div class="chips" style="margin:6px 0 2px">${sure.map(v=>chip(v,cls(v,o.n))).join('')}</div>
      <span class="hint">Comece e termine nas <b style="color:var(--tone)">verdes</b>: são as notas do próprio acorde.${pas.length?` Nesta escala, ${pas.map(v=>nm((pc+v)%12)).join(' e ')} ${pas.length>1?'ficam':'fica'} meio tom acima de uma nota do acorde: use só de passagem, sem parar.`:' Nesta escala nenhuma nota bate errado.'}</span></div></div>
    <div class="grp" style="margin-top:8px">Escala</div>
@@ -2206,7 +2274,7 @@ function renderBuilder(){
    <button class="chipb tg ${CAMP.mel?'on':''}" id="cb-mel">🎵 Melodia</button>
    <button class="chipb tg ${CAMP.clk?'on':''}" id="cb-clk">⏱ Metrônomo</button>
    <button class="play big" id="cb-play" ${CAMP.seq.length?'':'disabled'}>▶ Tocar</button><button class="chipb" id="cb-undo">↶ Desfazer</button><button class="chipb" id="cb-clear">Limpar</button></div>
-   <div class="controls" style="margin-top:8px"><span class="hint">Andamento</span><button class="chipb" id="cb-minus">−</button><b style="font:800 30px Fraunces,serif" id="cb-bpmv">${CAMP.bpm}</b><span class="hint">bpm</span><button class="chipb" id="cb-plus">+</button></div>
+   <div class="controls" style="margin-top:8px"><span class="hint">Andamento</span><button class="chipb" id="cb-minus">−</button><b style="font:800 30px Sora,sans-serif" id="cb-bpmv">${CAMP.bpm}</b><span class="hint">bpm</span><button class="chipb" id="cb-plus">+</button></div>
    <input type="range" id="cb-bpm" min="40" max="180" value="${CAMP.bpm}" style="width:100%">
    <div class="hint">🔁 Toca em loop até você apertar <b>■ Parar</b> — continua tocando mesmo se você trocar de aba. Metrônomo e andamento mudam na hora.</div>`;
   el.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{if(CAMP.seq.length<8){const pl=plOf('p-campo').btn&&plOf('p-campo').btn.id==='cb-play'; CAMP.seq.push(+b.dataset.ad); if(!pl) strum(all[+b.dataset.ad].shape); renderBuilder(); if(pl) cbRestart();}});
@@ -2513,10 +2581,10 @@ function renderCaged(){
   el.innerHTML=`<p class="hint" style="margin-top:0"><b>CAGED</b> são as 5 formas de acorde maior com cordas soltas (C, A, G, E e D) arrastadas pelo braço. Pra qualquer acorde maior, elas se encaixam sempre nesta ordem: C → A → G → E → D → C… Onde uma termina, a próxima começa (as duas dividem notas).</p>
    <div class="grp">Acorde maior</div><div class="chips">${MAJ_ROOTS.map((n,i)=>`<button class="chipb ${i===pc?'on':''}" data-cgr="${i}">${n}</button>`).join('')}</div>
    <div class="controls" style="margin-top:8px"><button class="play" id="cg-all">▶ As 5 formas subindo o braço</button></div>
-   <div class="grid">${L.map(x=>`<div class="card"><div class="top"><span class="name" style="font-size:22px">${rn} <small style="font:600 13px Inter;color:var(--muted)">forma de ${x.n}</small></span><span class="rn">casas ${x.lo}–${x.hi}</span></div>
+   <div class="grid">${L.map(x=>`<div class="card"><div class="top"><span class="name" style="font-size:22px">${rn} <small style="font:600 13px Manrope;color:var(--muted)">forma de ${x.n}</small></span><span class="rn">casas ${x.lo}–${x.hi}</span></div>
      <div class="row">${chordSVG(x.sh,pc)}<div class="notes">${x.tip}</div></div>
      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(x.sh)}'>▶ Ouvir</button><button class="play" data-arp='${JSON.stringify(x.sh)}'>▶ Arpejo</button></div></div>`).join('')}</div>
-   <div class="tens" style="margin-top:10px"><b>Por que estudar:</b> com as 5 formas você acha o mesmo acorde em qualquer região do braço. Cada forma também é a "caixinha" de uma das 5 posições da pentatônica (veja em 🎼 Escalas → posições).</div>`;
+   <div class="tens" style="margin-top:10px"><b>Por que estudar:</b> com as 5 formas você acha o mesmo acorde em qualquer região do braço. Cada forma também é a "caixinha" de uma das 5 posições da pentatônica (veja em Escalas → posições).</div>`;
   el.querySelectorAll('[data-cgr]').forEach(b=>b.onclick=()=>{CAGED.root=+b.dataset.cgr; renderCaged();});
   document.getElementById('cg-all').onclick=e=>{const b=e.currentTarget; if(!toggleBtn(b)) return;
     playList(L.map((x,k)=>({t:k*1.3,fn:t=>strumAt(x.sh,t,'D',{spread:0.04,vol:0.34,dur:2.2})})),1.8);};
@@ -2752,7 +2820,7 @@ function plRender(key){
      <label class="hint" style="display:flex;align-items:center;gap:10px">Andamento <input type="range" id="pl-${key}-bpm" min="40" max="180" value="${st.bpm}" style="flex:1"> <b id="pl-${key}-bpmv">${st.bpm}</b> bpm</label>
      <div class="hint" style="margin-top:4px"><b>Tétrades</b> acrescenta a 7ª do campo nos acordes simples. <b>Tríades</b> tira 7as e tensões pra facilitar.</div>
    </div>
-   <div class="hint" style="margin-top:10px">Os desenhos (arraste pro lado):</div><div style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch">${uniq.map(x=>`<div class="card" style="flex:0 0 152px;align-items:center;padding:10px;${x.out?'border-color:#e0892b':''}"><div style="text-align:center"><b style="font:800 17px Fraunces,serif">${x.name}</b><div class="rn" style="font-size:12px">${x.rn}</div></div>${chordSVG(x.shape,x.root)}<button class="play" style="align-self:center" data-shape='${JSON.stringify(x.shape)}'>▶ Ouvir</button></div>`).join('')}</div>`;
+   <div class="hint" style="margin-top:10px">Os desenhos (arraste pro lado):</div><div style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch">${uniq.map(x=>`<div class="card" style="flex:0 0 152px;align-items:center;padding:10px;${x.out?'border-color:#e0892b':''}"><div style="text-align:center"><b style="font:800 17px Sora,sans-serif">${x.name}</b><div class="rn" style="font-size:12px">${x.rn}</div></div>${chordSVG(x.shape,x.root)}<button class="play" style="align-self:center" data-shape='${JSON.stringify(x.shape)}'>▶ Ouvir</button></div>`).join('')}</div>`;
   const re=()=>plRestart(key);
   const pick=i=>{st.sel=i; if(!st.usr){st.pat=PLIB[c.lib][i].r; st.bpm=RHY[st.pat].bpm;}};
   el.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{st.lvl=+b.dataset.plv; const f=PLIB[c.lib].findIndex(q=>st.lvl<0||q.L===st.lvl); if(st.lvl>=0&&PLIB[c.lib][st.sel].L!==st.lvl&&f>=0) pick(f); re();});
@@ -2807,7 +2875,7 @@ const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'], FL=['
 const SOLF=['Dó','Dó♯ · Ré♭','Ré','Ré♯ · Mi♭','Mi','Fá','Fá♯ · Sol♭','Sol','Sol♯ · Lá♭','Lá','Lá♯ · Si♭','Si'];
 const NATS=[0,2,4,5,7,9,11], both=i=>NATS.includes(i)?SH[i]:SH[i]+'/'+FL[i];
 const nt=(m,t,ch)=>{const [s,f]=sfNear(m,5); pluck(m,t,{vol:0.38,dur:1.5,ch,si:s,f});};
-document.getElementById('f-notes').innerHTML=SH.map((n,i)=>{const nat=NATS.includes(i); return `<button class='chipb' data-fnote='${i}' style='min-width:62px;text-align:center;${nat?'':'background:var(--ink);color:var(--paper);border-color:var(--ink)'}'><b>${both(i)}</b><br><small style='font-weight:500'>${SOLF[i]}</small></button>`;}).join('');
+document.getElementById('f-notes').innerHTML=SH.map((n,i)=>{const nat=NATS.includes(i); return `<button class='chipb' data-fnote='${i}' style='min-width:62px;text-align:center;${nat?'':'background:#0b0c0e;color:var(--muted);border-color:var(--line)'}'><b>${both(i)}</b><br><small style='font-weight:500'>${SOLF[i]}</small></button>`;}).join('');
 function playSeq(ms,b){if(!toggleBtn(b)) return; playList(ms.map((m,k)=>({t:k*0.3,fn:t=>nt(m,t,'sq')})),1.4);}
 
 /* braço: notas, achar nota, quiz */
@@ -2827,14 +2895,14 @@ function renderFB(){
   for(let r=0;r<6;r++){const si=5-r, y=top+r*sp;
     for(let f=0;f<=NF;f++){const pc=(OPEN[si]+f)%12, x=f===0?nut-28:nut+(f-0.5)*fw, nat=NATS.includes(pc);
       s+=`<rect data-s='${si}' data-f='${f}' x='${x-fw/2}' y='${y-sp/2}' width='${f===0?40:fw}' height='${sp}' fill='transparent' style='cursor:pointer'/>`;
-      let show=false, fill='var(--paper)', txt='var(--scale)', lab=fbN(pc);
+      let show=false, fill='var(--bead)', txt='var(--scale)', lab=fbN(pc);
       if(FB.mode==='nat') show=nat;
       else if(FB.mode==='all'){show=true; if(!nat){fill='#3b2d22';txt='#f3e7d3';}}
       else if(FB.mode==='one'){show=pc===FB.pc; fill='var(--root)'; txt='#fff';}
       else if(FB.q&&FB.q.s===si&&FB.q.f===f){show=true; fill='#e0a43b'; txt='#fff'; lab=FB.q.done?fbN(pc):'?';}
       if(!show) continue;
       if(pc===0&&(FB.mode==='nat'||FB.mode==='all')){fill='var(--root)';txt='#fff';}
-      s+=`<g data-s='${si}' data-f='${f}' style='cursor:pointer'><circle cx='${x}' cy='${y}' r='12' fill='${fill}' stroke='${fill==='var(--paper)'?'#cbb89c':'none'}' stroke-width='1.5'/><text x='${x}' y='${y+4}' font-size='${lab.length>2?9:11}' text-anchor='middle' fill='${txt}' font-weight='700'>${lab}</text></g>`;}}
+      s+=`<g data-s='${si}' data-f='${f}' style='cursor:pointer'><circle cx='${x}' cy='${y}' r='12' fill='${fill}' stroke='${fill==='var(--bead)'?'#cbb89c':'none'}' stroke-width='1.5'/><text x='${x}' y='${y+4}' font-size='${lab.length>2?9:11}' text-anchor='middle' fill='${txt}' font-weight='700'>${lab}</text></g>`;}}
   svg.innerHTML=s;
   FP.querySelectorAll('#f-fbm button').forEach(b=>b.classList.toggle('on',b.dataset.fbm===FB.mode));
   document.getElementById('f-flat').classList.toggle('on',FB.flat);
@@ -2902,7 +2970,7 @@ function renderGT(){
   FP.querySelectorAll('#f-gtm button').forEach(b=>b.classList.toggle('on',+b.dataset.gtm===GT.min));
   const ch=gtData(), [a,b,c]=ch;
   document.getElementById('f-gtbox').innerHTML=`<div class='grid'>${ch.map(x=>`<div class='card' style='align-items:center'><div class='top' style='width:100%'><span class='name' style='font-size:20px'>${x.name}</span><span class='rn'>${x.rn}</span></div>${chordSVG(x.sh,x.root)}<div class='notes'>3ª: <b>${x.g3}</b> · 7ª: <b>${x.g7}</b></div></div>`).join('')}</div>
-   <div class='tens' style='margin-top:8px'>• A 7ª do ${a.name} (<b>${a.g7}</b>) desce meio tom e vira a 3ª do ${b.name} (<b>${b.g3}</b>). A 3ª do ${a.name} (<b>${a.g3}</b>) fica parada e vira a 7ª do ${b.name}.<br>• A 7ª do ${b.name} (<b>${b.g7}</b>) desce ${GT.min?'um tom':'meio tom'} e vira a 3ª do ${c.name} (<b>${c.g3}</b>). A 3ª do ${b.name} (<b>${b.g3}</b>) ${GT.min?`desce meio tom e vira a 7ª do ${c.name} (<b>${c.g7}</b>)`:`fica parada e vira a 7ª do ${c.name}`}.${GT.min?'<br>• No iiø este desenho fica sem a ♭5. Pra ouvir a cor completa, use os desenhos da aba 🎸 Acordes.':''}</div>
+   <div class='tens' style='margin-top:8px'>• A 7ª do ${a.name} (<b>${a.g7}</b>) desce meio tom e vira a 3ª do ${b.name} (<b>${b.g3}</b>). A 3ª do ${a.name} (<b>${a.g3}</b>) fica parada e vira a 7ª do ${b.name}.<br>• A 7ª do ${b.name} (<b>${b.g7}</b>) desce ${GT.min?'um tom':'meio tom'} e vira a 3ª do ${c.name} (<b>${c.g3}</b>). A 3ª do ${b.name} (<b>${b.g3}</b>) ${GT.min?`desce meio tom e vira a 7ª do ${c.name} (<b>${c.g7}</b>)`:`fica parada e vira a 7ª do ${c.name}`}.${GT.min?'<br>• No iiø este desenho fica sem a ♭5. Pra ouvir a cor completa, use os desenhos da aba Acordes.':''}</div>
    <div class='controls' style='margin-top:8px'><button class='play' id='f-gtp'>▶ Tocar os acordes</button><button class='play' id='f-gtg'>▶ Só as notas-guia</button></div>`;
 }
 function gtPlay(b,only){if(!toggleBtn(b)) return; const ch=gtData();
@@ -3062,7 +3130,7 @@ function tick(sr){
 function paintLive(){
   const el=document.getElementById('ct-live'); if(!el) return; const L=CT.live;
   const lvl=L?Math.min(100,Math.round((L.rms||0)*600)):0;
-  el.innerHTML=CT.on?`<div style="display:flex;align-items:center;gap:14px"><div style="font:800 38px Fraunces,serif;min-width:110px;text-align:center">${L&&L.m!==undefined?BK(((L.m%12)+12)%12):'…'}</div>
+  el.innerHTML=CT.on?`<div style="display:flex;align-items:center;gap:14px"><div style="font:800 38px Sora,sans-serif;min-width:110px;text-align:center">${L&&L.m!==undefined?BK(((L.m%12)+12)%12):'…'}</div>
    <div style="flex:1"><div class="hint">${L&&L.m!==undefined?(Math.abs(L.cents)<=15?'🎯 afinado':L.cents>0?'um pouco acima ('+L.cents+'¢)':'um pouco abaixo ('+(-L.cents)+'¢)'):'Ouvindo… cantarole uma nota'}</div>
    <div style="height:10px;border-radius:5px;background:var(--chip);margin-top:6px;overflow:hidden"><div style="height:100%;width:${lvl}%;background:${lvl>8?'var(--tone)':'var(--faint)'}"></div></div><div class="hint" style="font-size:11px">volume do microfone</div></div></div>`:'';
 }
@@ -3135,11 +3203,11 @@ function renderRes(){
      <div class="tens" style="margin-top:8px">${H.txt}</div>
      ${MG?`<div class="tens" style="margin-top:6px;border:1.5px solid var(--tone)">🎯 As notas batem ainda melhor com <b>${F.rn} ${MG.nm.toLowerCase()}</b> (${Math.round(MG.c*100)}% das notas). A tônica é a mesma, muda o modo.<br><button class="chipb" id="ct-go-mode" style="margin-top:6px">Abrir campo ${MG.nm.toLowerCase()} ›</button></div>`:''}
    </div>
-   <h3>🏠 Campo harmônico de ${keyName(k)}</h3>
+   <h3>Campo harmônico de ${keyName(k)}</h3>
    <div class="chips">${F.chords.map(c=>`<span class="chipb" style="pointer-events:none;${c.borrowed?'border-color:#e0892b':''}"><b>${c.name}</b> <small style="color:var(--root)">${c.rn}</small></span>`).join('')}</div>
    <div class="hint">Esses são os acordes que costumam acompanhar a melodia. ${k.mi?'O V (laranja) vem da menor harmônica e quase sempre aparece.':'Comece testando I, IV, V e vi.'}</div>
    <div class="controls" style="margin-top:6px"><button class="play" id="ct-cad">▶ Ouvir a cadência do tom</button><button class="chipb" id="ct-go-campo">Abrir no Campo harmônico ›</button></div>
-   <h3>🎼 Escalas que encaixam</h3>
+   <h3>Escalas que encaixam</h3>
    ${fits.length?`<div class="hint">Com tônica em ${F.rn}, ordenadas pela % das notas cantadas que cabem nela.</div><div class="chips">${fits.map(f=>`<button class="chipb" data-ctsc="${f.i}" style="text-align:left"><b>${F.rn} ${f.nm.toLowerCase()}</b><br><small style="font-weight:500">${Math.round(f.cov*100)}% das notas${f.miss?` · ${f.miss} nota${f.miss>1?'s':''} da escala não apareceu`:''}</small></button>`).join('')}</div><div class="hint">Toque numa escala pra abrir na aba Escalas.</div>`:`<div class="hint">Nenhuma escala com essa tônica cobre bem as notas. Teste outra possibilidade de tom acima.</div>`}
    ${seqH(q=>spK(k,q))}`;
   {const P=PLAYERS['p-cant'], nb=document.getElementById('ct-cad'); if(P&&P.btn&&P.btn.id==='ct-cad'&&nb!==P.btn){nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='■ Parar'; P.btn=nb;}}
@@ -3166,10 +3234,10 @@ try{render();}catch(e){console.error(e);}
   const KB={used:false};
   const fine=()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches;}catch(e){return false;}};
   const st=document.createElement('style');
-  st.textContent='.lp-kb{display:none;position:absolute;top:-3px;right:-3px;min-width:20px;padding:1px 5px;border-radius:6px;background:var(--ink);color:var(--paper);font:700 11px/16px Inter,system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.35);pointer-events:none}'
+  st.textContent='.lp-kb{display:none;position:absolute;top:-3px;right:-3px;min-width:20px;padding:1px 5px;border-radius:6px;background:var(--ink);color:var(--paper);font:700 11px/16px Manrope,system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.35);pointer-events:none}'
    +'html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,select{-webkit-user-select:text;user-select:text}'
    +'#lp.kbon .lp-kb{display:block}#lp-kbhelp{display:none}#lp.kbon #lp-kbhelp{display:block}'
-   +'#lp-kbhelp kbd{display:inline-block;min-width:18px;padding:0 5px;margin:0 1px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--paper);font:700 12px/18px Inter,system-ui,sans-serif;text-align:center;color:var(--ink)}';
+   +'#lp-kbhelp kbd{display:inline-block;min-width:18px;padding:0 5px;margin:0 1px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--paper);font:700 12px/18px Manrope,system-ui,sans-serif;text-align:center;color:var(--ink)}';
   document.head.appendChild(st);
   function badges(){
     const el=document.getElementById('lp'); if(!el) return;
@@ -3225,7 +3293,7 @@ try{render();}catch(e){console.error(e);}
   const box=document.querySelector('#p-dic .boardbox'), info=document.getElementById('dic-name')&&document.getElementById('dic-name').closest('.card');
   const pl=document.getElementById('pl-dic'), lp=document.getElementById('lp'), mk=document.getElementById('dic-mk')&&document.getElementById('dic-mk').closest('details');
   const SEC={acorde:[h3Before(box),box,info],prog:[h3Before(pl),pl],loop:[h3Before(lp),lp],mk:[mk]};
-  const VIEWS=[['acorde','🎸 Acorde no braço'],['prog','🎼 Progressões'],['loop','🔁 Looper'],['mk','🧩 Monte seu acorde'],['tudo','Tudo']];
+  const VIEWS=[['acorde','Acorde no braço'],['prog','Progressões'],['loop','Looper'],['mk','Monte seu acorde'],['tudo','Tudo']];
   let view=ls('vd-dview')||'acorde'; if(!VIEWS.some(v=>v[0]===view)) view='acorde';
   if(mk) mk.open=true;
   const bar=document.createElement('div'); bar.id='dic-view'; bar.className='card'; bar.style.cssText='margin:12px 0 4px;padding:10px 12px;gap:4px';
@@ -3268,7 +3336,7 @@ try{render();}catch(e){console.error(e);}
   const isMet=c=>c.tagName==='H2'&&/Metr/.test(c.textContent);
   const CFG={
     campo:{def:'braco',v:[
-      ['braco','🎸 Acordes no braço',()=>[id('campo-info'),id('f-campo'),$('#p-campo .boardbox'),...wH(id('cards-campo'))]],
+      ['braco','Acordes no braço',()=>[id('campo-info'),id('f-campo'),$('#p-campo .boardbox'),...wH(id('cards-campo'))]],
       ['prog','🎼 Progressões',()=>{const c=id('prog-mode')&&id('prog-mode').closest('.controls'); return [h3B(c),c,id('solo-hint'),id('prog-campo'),...wH(id('pl-campo'))];}],
       ['build','🛠 Monte a sua',()=>wH(id('campo-build'))],
       ['extra','🚪 Além do campo',()=>[id('campo-extra-w')]]]},

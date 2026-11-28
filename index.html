@@ -6,6 +6,10 @@
 <title>Violão Decifrado · App (v4)</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+#vio-name{position:relative;display:inline-block}
+#vio-name[data-ext]{cursor:help;text-decoration:underline dotted rgba(122,106,90,.45);text-decoration-thickness:2px;text-underline-offset:6px}
+#vio-name[data-ext]::after{content:attr(data-ext);position:absolute;left:0;top:calc(100% + 8px);z-index:25;width:max-content;max-width:min(320px,80vw);padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--paper);font:600 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+#vio-name[data-ext]:hover::after,#vio-name[data-ext]:focus::after{opacity:1;visibility:visible;transform:none}
 #vio-board .cell{cursor:pointer}#vio-board .cell:hover rect{fill:rgba(255,255,255,.12)}#vio-board .oc{cursor:pointer}
 :root{
   --bg:#f6efe4; --paper:#fffaf2; --ink:#2b2118; --muted:#7a6a5a; --line:#e3d6c3;
@@ -2253,6 +2257,26 @@ function vioDetect(sh){
   const b=cand[0], others=[...new Set(cand.slice(1,4).map(nm))].filter(x=>x!==nm(b));
   return {name:nm(b),alt:'Acorde '+b.T[0]+(b.r!==bass?' com o baixo em '+R[bass]+' (inversão)':'')+(b.no5?' · sem a 5ª (normal no violão)':'')+(others.length?' · também pode ser lido como '+others.join(', '):''),root:b.r,pcs,bass};
 }
+/* nome do acorde por extenso (ex.: "C7M/E" → "Dó com sétima maior, com baixo em Mi") */
+const NOTA_EXT={C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'};
+const SUF_EXT={'':'maior','m':'menor','7':'com sétima','7M':'com sétima maior','m7':'menor com sétima','6':'com sexta','m6':'menor com sexta',
+  'sus2':'suspenso com segunda','sus4':'suspenso com quarta','7sus4':'com sétima e quarta suspensa','add9':'com nona adicionada',
+  '7(9)':'com sétima e nona','7M(9)':'com sétima maior e nona','m7(9)':'menor com sétima e nona','7(13)':'com sétima e décima terceira',
+  '7(♭9)':'com sétima e nona menor','7(#9)':'com sétima e nona aumentada','(♭5)':'com quinta diminuta','m(7M)':'menor com sétima maior',
+  'm7(♭5)':'meio-diminuto (menor com sétima e quinta diminuta)','5':'cinco (power chord: só fundamental e quinta)','6(9)':'com sexta e nona',
+  'm(add9)':'menor com nona adicionada','m7(11)':'menor com sétima e décima primeira','7(9,13)':'com sétima, nona e décima terceira',
+  '7(♭5)':'com sétima e quinta diminuta','7(#5)':'com sétima e quinta aumentada','7M(#11)':'com sétima maior e décima primeira aumentada',
+  '7M(#5)':'com sétima maior e quinta aumentada','dim':'diminuto','9sus4':'com nona e quarta suspensa','m6(9)':'menor com sexta e nona',
+  '7(#11)':'com sétima e décima primeira aumentada','7(♭13)':'com sétima e décima terceira menor','°7':'diminuto com sétima diminuta','(#5)':'aumentado'};
+function notaExt(n){return NOTA_EXT[n[0]]+(n[1]==='♯'?' sustenido':n[1]==='♭'?' bemol':'');}
+function acordeExt(name,umaNota){
+  if(!name||name==='?'||name==='—') return '';
+  if(umaNota) return notaExt(name);
+  if(name.includes(' + ')) return name.split(' + ').map(notaExt).join(' e ');
+  const [ch,bass]=name.split('/'), r=/^[A-G][♯♭]?/.exec(ch)[0], suf=ch.slice(r.length);
+  if(!(suf in SUF_EXT)) return '';
+  return notaExt(r)+' '+SUF_EXT[suf]+(bass?', com baixo em '+notaExt(bass):'');
+}
 function renderVio(){
   const svg=document.getElementById('vio-board'), sh=VIO.sh, NF=12,nut=74,fw=56,top=26,sp=32, W=nut+NF*fw+14, H=top+5*sp+44;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nut; svg.dataset.fw=fw; svg.dataset.nf=NF; svg.style.minWidth='760px';
@@ -2275,7 +2299,10 @@ function renderVio(){
       else if(VIO.lab) s+=`<text x="${cx}" y="${y+4}" font-size="10" text-anchor="middle" fill="#f3e7d3" opacity=".55">${R[pc]}</text>`;
       s+=`</g>`;}}
   svg.innerHTML=s;
-  document.getElementById('vio-name').textContent=d?d.name:'—';
+  const vn=document.getElementById('vio-name'), ext=d?acordeExt(d.name,d.pcs.length===1):'';
+  vn.textContent=d?d.name:'—';
+  if(ext){vn.dataset.ext=ext; vn.setAttribute('aria-label',d.name+': '+ext); vn.tabIndex=0;}
+  else{delete vn.dataset.ext; vn.removeAttribute('aria-label'); vn.removeAttribute('tabindex');}
   document.getElementById('vio-alt').textContent=d?d.alt:'Toque nas casas pra montar um acorde';
   document.getElementById('vio-notes').innerHTML=d?'<b>Notas:</b> '+[...new Set(sh.map((f,i)=>f===null?null:(OPEN[i]+f)%12).filter(x=>x!==null))].map(pc=>`${R[pc]} <small style="color:var(--muted)">(${VIV[(pc-d.root+12)%12]})</small>`).join(' · ')+' <span class="hint">· vermelho = fundamental</span>':'';
   document.getElementById('vio-dia').innerHTML=d&&sh.some(f=>f!==null)?chordSVG(sh,d.root):'';

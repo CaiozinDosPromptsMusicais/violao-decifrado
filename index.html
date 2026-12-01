@@ -864,7 +864,7 @@ E|-----------------|</pre>
       <div class="tens" id="esc-info"></div>
     </div>
     <div class="boardbox">
-      <div class="controls"><button class="play" id="esc-feel"><i class=lc-play></i> Sentir a escala</button><div class="seg" data-board="esc"><button class="on" data-m="nota">Nomes das notas</button><button data-m="grau">Graus</button></div></div>
+      <div class="controls"><button class="play" id="esc-feel"><i class=lc-play></i> Sentir a escala</button><div class="seg" data-board="esc"><button class="on" data-m="nota">Nomes das notas</button><button data-m="grau">Graus</button></div><button class="chipb tg" id="esc-all" title="Mostra também as notas que não fazem parte da escala"><i class=lc-circle-dot></i> Todas as notas</button></div>
       <div class="chips" id="esc-pos"></div>
       <div class="hint" style="font-size:13px;margin:4px 0">O <i class=lc-play></i> toca uma frase com as notas da escala por cima do acorde da tônica. Se escolher uma posição, a frase fica nela.</div>
       <div class="scroll"><svg id="board-esc"></svg></div>
@@ -941,6 +941,7 @@ E|-----------------|</pre>
 <script>
 const NAMES=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
 const NAMES_SHARP={1:'C♯',6:'F♯',8:'G♯'};
+const OUTDEG={0:'1',1:'♭2',2:'2',3:'♭3',4:'3',5:'4',6:'♯4',7:'5',8:'♭6',9:'6',10:'♭7',11:'7'};
 const INT={0:'1',1:'♭9',2:'9',3:'♭3',4:'3',5:'4',6:'♭5',7:'5',8:'♭6',9:'6',10:'♭7',11:'7M'};
 const OPEN=[4,9,2,7,11,4];           // E A D G B E (grave → aguda)
 const OPEN_MIDI=[40,45,50,55,59,64];
@@ -1225,10 +1226,12 @@ function renderBoard(key){
       const inChord=ch&&ch.tones.includes(pc);
       const x=f===0?nutX-28:nutX+(f-0.5)*fw, y=top+r*sp;
       s+=`<rect data-s="${si}" data-f="${f}" x="${x-fw/2}" y="${y-sp/2}" width="${f===0?40:fw}" height="${sp}" fill="transparent" style="cursor:pointer"/>`;
-      if(!inScale&&!inChord) continue;
-      if(key==='dic'&&ch&&window.DSHOW){const isR=pc===ch.root; if(isR?!DSHOW.r:inChord?!DSHOW.c:!DSHOW.p) continue;}
+      const outN=!inScale&&!inChord;
+      if(outN&&!d.all) continue;
+      if(key==='dic'&&ch&&window.DSHOW&&!outN){const isR=pc===ch.root; if(isR?!DSHOW.r:inChord?!DSHOW.c:!DSHOW.p) continue;}
       let fill,stroke='none',txt='#fff',rad=12,op=1;
-      if(ch){
+      if(outN){fill='var(--chip)';stroke='#c9c4de';txt='var(--faint)';rad=10;op=d.pos?0.3:0.9;}
+      else if(ch){
         if(pc===ch.root) fill='var(--root)';
         else if(inChord) fill=(!inScale)?'#e0892b':'var(--tone)';
         else {fill='var(--bead)';txt='var(--faint)';rad=9;op=0.55;}
@@ -1242,7 +1245,7 @@ function renderBoard(key){
       if(ch&&d.avoid&&inScale&&!inChord&&ch.tones.includes((pc+11)%12)){stroke='#e5484d'; dash=' stroke-dasharray="3 2"';}
       if(ch&&ch.tgt===pc) tgt=true;
       if(WIN&&(f<WIN[0]||f>WIN[1])){op*=0.22; tgt=false;}
-      const label=st.mode==='nota'?((ch&&ch.sp&&ch.sp[pc])||(d.spell&&d.spell[pc])||NAMES[pc]):((!ch&&d.degs&&d.scale.indexOf(pc)>=0)?d.degs[d.scale.indexOf(pc)][1]:INT[(pc-refRoot+12)%12]);
+      const label=outN?(st.mode==='nota'?NAMES[pc]:(ch?INT[(pc-ch.root+12)%12]:OUTDEG[(pc-d.scale[0]+12)%12])):st.mode==='nota'?((ch&&ch.sp&&ch.sp[pc])||(d.spell&&d.spell[pc])||NAMES[pc]):((!ch&&d.degs&&d.scale.indexOf(pc)>=0)?d.degs[d.scale.indexOf(pc)][1]:INT[(pc-(ch?refRoot:d.scale[0])+12)%12]);
       s+=`<g data-s="${si}" data-f="${f}" style="cursor:pointer" opacity="${op}">${tgt?`<circle cx="${x}" cy="${y}" r="${rad+4.5}" fill="none" stroke="#ffae1a" stroke-width="3.5" class="tgt"/>`:''}<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" stroke="${fill==='var(--bead)'&&!dash?'#cbb89c':stroke}" stroke-width="${dash?2:1.5}"${dash}/>`;
       if(rad>9||true) s+=`<text x="${x}" y="${y+4}" font-size="${rad>9?11:9}" text-anchor="middle" fill="${txt}" font-weight="700">${label}</text>`;
       s+='</g>';
@@ -1253,6 +1256,7 @@ function renderBoard(key){
   leg.innerHTML=ch
     ?`<span><i class="dot" style="background:var(--root)"></i>Fundamental do ${ch.name.replace(/ \(=.*\)/,'')}</span><span><i class="dot" style="background:var(--tone)"></i>Outras notas do acorde</span><span><i class="dot" style="background:var(--paper);border:1px solid var(--faint)"></i>Resto da escala</span>${ch.borrowed?'<span><i class="dot" style="background:#e0892b"></i>Nota de fora do campo</span>':''}${d.avoid?`<span><i class="dot" style="background:var(--paper);border:2px solid #ffae1a"></i>Alvo: ${(ch.sp&&ch.sp[ch.tgt])||(d.spell&&d.spell[ch.tgt])||NAMES[ch.tgt]}</span><span><i class="dot" style="background:var(--paper);border:1.5px dashed #e5484d"></i>Tensa: só de passagem</span>`:''}<span>Graus contados a partir de ${(ch.sp&&ch.sp[ch.root])||(d.spell&&d.spell[ch.root])||NAMES[ch.root]}</span>`
     :`<span><i class="dot" style="background:var(--root)"></i>${(d.spell&&d.spell[d.scale[0]])||NAMES[d.scale[0]]} (tônica)</span><span><i class="dot" style="background:var(--paper);border:1px solid var(--ink)"></i>Notas da escala</span>${d.chords&&d.chords.length>1?'<span>Toque num acorde acima pra acender as notas dele</span>':''}`;
+  if(d.all) leg.innerHTML+=`<span><i class="dot" style="background:var(--chip);border:1px solid #c9c4de"></i>Fora da escala${ch?'':' (grau contado da tônica)'}</span>`;
   document.querySelectorAll('#chips-'+key+' .chipb').forEach((b,i)=>b.classList.toggle('on',i-1===st.chord||(i===0&&st.chord===null)));
 }
 
@@ -1607,6 +1611,7 @@ document.getElementById('esc-types').innerHTML=SCALES.map(([g,l])=>`<div class="
 document.querySelectorAll('#esc-roots .chipb').forEach((b,i)=>b.onclick=()=>{esc.root=i;renderEsc();playScale();});
 document.querySelectorAll('#esc-types .chipb').forEach(b=>b.onclick=()=>{esc.type=+b.dataset.si;renderEsc();playScale();});
 document.getElementById('esc-play').onclick=playScale;
+document.getElementById('esc-all').onclick=e=>{DATA.esc.all=!DATA.esc.all; e.currentTarget.classList.toggle('on',DATA.esc.all); renderBoard('esc'); if(typeof renderPos==='function'&&escx.pos>=0) renderPos();};
 document.querySelectorAll('.seg[data-board="esc"] button').forEach(b=>b.onclick=()=>{state.esc.mode=b.dataset.m;b.parentNode.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));renderBoard('esc');});
 renderEsc();
 

@@ -459,6 +459,13 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
 .lp-emp-opts .chipb b{font:800 14px VDMus,VDNota,Sora,sans-serif}
 .lp-emp-opts .chipb small{font-weight:500;font-size:11.5px;color:var(--muted)}
 .lp-emp-opts .chipb.on{background:#7c5cd6;border-color:#7c5cd6;color:#fff}.lp-emp-opts .chipb.on small{color:#ece6ff}
+.lp-emp-opts .chipb{position:relative;padding-right:30px}
+.lp-grip{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;padding:6px 3px;color:#9a8ad6;cursor:grab;touch-action:none}
+.lp-emp-opts .chipb.on .lp-grip{color:#ece6ff}
+.lp-emp-opts .chipb{cursor:grab}
+.lp-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);min-width:64px;padding:8px 12px;border-radius:999px;border:3px dashed #7c5cd6;background:#fff;color:var(--ink);font:800 16px VDMus,VDNota,Sora,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(60,40,140,.28);display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#lp-pads.lp-drop::after{content:'Solte aqui';position:absolute;inset:0;border-radius:50%;border:3px dashed #b9a8f0;background:rgba(124,92,214,.06);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3%;font:800 13px Sora,sans-serif;color:#7c5cd6;pointer-events:none;transition:background .12s}
+#lp-pads.lp-over::after{background:rgba(124,92,214,.16);border-color:#7c5cd6}
 /* progressões: guia de solo */
 .plg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .plc{position:relative;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:6px 4px 9px;text-align:center;background:var(--paper);transition:background .15s,box-shadow .15s}
@@ -2308,7 +2315,7 @@ function lpStatus(){
 function renderLooper(){
   const el=document.getElementById('lp'); if(!el) return; const {F,k}=lpField(); LP.F=F; if(LP.cur>=F.chords.length) LP.cur=0;
   const pl=lpPlaying(), bpb=lpBeatsPerBar(), FN={T:'#2f9d86',S:'#c98a1b',D:'#d9482b'};
-  const fcol=c=>/Dominante/.test(c.fn)?FN.D:/Subdominante/.test(c.fn)?FN.S:FN.T;
+  const fcol=c=>c.emp?'#7c5cd6':/Dominante/.test(c.fn)?FN.D:/Subdominante/.test(c.fn)?FN.S:FN.T;
   const recLbl={off:'<i class=lc-circle-dot></i> Gravar loop',arm:'<i class=lc-x></i> Cancelar',on:'<i class=lc-square></i> Terminar gravação',closing:'<i class=lc-hourglass></i> Fechando…'}[LP.rec];
   const hasLoop=LP.loop.length>0;
   el.innerHTML=`<div class="hint" style="margin-bottom:10px"><b>1.</b> Aperte <i class=lc-play></i> Tocar &nbsp;<b>2.</b> Toque nos graus pra trocar o acorde &nbsp;<b>3.</b> Quer repetir? <i class=lc-circle-dot></i> Gravar loop</div>
@@ -2324,13 +2331,14 @@ function renderLooper(){
    <div id="lp-pads" style="position:relative;width:min(100%,360px);aspect-ratio:1;margin:6px auto 0">
      <div style="position:absolute;inset:13%;border-radius:50%;border:2px dashed var(--chip)"></div>
      <div style="position:absolute;inset:31%;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none"><div id="lp-cname" style="font:800 clamp(22px,7vw,30px) VDMus,VDNota,Sora,sans-serif;line-height:1"></div><div id="lp-crn" class="hint" style="font-size:13px;margin-top:2px"></div></div>
-     ${F.chords.slice(0,F.nBase).map((c,i)=>{const n=F.nBase, a=-Math.PI/2+i*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a); return `<button class="lp-pad" data-lp="${i}" data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border:3px solid ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:12px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(15px,4.6vw,20px) VDMus,VDNota,Sora,sans-serif;line-height:1.1">${c.name}</span></button>`;}).join('')}
+     ${(()=>{const n=F.chords.length, tp=F.scale[0], ord=F.chords.map((c,i)=>i).sort((a,b)=>((F.chords[a].root-tp+12)%12)-((F.chords[b].root-tp+12)%12)||a-b), s=Math.min(23,74*Math.sin(Math.PI/n)*0.92), f=s/23;
+       return ord.map((i,r)=>{const c=F.chords[i], a=-Math.PI/2+r*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a), em=i>=F.nBase; return `<button class="lp-pad${em?' lp-epad':''}" data-lp="${i}" ${em?`data-emid="${c.emp}"`:''} data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" title="${em?c.feel+' (arraste pra fora do relógio pra tirar)':''}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${s.toFixed(2)}%;aspect-ratio:1;margin:${(-s/2).toFixed(2)}% 0 0 ${(-s/2).toFixed(2)}%;border:3px ${em?'dashed':'solid'} ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:${em?'none':'manipulation'};display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:${(12*f).toFixed(1)}px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(${(13*f).toFixed(1)}px,${(4.6*f).toFixed(2)}vw,${(20*f).toFixed(1)}px) VDMus,VDNota,Sora,sans-serif;line-height:1.1">${c.name}</span></button>`;}).join('');})()}
    </div>
    <div class="hint" style="margin-top:6px;font-size:13px"><span style="color:${FN.T}"><i class=lc-dot></i></span> repouso &nbsp;<span style="color:${FN.S}"><i class=lc-dot></i></span> afastamento &nbsp;<span style="color:${FN.D}"><i class=lc-dot></i></span> tensão (pede volta ao I)${F.chords.length>F.nBase?` &nbsp;<span style="color:#7c5cd6"><i class=lc-dot></i></span> empréstimo`:''}</div>
    <div class="lp-emp">
      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap"><b><i class=lc-sparkles></i> Empréstimos modais</b><span class="hint" style="font-size:12.5px">acordes de fora do campo que soam bem em ${F.rn} ${k?'menor':'maior'}</span></div>
-     ${F.chords.length>F.nBase?`<div class="lp-emp-pads">${F.chords.slice(F.nBase).map((c,j)=>`<button class="lp-pad lp-epad" data-lp="${F.nBase+j}" data-col="#7c5cd6" aria-label="${c.rn} ${c.name}"><span class="r">${c.rn}</span><b>${c.name}</b></button>`).join('')}</div>`:`<div class="hint" style="font-size:13px;margin:6px 0">Toque nos botões abaixo pra colocar um empréstimo. Ele vira um botão roxo aqui e entra na música e no loop como os outros.</div>`}
-     <div class="lp-emp-opts">${LP_EMP[k].map(o=>{const c=lpEmpChord(F,o), on=LP.emp[k].includes(o[0]); return `<button class="chipb ${on?'on':''}" data-emp="${o[0]}" title="${o[8]}"><b>${on?'✓':'+'} ${c.rn} · ${c.name}</b><small>do ${o[7]}: ${o[8]}</small></button>`;}).join('')}</div>
+     <div class="hint" style="font-size:13px;margin:6px 0"><b>Arraste</b> um acorde daqui pro relógio (ou só toque nele). Ele entra no lugar certo da roda, entre os graus vizinhos, e toca e grava como os outros. Pra tirar, arraste ele pra fora do relógio.</div>
+     <div class="lp-emp-opts">${LP_EMP[k].map(o=>{const c=lpEmpChord(F,o), on=LP.emp[k].includes(o[0]); return `<button class="chipb ${on?'on':''}" data-emp="${o[0]}" title="${o[8]}"><span class="lp-grip" aria-hidden="true">⠿</span><b>${on?'✓':'+'} ${c.rn} · ${c.name}</b><small>do ${o[7]}: ${o[8]}</small></button>`;}).join('')}</div>
    </div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
      <button class="play big" id="lp-play" style="width:100%"><i class=lc-play></i> Tocar</button>
@@ -2346,8 +2354,10 @@ function renderLooper(){
      <div class="hint" style="font-size:13px;margin-top:8px">Campo de <b>${F.rn} ${k?'menor':'maior'}</b>${LP.form==='tet'?' em tétrades':''}, puxado do acorde escolhido lá em cima. Se trocar o acorde lá, o loop é transposto junto. Os botões <b>Maior/Menor</b> e <b>Tríades/Tétrades</b> acima da roda trocam na hora, sem parar a música e sem apagar o loop.</div></div>`;
   if(pl){const P=PLAYERS['p-dic'], nb=document.getElementById('lp-play'); nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='<i class=lc-square></i> Parar'; P.btn=nb;}
   lpPaint();
-  el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>lpPad(+b.dataset.lp));
-  el.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>lpEmpToggle(b.dataset.emp));
+  el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{if(Date.now()-(LP.dragT||0)<350) return; lpPad(+b.dataset.lp);});
+  el.querySelectorAll('[data-emid]').forEach(b=>b.onpointerdown=e=>{if(e.button>0) return; const id=b.dataset.emid; lpDrag(e,b.innerHTML,'#7c5cd6',inside=>{if(!inside) lpEmpToggle(id);});});
+  el.querySelectorAll('[data-emp]').forEach(b=>{b.onclick=()=>{if(Date.now()-(LP.dragT||0)<350) return; lpEmpToggle(b.dataset.emp);};
+    b.onpointerdown=e=>{if(e.button>0) return; if(e.pointerType!=='mouse'&&!e.target.closest('.lp-grip')) return; const id=b.dataset.emp; lpDrag(e,b.querySelector('b').textContent.replace(/^[+✓] (no relógio )?/,''),'#7c5cd6',inside=>{if(inside&&!LP.emp[lpField().k].includes(id)) lpEmpToggle(id);});};});
   el.querySelectorAll('#lp-kind button').forEach(b=>b.onclick=()=>lpSwitch({kind:+b.dataset.lk}));
   el.querySelectorAll('#lp-form button').forEach(b=>b.onclick=()=>lpSwitch({form:b.dataset.f}));
   document.getElementById('lp-play').onclick=e=>lpPlay(e.currentTarget);
@@ -2389,6 +2399,17 @@ function lpEmpToggle(id){
   const added=!old.includes(id); renderLooper();
   if(added&&!lpPlaying()){const i=LP.F.nBase+LP.emp[k].indexOf(id); LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[i],c.currentTime+0.01);} lpPaint();}
   else if(lpPlaying()&&LP.cur!==was) lpCut(LP.cur);
+}
+/* arrastar acorde pro relógio (ou pra fora dele): onEnd(soltouDentroDoRelogio) */
+function lpDrag(e,html,col,onEnd){
+  const x0=e.clientX, y0=e.clientY, pid=e.pointerId, wheel=document.getElementById('lp-pads'); if(!wheel) return; let g=null;
+  const inW=(x,y)=>{const r=wheel.getBoundingClientRect(); return Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2))<=r.width/2;};
+  const mv=ev=>{ if(ev.pointerId!==pid) return;
+    if(!g){ if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<8) return; g=document.createElement('div'); g.className='lp-ghost'; g.style.borderColor=col; g.innerHTML=html; document.body.appendChild(g); wheel.classList.add('lp-drop'); }
+    ev.preventDefault(); g.style.left=ev.clientX+'px'; g.style.top=ev.clientY+'px'; wheel.classList.toggle('lp-over',inW(ev.clientX,ev.clientY)); };
+  const up=ev=>{ if(ev.pointerId!==pid) return; removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up);
+    if(!g) return; g.remove(); wheel.classList.remove('lp-drop','lp-over'); LP.dragT=Date.now(); onEnd(ev.type==='pointerup'&&inW(ev.clientX,ev.clientY)); };
+  addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up);
 }
 function lpBars(seq){const n=lpBeatsPerBar(), out=[]; for(let i=0;i<seq.length;i+=n){const names=[...new Set(seq.slice(i,i+n).map(x=>LP.F.chords[x]?LP.F.chords[x].name:'?'))]; out.push(names.join(' → '));} return out;}
 function lpDia(){const c=LP.F&&LP.F.chords[LP.cur], d=document.getElementById('lp-dia'); if(!d||!c) return;
@@ -3750,7 +3771,7 @@ try{render();}catch(e){console.error(e);}
     const el=document.getElementById('lp'); if(!el) return;
     el.classList.toggle('kbon',KB.used||fine());
     const minor=LP.F&&LP.F.chords.length>7;
-    el.querySelectorAll('#lp-pads [data-lp]').forEach(b=>{const i=+b.dataset.lp, k=i<7?LBL[i]:'H';
+    el.querySelectorAll('#lp-pads [data-lp]').forEach(b=>{const i=+b.dataset.lp, k=i<7?LBL[i]:'H'; if(LP.F&&i>=LP.F.nBase) return;
       if(!b.querySelector('.lp-kb')) b.insertAdjacentHTML('beforeend',`<kbd class="lp-kb">${k}</kbd>`);
       b.title=`Tecla ${k}${i<7?' ou '+(i+1):''}`;});
     if(!document.getElementById('lp-kbhelp')){
@@ -3784,7 +3805,7 @@ try{render();}catch(e){console.error(e);}
       const q=document.getElementById(code==='KeyM'?'lp-kind':'lp-form'); if(q&&q.animate) q.animate([{filter:'brightness(1.4)'},{filter:'none'}],{duration:260});
       return; }
     const i=degreeOf(code); if(i<0) return;
-    if(!LP.F||i>=LP.F.chords.length) return;   // H só existe no campo menor
+    if(!LP.F||i>=LP.F.nBase) return;   // H só existe no campo menor
     e.preventDefault();
     if(!KB.used){KB.used=true; const el=document.getElementById('lp'); if(el) el.classList.add('kbon');}
     lpPad(i);

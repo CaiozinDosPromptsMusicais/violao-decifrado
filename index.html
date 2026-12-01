@@ -448,6 +448,17 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
 .tn-bar{flex:1 1 100%;height:5px;border-radius:5px;background:var(--chip);overflow:hidden;order:9}
 .tn-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--tone));border-radius:5px}
 .tn-box .play,.tn-box .chipb{margin:0}
+/* looper: empréstimos modais */
+.lp-emp{margin-top:12px;border:2px dashed #cfc3f3;border-radius:16px;padding:10px 12px;background:#faf8ff}
+.lp-emp>div:first-child b{color:#5b3fc4}
+.lp-emp-pads{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.lp-epad{flex:0 0 auto;min-width:74px;height:64px;padding:4px 10px;border:3px solid #7c5cd6;border-radius:18px;background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s}
+.lp-epad .r{font-size:12px;opacity:.8;line-height:1}.lp-epad b{font:800 19px/1.1 VDMus,VDNota,Sora,sans-serif}
+.lp-emp-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:8px}
+.lp-emp-opts .chipb{margin:0;text-align:left;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.lp-emp-opts .chipb b{font:800 14px VDMus,VDNota,Sora,sans-serif}
+.lp-emp-opts .chipb small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.lp-emp-opts .chipb.on{background:#7c5cd6;border-color:#7c5cd6;color:#fff}.lp-emp-opts .chipb.on small{color:#ece6ff}
 /* progressões: guia de solo */
 .plg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .plc{position:relative;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:6px 4px 9px;text-align:center;background:var(--paper);transition:background .15s,box-shadow .15s}
@@ -2262,8 +2273,27 @@ function pChokeAll(t){['rh','bass','n','pad'].forEach(g=>pChoke(g,t,true)); PV.s
 
 /* ---------- Looper de acordes (aba Acordes) ---------- */
 const LRHY=[{n:'Sem batida · acorde parado',sig:'4/4',sub:1,p:'SSSS',bpm:80}].concat(RHY);
-const LP={tim:'pn',bufT:[],kind:null,form:'tri',rhy:0,bpm:LRHY[0].bpm,clk:false,cur:0,next:null,rec:'off',buf:[],loop:[],useLoop:false,pos:0,startLoop:false,beat:-1,F:null};
-function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; return {F:computeField(dic.root,k,LP.form),k};}
+const LP={emp:{0:[],1:[]},tim:'pn',bufT:[],kind:null,form:'tri',rhy:0,bpm:LRHY[0].bpm,clk:false,cur:0,next:null,rec:'off',buf:[],loop:[],useLoop:false,pos:0,startLoop:false,beat:-1,F:null};
+const LSX={0:0,3:2,4:2,6:4,7:4,8:4,9:6,10:6,11:6};
+/* empréstimos modais do looper: [id, semitons da tônica, grau (grafia), tríade, tétrade, cifra tríade, cifra tétrade, de onde vem, como soa] */
+const LP_EMP={0:[
+ ['iv',5,3,'menor','m7','iv','iv7','menor paralelo','Sombra e saudade. Clássico: IV → iv → I.'],
+ ['bVII',10,6,'maior','7','♭VII','♭VII7','mixolídio','Som de rock e pop: I → ♭VII → IV → I.'],
+ ['bVI',8,5,'maior','7M','♭VI','♭VI7M','menor paralelo','Épico, de trilha de filme: ♭VI → ♭VII → I.'],
+ ['bIII',3,2,'maior','7M','♭III','♭III7M','menor paralelo','Ousado e brilhante, comum no rock.'],
+ ['v',7,4,'menor','m7','v','v7','mixolídio','V menor: tira a tensão, som modal e relaxado.'],
+ ['iio',2,1,'dim (tríade)','m7(♭5)','ii°','iiø','menor paralelo','Prepara o V com mais drama: iiø → V → I.'],
+ ['bII',1,1,'maior','7M','♭II','♭II7M','frígio','Napolitano: escuro, fica lindo antes do V.'],
+ ['II',2,1,'maior','7','II','II7','lídio','II maior: brilho de sonho, som "lídio".']],
+ 1:[
+ ['IV',5,3,'maior','7','IV','IV7','dórico','Uma luz no tom menor: i → IV (som de "Oye como va").'],
+ ['ii',2,1,'menor','m7','ii','ii7','dórico','ii menor no lugar do iiø: mais suave.'],
+ ['bII',1,1,'maior','7M','♭II','♭II7M','frígio','Som flamenco: ♭II → i.'],
+ ['I',0,0,'maior','7M','I','I7M','tom maior paralelo','Terça de picardia: termina a música menor num acorde maior.'],
+ ['vi',9,5,'dim (tríade)','m7(♭5)','vi°','viø','menor melódica','Passagem suave entre o IV e o V.']]};
+function lpEmpChord(F,o){const tet=LP.form==='tet', pc=F.scale[0];
+  return mkChord(spellName(F.rn,pc,o[1],o[2]),(pc+o[1])%12,tet?o[4]:o[3],{rn:tet?o[6]:o[5],fn:'Empréstimo · '+o[7],emp:o[0],feel:o[8]});}
+function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; const F=computeField(dic.root,k,LP.form); F.nBase=F.chords.length; F.chords=F.chords.concat(LP.emp[k].map(id=>lpEmpChord(F,LP_EMP[k].find(o=>o[0]===id)))); return {F,k};}
 function lpBeatsPerBar(){const P=LRHY[LP.rhy]; return P.p.length/(P.sig==='6/8'?3:P.sub);}
 function lpPlaying(){const P=PLAYERS['p-dic']; return !!(P&&P.btn&&P.btn.id==='lp-play');}
 function lpStatus(){
@@ -2294,9 +2324,14 @@ function renderLooper(){
    <div id="lp-pads" style="position:relative;width:min(100%,360px);aspect-ratio:1;margin:6px auto 0">
      <div style="position:absolute;inset:13%;border-radius:50%;border:2px dashed var(--chip)"></div>
      <div style="position:absolute;inset:31%;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none"><div id="lp-cname" style="font:800 clamp(22px,7vw,30px) VDMus,VDNota,Sora,sans-serif;line-height:1"></div><div id="lp-crn" class="hint" style="font-size:13px;margin-top:2px"></div></div>
-     ${F.chords.map((c,i)=>{const n=F.chords.length, a=-Math.PI/2+i*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a); return `<button class="lp-pad" data-lp="${i}" data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border:3px solid ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:12px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(15px,4.6vw,20px) VDMus,VDNota,Sora,sans-serif;line-height:1.1">${c.name}</span></button>`;}).join('')}
+     ${F.chords.slice(0,F.nBase).map((c,i)=>{const n=F.nBase, a=-Math.PI/2+i*2*Math.PI/n, x=50+37*Math.cos(a), y=50+37*Math.sin(a); return `<button class="lp-pad" data-lp="${i}" data-col="${fcol(c)}" aria-label="${c.rn} ${c.name}" style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;border:3px solid ${fcol(c)};border-radius:50%;padding:0;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s"><span style="font-size:12px;opacity:.8;line-height:1">${c.rn}</span><span style="font:800 clamp(15px,4.6vw,20px) VDMus,VDNota,Sora,sans-serif;line-height:1.1">${c.name}</span></button>`;}).join('')}
    </div>
-   <div class="hint" style="margin-top:6px;font-size:13px"><span style="color:${FN.T}"><i class=lc-dot></i></span> repouso &nbsp;<span style="color:${FN.S}"><i class=lc-dot></i></span> afastamento &nbsp;<span style="color:${FN.D}"><i class=lc-dot></i></span> tensão (pede volta ao I)</div>
+   <div class="hint" style="margin-top:6px;font-size:13px"><span style="color:${FN.T}"><i class=lc-dot></i></span> repouso &nbsp;<span style="color:${FN.S}"><i class=lc-dot></i></span> afastamento &nbsp;<span style="color:${FN.D}"><i class=lc-dot></i></span> tensão (pede volta ao I)${F.chords.length>F.nBase?` &nbsp;<span style="color:#7c5cd6"><i class=lc-dot></i></span> empréstimo`:''}</div>
+   <div class="lp-emp">
+     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap"><b><i class=lc-sparkles></i> Empréstimos modais</b><span class="hint" style="font-size:12.5px">acordes de fora do campo que soam bem em ${F.rn} ${k?'menor':'maior'}</span></div>
+     ${F.chords.length>F.nBase?`<div class="lp-emp-pads">${F.chords.slice(F.nBase).map((c,j)=>`<button class="lp-pad lp-epad" data-lp="${F.nBase+j}" data-col="#7c5cd6" aria-label="${c.rn} ${c.name}"><span class="r">${c.rn}</span><b>${c.name}</b></button>`).join('')}</div>`:`<div class="hint" style="font-size:13px;margin:6px 0">Toque nos botões abaixo pra colocar um empréstimo. Ele vira um botão roxo aqui e entra na música e no loop como os outros.</div>`}
+     <div class="lp-emp-opts">${LP_EMP[k].map(o=>{const c=lpEmpChord(F,o), on=LP.emp[k].includes(o[0]); return `<button class="chipb ${on?'on':''}" data-emp="${o[0]}" title="${o[8]}"><b>${on?'✓':'+'} ${c.rn} · ${c.name}</b><small>do ${o[7]}: ${o[8]}</small></button>`;}).join('')}</div>
+   </div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
      <button class="play big" id="lp-play" style="width:100%"><i class=lc-play></i> Tocar</button>
      <button class="chipb" id="lp-rec" ${LP.rec==='closing'?'disabled':''} style="width:100%;font-weight:800;${LP.rec!=='off'?'background:#d9482b;color:#fff':''}">${recLbl}</button></div>
@@ -2312,6 +2347,7 @@ function renderLooper(){
   if(pl){const P=PLAYERS['p-dic'], nb=document.getElementById('lp-play'); nb.dataset.lbl=P.btn.dataset.lbl; nb.classList.add('playing'); nb.innerHTML='<i class=lc-square></i> Parar'; P.btn=nb;}
   lpPaint();
   el.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>lpPad(+b.dataset.lp));
+  el.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>lpEmpToggle(b.dataset.emp));
   el.querySelectorAll('#lp-kind button').forEach(b=>b.onclick=()=>lpSwitch({kind:+b.dataset.lk}));
   el.querySelectorAll('#lp-form button').forEach(b=>b.onclick=()=>lpSwitch({form:b.dataset.f}));
   document.getElementById('lp-play').onclick=e=>lpPlay(e.currentTarget);
@@ -2330,22 +2366,36 @@ function renderLooper(){
 function lpSwitch(o){
   const cur=lpField().k, nk=o.kind!==undefined?o.kind:cur, nf=o.form||LP.form;
   if(nk===cur&&nf===LP.form) return;
-  const n=computeField(dic.root,nk,nf,false).chords.length, fx=i=>i>=n?4:i;   /* o V emprestado do menor (H) vira o V do maior */
+  const n=computeField(dic.root,nk,nf,false).chords.length, ob=LP.F?LP.F.nBase:n, oi=LP.emp[cur], ni=LP.emp[nk];
+  /* o V emprestado do menor (H) vira o V do maior; um empréstimo continua se existir no outro tom, senão vira o I */
+  const fx=i=>{if(i<ob) return i>=n?4:i; const j=ni.indexOf(oi[i-ob]); return j>=0?n+j:0;};
   LP.kind=nk; LP.form=nf;
+  lpRemap(fx);
+  renderLooper();
+  if(lpPlaying()) lpCut(LP.cur);
+  else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[LP.cur],c.currentTime);}}
+}
+function lpRemap(fx){
   LP.cur=fx(LP.cur); if(LP.next!==null) LP.next=fx(LP.next);
   LP.loop=LP.loop.map(fx); LP.buf=LP.buf.map(fx);
   if(LP.lq){LP.lq.c0=fx(LP.lq.c0); LP.lq.ev.forEach(e=>e.c=fx(e.c));}
   (LP.plog||[]).forEach(p=>{p.c=fx(p.c); p.prev=fx(p.prev);});
-  renderLooper();
-  if(lpPlaying()) lpCut(LP.cur);
-  else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[LP.cur],c.currentTime);}}
+}
+/* liga/desliga um empréstimo: os índices do loop são remapeados; um acorde retirado vira o I */
+function lpEmpToggle(id){
+  const k=lpField().k, b=LP.F.nBase, old=LP.emp[k].slice(), was=LP.cur;
+  LP.emp[k]=old.includes(id)?old.filter(x=>x!==id):LP_EMP[k].map(o=>o[0]).filter(x=>x===id||old.includes(x));
+  lpRemap(i=>{if(i<b) return i; const j=LP.emp[k].indexOf(old[i-b]); return j>=0?b+j:0;});
+  const added=!old.includes(id); renderLooper();
+  if(added&&!lpPlaying()){const i=LP.F.nBase+LP.emp[k].indexOf(id); LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[i],c.currentTime+0.01);} lpPaint();}
+  else if(lpPlaying()&&LP.cur!==was) lpCut(LP.cur);
 }
 function lpBars(seq){const n=lpBeatsPerBar(), out=[]; for(let i=0;i<seq.length;i+=n){const names=[...new Set(seq.slice(i,i+n).map(x=>LP.F.chords[x]?LP.F.chords[x].name:'?'))]; out.push(names.join(' → '));} return out;}
 function lpDia(){const c=LP.F&&LP.F.chords[LP.cur], d=document.getElementById('lp-dia'); if(!d||!c) return;
   if(d.dataset.k!==c.name+c.shape.join()){d.dataset.k=c.name+c.shape.join(); d.innerHTML=chordSVG(c.shape,c.root); const sv=d.querySelector('svg'); if(sv){sv.style.width='100%';sv.style.height='auto';}
   document.getElementById('lp-name').textContent=c.name; document.getElementById('lp-fn').textContent=c.rn+' · '+c.fn;}
   const cn=document.getElementById('lp-cname'); if(cn){cn.textContent=c.name; document.getElementById('lp-crn').textContent=c.rn+' · '+c.fn.split(' ·')[0];}}
-function lpPaint(){const pl=lpPlaying(); document.querySelectorAll('#lp-pads [data-lp]').forEach(b=>{const i=+b.dataset.lp,on=i===LP.cur,col=b.dataset.col; b.style.background=on?col:'var(--paper)'; b.style.color=on?'#fff':'var(--ink)'; b.style.transform=on?'scale(1.1)':'none'; b.style.boxShadow=on?'0 4px 14px rgba(0,0,0,.18)':'none';});
+function lpPaint(){const pl=lpPlaying(); document.querySelectorAll('#lp [data-lp]').forEach(b=>{const i=+b.dataset.lp,on=i===LP.cur,col=b.dataset.col; b.style.background=on?col:'var(--paper)'; b.style.color=on?'#fff':'var(--ink)'; b.style.transform=on?'scale(1.1)':'none'; b.style.boxShadow=on?'0 4px 14px rgba(0,0,0,.18)':'none';});
   lpDia(); const st=document.getElementById('lp-st'); if(st) st.innerHTML=lpStatus();}
 function lpPad(i){
   if(!lpPlaying()){LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[i],c.currentTime+0.01);} lpPaint(); return;}
@@ -2598,7 +2648,6 @@ function renderMk(){
 }
 
 /* ================= CAMPO: além do campo ================= */
-const LSX={0:0,3:2,4:2,6:4,7:4,8:4,9:6,10:6,11:6};
 function mkChord(rootName,r,tn,extra){
   const T=TYPES.find(x=>x[0]===tn); let nm=rootName; if(/𝄪|𝄫/.test(nm)) nm=NAMES[r];
   const spl=n0=>{const o={};T[2].forEach(x=>o[(r+x)%12]=spellName(n0,r,x%12,LSX[x%12]??GDEG[x%12]));return o;}, dbl=o=>Object.values(o).some(n=>/𝄪|𝄫/.test(n));

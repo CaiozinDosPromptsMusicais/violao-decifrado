@@ -2300,8 +2300,12 @@ const LP_EMP={0:[
  ['vi',9,5,'dim (tríade)','m7(♭5)','vi°','viø','menor melódica','Passagem suave entre o IV e o V.']]};
 function lpEmpChord(F,o,form){const tet=(form||LP.form)==='tet', pc=F.scale[0];
   return mkChord(spellName(F.rn,pc,o[1],o[2]),(pc+o[1])%12,tet?o[4]:o[3],{rn:tet?o[6]:o[5],fn:'Empréstimo · '+o[7],emp:o[0],feel:o[8]});}
-function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; const F=computeField(dic.root,k,LP.form); F.nBase=F.chords.length; const ids=LP.emp[k].map(id=>LP_EMP[k].find(o=>o[0]===id)), of=LP.form==='tri'?'tet':'tri'; F.chords=F.chords.concat(ids.map(o=>lpEmpChord(F,o))); F.alt=computeField(dic.root,k,of).chords.concat(ids.map(o=>lpEmpChord(F,o,of))); return {F,k};}
-/* acorde do looper: índice >= 100 = o mesmo grau com a sétima natural trocada (tecla 7) */
+function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; const F=computeField(dic.root,k,LP.form); F.nBase=F.chords.length; const ids=LP.emp[k].map(id=>LP_EMP[k].find(o=>o[0]===id)), of=LP.form==='tri'?'tet':'tri'; F.chords=F.chords.concat(ids.map(o=>lpEmpChord(F,o))); F.alt=F.chords.map(lpSev); return {F,k};}
+/* acorde do looper: índice >= 100 = o mesmo grau com a sétima (menor) posta ou tirada pela tecla 7 */
+function lpSev(c){const b=c.ints.slice(0,3), has=c.ints.length>3&&c.ints.includes(10), T=findType(has?b:b.concat(10)); if(!T) return c;
+  const T0=findType(c.ints), nm=T0&&c.name.endsWith(T0[1])?c.name.slice(0,c.name.length-T0[1].length):NAMES[c.root];
+  const rb=(c.rn.match(/^[♭♯]*[IViv]+/)||[c.rn])[0], suf={'7':'7','m7':'7','m7(♭5)':'ø','7sus4':'7sus4','7(#5)':'7(♯5)','dim (tríade)':'°','aumentado':'+'}[T[0]]??'';
+  return mkChord(nm,c.root,T[0],{rn:rb+suf,fn:c.fn,emp:c.emp,feel:c.feel});}
 function lpCh(x){if(!LP.F) return null; return x>=100?(LP.F.alt[x-100]||LP.F.chords[x-100]):LP.F.chords[x];}
 function lpBeatsPerBar(){const P=LRHY[LP.rhy]; return P.p.length/(P.sig==='6/8'?3:P.sub);}
 function lpPlaying(){const P=PLAYERS['p-dic']; return !!(P&&P.btn&&P.btn.id==='lp-play');}
@@ -2382,7 +2386,7 @@ function lpSwitch(o){
   /* o V emprestado do menor (H) vira o V do maior; um empréstimo continua se existir no outro tom, senão vira o I */
   const fx=i=>{if(i<ob) return i>=n?4:i; const j=ni.indexOf(oi[i-ob]); return j>=0?n+j:0;};
   const fch=nf!==LP.form; LP.kind=nk; LP.form=nf;
-  lpRemap(fx,fch);   /* trocar tríade/tétrade desfaz a tecla 7 */
+  lpRemap(fx);
   renderLooper();
   if(lpPlaying()) lpCut(LP.cur);
   else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',lpCh(LP.cur),c.currentTime);}}
@@ -3779,7 +3783,7 @@ try{render();}catch(e){console.error(e);}
     if(!document.getElementById('lp-kbhelp')){
       const pads=document.getElementById('lp-pads'); if(!pads) return;
       const k=s=>s.split(' ').map(x=>`<kbd>${x}</kbd>`).join('');
-      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9"><i class=lc-keyboard></i> <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6')} (o vii fica só no ${k('L')}).${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('7')} põe ou tira a sétima natural do acorde que está tocando · ${k('Espaço')} tocar/parar · ${k('R')} gravar loop · ${k('M')} maior/menor · ${k('T')} tríades/tétrades</div>`);
+      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9"><i class=lc-keyboard></i> <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6')} (o vii fica só no ${k('L')}).${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('7')} põe ou tira a sétima no acorde que está tocando (D → D7, Am → Am7, C7M → C7) · ${k('Espaço')} tocar/parar · ${k('R')} gravar loop · ${k('M')} maior/menor · ${k('T')} tríades/tétrades</div>`);
     }
   }
   const _rl=renderLooper; renderLooper=function(){_rl.apply(this,arguments); badges();};

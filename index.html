@@ -2298,9 +2298,11 @@ const LP_EMP={0:[
  ['bII',1,1,'maior','7M','♭II','♭II7M','frígio','Som flamenco: ♭II → i.'],
  ['I',0,0,'maior','7M','I','I7M','tom maior paralelo','Terça de picardia: termina a música menor num acorde maior.'],
  ['vi',9,5,'dim (tríade)','m7(♭5)','vi°','viø','menor melódica','Passagem suave entre o IV e o V.']]};
-function lpEmpChord(F,o){const tet=LP.form==='tet', pc=F.scale[0];
+function lpEmpChord(F,o,form){const tet=(form||LP.form)==='tet', pc=F.scale[0];
   return mkChord(spellName(F.rn,pc,o[1],o[2]),(pc+o[1])%12,tet?o[4]:o[3],{rn:tet?o[6]:o[5],fn:'Empréstimo · '+o[7],emp:o[0],feel:o[8]});}
-function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; const F=computeField(dic.root,k,LP.form); F.nBase=F.chords.length; F.chords=F.chords.concat(LP.emp[k].map(id=>lpEmpChord(F,LP_EMP[k].find(o=>o[0]===id)))); return {F,k};}
+function lpField(){const iv=TYPES[dic.type][2]; const minor=iv.includes(3)&&!iv.includes(4); const k=LP.kind===null?(minor?1:0):LP.kind; const F=computeField(dic.root,k,LP.form); F.nBase=F.chords.length; const ids=LP.emp[k].map(id=>LP_EMP[k].find(o=>o[0]===id)), of=LP.form==='tri'?'tet':'tri'; F.chords=F.chords.concat(ids.map(o=>lpEmpChord(F,o))); F.alt=computeField(dic.root,k,of).chords.concat(ids.map(o=>lpEmpChord(F,o,of))); return {F,k};}
+/* acorde do looper: índice >= 100 = o mesmo grau com a sétima natural trocada (tecla 7) */
+function lpCh(x){if(!LP.F) return null; return x>=100?(LP.F.alt[x-100]||LP.F.chords[x-100]):LP.F.chords[x];}
 function lpBeatsPerBar(){const P=LRHY[LP.rhy]; return P.p.length/(P.sig==='6/8'?3:P.sub);}
 function lpPlaying(){const P=PLAYERS['p-dic']; return !!(P&&P.btn&&P.btn.id==='lp-play');}
 function lpStatus(){
@@ -2313,7 +2315,7 @@ function lpStatus(){
   return 'Parado · toque num grau pra ouvir, ou aperte <i class=lc-play></i>';
 }
 function renderLooper(){
-  const el=document.getElementById('lp'); if(!el) return; const {F,k}=lpField(); LP.F=F; if(LP.cur>=F.chords.length) LP.cur=0;
+  const el=document.getElementById('lp'); if(!el) return; const {F,k}=lpField(); LP.F=F; if(LP.cur%100>=F.chords.length) LP.cur=0;
   const pl=lpPlaying(), bpb=lpBeatsPerBar(), FN={T:'#2f9d86',S:'#c98a1b',D:'#d9482b'};
   const fcol=c=>c.emp?'#7c5cd6':/Dominante/.test(c.fn)?FN.D:/Subdominante/.test(c.fn)?FN.S:FN.T;
   const recLbl={off:'<i class=lc-circle-dot></i> Gravar loop',arm:'<i class=lc-x></i> Cancelar',on:'<i class=lc-square></i> Terminar gravação',closing:'<i class=lc-hourglass></i> Fechando…'}[LP.rec];
@@ -2366,7 +2368,7 @@ function renderLooper(){
   const cl=document.getElementById('lp-clr'); if(cl) cl.onclick=()=>{LP.loop=[];LP.useLoop=false;LP.startLoop=false;renderLooper();};
   document.getElementById('lp-rhy').onchange=e=>{const old=lpBeatsPerBar(); LP.rhy=+e.target.value; LP.bpm=LRHY[LP.rhy].bpm; if(lpBeatsPerBar()!==old){LP.loop=[];LP.useLoop=false;LP.startLoop=false;} LP.rec='off';LP.buf=[]; const was=lpPlaying(), wl=LP.useLoop; if(was) withPl(PLAYERS['p-dic'],stopAll); renderLooper(); if(was){LP.startLoop=wl; lpPlay(document.getElementById('lp-play'));}};
   document.getElementById('lp-clk').onclick=e=>{LP.clk=!LP.clk;e.currentTarget.classList.toggle('on',LP.clk);};
-  el.querySelectorAll('#lp-tim button').forEach(b=>b.onclick=()=>{LP.tim=b.dataset.tm; el.querySelectorAll('#lp-tim button').forEach(x=>x.classList.toggle('on',x===b)); if(!lpPlaying()){const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[LP.cur],c.currentTime+0.01);}}});
+  el.querySelectorAll('#lp-tim button').forEach(b=>b.onclick=()=>{LP.tim=b.dataset.tm; el.querySelectorAll('#lp-tim button').forEach(x=>x.classList.toggle('on',x===b)); if(!lpPlaying()){const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',lpCh(LP.cur),c.currentTime+0.01);}}});
   const r=document.getElementById('lp-r'), v=document.getElementById('lp-v');
   r.oninput=()=>{LP.bpm=+r.value; v.value=LP.bpm;};
   v.oninput=()=>{const n=+v.value; if(n>=40&&n<=220){LP.bpm=n; r.value=n;}};
@@ -2379,13 +2381,13 @@ function lpSwitch(o){
   const n=computeField(dic.root,nk,nf,false).chords.length, ob=LP.F?LP.F.nBase:n, oi=LP.emp[cur], ni=LP.emp[nk];
   /* o V emprestado do menor (H) vira o V do maior; um empréstimo continua se existir no outro tom, senão vira o I */
   const fx=i=>{if(i<ob) return i>=n?4:i; const j=ni.indexOf(oi[i-ob]); return j>=0?n+j:0;};
-  LP.kind=nk; LP.form=nf;
-  lpRemap(fx);
+  const fch=nf!==LP.form; LP.kind=nk; LP.form=nf;
+  lpRemap(fx,fch);   /* trocar tríade/tétrade desfaz a tecla 7 */
   renderLooper();
   if(lpPlaying()) lpCut(LP.cur);
-  else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[LP.cur],c.currentTime);}}
+  else {const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',lpCh(LP.cur),c.currentTime);}}
 }
-function lpRemap(fx){
+function lpRemap(f0,strip){ const fx=i=>i>=100?(strip?0:100)+f0(i-100):f0(i);
   LP.cur=fx(LP.cur); if(LP.next!==null) LP.next=fx(LP.next);
   LP.loop=LP.loop.map(fx); LP.buf=LP.buf.map(fx);
   if(LP.lq){LP.lq.c0=fx(LP.lq.c0); LP.lq.ev.forEach(e=>e.c=fx(e.c));}
@@ -2397,7 +2399,7 @@ function lpEmpToggle(id){
   LP.emp[k]=old.includes(id)?old.filter(x=>x!==id):LP_EMP[k].map(o=>o[0]).filter(x=>x===id||old.includes(x));
   lpRemap(i=>{if(i<b) return i; const j=LP.emp[k].indexOf(old[i-b]); return j>=0?b+j:0;});
   const added=!old.includes(id); renderLooper();
-  if(added&&!lpPlaying()){const i=LP.F.nBase+LP.emp[k].indexOf(id); LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[i],c.currentTime+0.01);} lpPaint();}
+  if(added&&!lpPlaying()){const i=LP.F.nBase+LP.emp[k].indexOf(id); LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',lpCh(i),c.currentTime+0.01);} lpPaint();}
   else if(lpPlaying()&&LP.cur!==was) lpCut(LP.cur);
 }
 /* arrastar acorde pro relógio (ou pra fora dele): onEnd(soltouDentroDoRelogio) */
@@ -2411,15 +2413,15 @@ function lpDrag(e,html,col,onEnd){
     if(!g) return; g.remove(); wheel.classList.remove('lp-drop','lp-over'); LP.dragT=Date.now(); onEnd(ev.type==='pointerup'&&inW(ev.clientX,ev.clientY)); };
   addEventListener('pointermove',mv,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up);
 }
-function lpBars(seq){const n=lpBeatsPerBar(), out=[]; for(let i=0;i<seq.length;i+=n){const names=[...new Set(seq.slice(i,i+n).map(x=>LP.F.chords[x]?LP.F.chords[x].name:'?'))]; out.push(names.join(' → '));} return out;}
-function lpDia(){const c=LP.F&&LP.F.chords[LP.cur], d=document.getElementById('lp-dia'); if(!d||!c) return;
+function lpBars(seq){const n=lpBeatsPerBar(), out=[]; for(let i=0;i<seq.length;i+=n){const names=[...new Set(seq.slice(i,i+n).map(x=>lpCh(x)?lpCh(x).name:'?'))]; out.push(names.join(' → '));} return out;}
+function lpDia(){const c=LP.F&&lpCh(LP.cur), d=document.getElementById('lp-dia'); if(!d||!c) return;
   if(d.dataset.k!==c.name+c.shape.join()){d.dataset.k=c.name+c.shape.join(); d.innerHTML=chordSVG(c.shape,c.root); const sv=d.querySelector('svg'); if(sv){sv.style.width='100%';sv.style.height='auto';}
   document.getElementById('lp-name').textContent=c.name; document.getElementById('lp-fn').textContent=c.rn+' · '+c.fn;}
   const cn=document.getElementById('lp-cname'); if(cn){cn.textContent=c.name; document.getElementById('lp-crn').textContent=c.rn+' · '+c.fn.split(' ·')[0];}}
-function lpPaint(){const pl=lpPlaying(); document.querySelectorAll('#lp [data-lp]').forEach(b=>{const i=+b.dataset.lp,on=i===LP.cur,col=b.dataset.col; b.style.background=on?col:'var(--paper)'; b.style.color=on?'#fff':'var(--ink)'; b.style.transform=on?'scale(1.1)':'none'; b.style.boxShadow=on?'0 4px 14px rgba(0,0,0,.18)':'none';});
+function lpPaint(){const pl=lpPlaying(); document.querySelectorAll('#lp [data-lp]').forEach(b=>{const i=+b.dataset.lp,on=i===LP.cur%100,col=b.dataset.col; {const sp=b.querySelectorAll('span'); if(sp.length>=2){if(b.dataset.rn===undefined){b.dataset.rn=sp[0].textContent; b.dataset.nm=sp[1].textContent;} const c=on&&LP.cur>=100?lpCh(LP.cur):null; sp[0].textContent=c?c.rn:b.dataset.rn; sp[1].textContent=c?c.name:b.dataset.nm;}} b.style.background=on?col:'var(--paper)'; b.style.color=on?'#fff':'var(--ink)'; b.style.transform=on?'scale(1.1)':'none'; b.style.boxShadow=on?'0 4px 14px rgba(0,0,0,.18)':'none';});
   lpDia(); const st=document.getElementById('lp-st'); if(st) st.innerHTML=lpStatus();}
 function lpPad(i){
-  if(!lpPlaying()){LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',LP.F.chords[i],c.currentTime+0.01);} lpPaint(); return;}
+  if(!lpPlaying()){LP.cur=i; const c=ac(); if(c){pChokeAll(c.currentTime); pChord('D',lpCh(i),c.currentTime+0.01);} lpPaint(); return;}
   if(LP.useLoop){LP.useLoop=false; renderLooper();}
   if(AC){(LP.plog=LP.plog||[]).push({t:AC.currentTime+0.01,c:i,prev:LP.cur}); if(LP.plog.length>400) LP.plog.shift();}
   LP.cur=i; LP.next=null;
@@ -2482,7 +2484,7 @@ function lpCut(i){
     const nx=K.hist.find(e=>e.t>now+0.01);
     if(nx){K.i=nx.abs; K.t=nx.t; K.hist=K.hist.filter(e=>e.t<=now+0.01);}
     const gap=nx?nx.t-now:1;
-    pChokeAll(now); if(LP.rhy===0) lpHit('S',LP.F.chords[i],now+0.01); else if(gap>0.08) lpHit('D',LP.F.chords[i],now+0.01);
+    pChokeAll(now); if(LP.rhy===0) lpHit('S',lpCh(i),now+0.01); else if(gap>0.08) lpHit('D',lpCh(i),now+0.01);
   });
 }
 function lpStep(i,t,fresh){
@@ -2510,8 +2512,8 @@ function lpStep(i,t,fresh){
       at(t,()=>{document.querySelectorAll('#lp-beats span').forEach((x,k)=>x.style.background=k===bi?(bar0&&k===0?'var(--root)':'var(--tone)'):'var(--paper)'); lpPaint();
         if(LP.useLoop){const n=lpBeatsPerBar(), bar=Math.floor(((LP.pos-1+LP.loop.length)%LP.loop.length)/n); document.querySelectorAll('#lp-seq [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===bar));}});
     }}
-    const c=LP.F.chords[LP.cur]; if(c) lpHit(R.p[i],c,t);
-    mid.forEach(m=>{const te=t+m.dt; LP.cur=m.c; pChokeAll(te); lpHit(LP.rhy===0?'S':'D',LP.F.chords[m.c],te); at(te,lpPaint);});
+    const c=lpCh(LP.cur); if(c) lpHit(R.p[i],c,t);
+    mid.forEach(m=>{const te=t+m.dt; LP.cur=m.c; pChokeAll(te); lpHit(LP.rhy===0?'S':'D',lpCh(m.c),te); at(te,lpPaint);});
 }
 var lpReady=true; renderLooper();
 
@@ -3773,11 +3775,11 @@ try{render();}catch(e){console.error(e);}
     const minor=LP.F&&LP.F.chords.length>7;
     el.querySelectorAll('#lp-pads [data-lp]').forEach(b=>{const i=+b.dataset.lp, k=i<7?LBL[i]:'H'; if(LP.F&&i>=LP.F.nBase) return;
       if(!b.querySelector('.lp-kb')) b.insertAdjacentHTML('beforeend',`<kbd class="lp-kb">${k}</kbd>`);
-      b.title=`Tecla ${k}${i<7?' ou '+(i+1):''}`;});
+      b.title=`Tecla ${k}${i<6?' ou '+(i+1):''}`;});
     if(!document.getElementById('lp-kbhelp')){
       const pads=document.getElementById('lp-pads'); if(!pads) return;
       const k=s=>s.split(' ').map(x=>`<kbd>${x}</kbd>`).join('');
-      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9"><i class=lc-keyboard></i> <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6 7')}.${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('Espaço')} tocar/parar · ${k('R')} gravar loop · ${k('M')} maior/menor · ${k('T')} tríades/tétrades</div>`);
+      pads.insertAdjacentHTML('afterend',`<div id="lp-kbhelp" class="hint" style="font-size:13px;margin-top:8px;line-height:1.9"><i class=lc-keyboard></i> <b>Teclado:</b> mãos na posição de digitar. Esquerda ${k('A S D F')} = I a IV, direita ${k('J K L')} = V a vii (os indicadores, no F e no J, ficam no IV e no V). Também vale ${k('1 2 3 4 5 6')} (o vii fica só no ${k('L')}).${minor?` ${k('H')} = V maior emprestado (fica colado no ${k('J')}, que é o v menor).`:''}<br>${k('7')} põe ou tira a sétima natural do acorde que está tocando · ${k('Espaço')} tocar/parar · ${k('R')} gravar loop · ${k('M')} maior/menor · ${k('T')} tríades/tétrades</div>`);
     }
   }
   const _rl=renderLooper; renderLooper=function(){_rl.apply(this,arguments); badges();};
@@ -3785,7 +3787,7 @@ try{render();}catch(e){console.error(e);}
 
   function degreeOf(code){
     let i=KEYS.indexOf(code); if(i>=0) return i;
-    let m=/^(?:Digit|Numpad)([1-7])$/.exec(code); if(m) return +m[1]-1;
+    let m=/^(?:Digit|Numpad)([1-6])$/.exec(code); if(m) return +m[1]-1;
     if(code==='KeyH') return 7;
     return -1;
   }
@@ -3803,6 +3805,10 @@ try{render();}catch(e){console.error(e);}
     if(code==='KeyM'||code==='KeyT'){ e.preventDefault(); if(e.repeat) return;
       if(code==='KeyM') lpSwitch({kind:1-lpField().k}); else lpSwitch({form:LP.form==='tri'?'tet':'tri'});
       const q=document.getElementById(code==='KeyM'?'lp-kind':'lp-form'); if(q&&q.animate) q.animate([{filter:'brightness(1.4)'},{filter:'none'}],{duration:260});
+      return; }
+    if(code==='Digit7'||code==='Numpad7'){ if(!LP.F) return; e.preventDefault(); if(e.repeat) return;
+      const ni=LP.cur>=100?LP.cur-100:LP.cur+100; lpPad(ni);
+      const b=document.querySelector(`#lp-pads [data-lp="${ni%100}"]`); if(b&&b.animate) b.animate([{filter:'brightness(1.3)'},{filter:'none'}],{duration:220});
       return; }
     const i=degreeOf(code); if(i<0) return;
     if(!LP.F||i>=LP.F.nBase) return;   // H só existe no campo menor
@@ -3930,7 +3936,7 @@ try{render();}catch(e){console.error(e);}
   if(typeof LP==='undefined'||typeof lpPad!=='function') return;
   /* som na hora: agenda no instante atual, não 10 ms depois */
   lpPad=function(i){
-    if(!lpPlaying()){LP.cur=i; const c=ac(); if(c){const t=c.currentTime; pChokeAll(t); pChord('D',LP.F.chords[i],t);} lpPaint(); return;}
+    if(!lpPlaying()){LP.cur=i; const c=ac(); if(c){const t=c.currentTime; pChokeAll(t); pChord('D',lpCh(i),t);} lpPaint(); return;}
     const wasLoop=LP.useLoop; LP.useLoop=false;
     if(AC){(LP.plog=LP.plog||[]).push({t:AC.currentTime,c:i,prev:LP.cur}); if(LP.plog.length>400) LP.plog.shift();}
     LP.cur=i; LP.next=null;
@@ -3945,7 +3951,7 @@ try{render();}catch(e){console.error(e);}
       const nx=K.hist.find(e=>e.t>now+0.01);
       if(nx){K.i=nx.abs; K.t=nx.t; K.hist=K.hist.filter(e=>e.t<=now+0.01);}
       const gap=nx?nx.t-now:1;
-      pChokeAll(now); if(LP.rhy===0) lpHit('S',LP.F.chords[i],now); else if(gap>0.08) lpHit('D',LP.F.chords[i],now);
+      pChokeAll(now); if(LP.rhy===0) lpHit('S',lpCh(i),now); else if(gap>0.08) lpHit('D',lpCh(i),now);
     });
   };
   /* toca no pointerdown (mouse ou dedo encostou), não no click (que só vem ao soltar) */

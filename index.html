@@ -599,7 +599,7 @@ body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
         <h1 class="ld-h1">Entenda o que você <em>toca</em>.</h1>
         <p class="ld-sub">Acordes, escalas e campo harmônico desenhados no braço do violão, com som. Em qualquer tom, direto no navegador, sem instalar nada.</p>
         <div class="ld-cta"><button class="ld-btn pri" data-ld="dic">Começar agora →</button><button class="ld-btn sec" data-ld="fund">Nunca estudei teoria</button></div>
-        <div class="ld-facts"><div><b>12</b>tons</div><div><b>36</b>tipos de acorde</div><div><b>3</b>níveis de estudo</div></div>
+        <div class="ld-facts"><div><b>12</b>tons</div><div><b>48</b>tipos de acorde</div><div><b>3</b>níveis de estudo</div></div>
       </div>
       <div class="ld-vis" aria-hidden="true">
         <div class="ld-tag">Campo de C: C · Dm · Em · F · G · Am · B°</div>
@@ -906,6 +906,7 @@ E|-----------------|</pre>
       <div class="tens" id="dic-scale"></div>
       <div class="tens" id="dic-fields"></div>
       <div class="tens" id="dic-solo"></div>
+      <div id="dic-bass"></div>
       <div class="grid" id="dic-shapes" style="margin-top:4px"></div>
     </div>
     <h3>Progressões neste tom <span class='hint'>(básico ao avançado)</span></h3>
@@ -1482,13 +1483,47 @@ const DIC_ROOTS=MIN_ROOTS;
 const ALT={'C♯':'D♭','D♭':'C♯','E♭':'D♯','F♯':'G♭','G♯':'A♭','A♭':'G♯','B♭':'A♯'};
 const CS={'maior':['jônio (escala maior)',[0,2,4,5,7,9,11]],'menor':['eólio (menor natural)',[0,2,3,5,7,8,10]],'7':['mixolídio',[0,2,4,5,7,9,10]],'7M':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m7':['dórico',[0,2,3,5,7,9,10]],'6':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m6':['dórico',[0,2,3,5,7,9,10]],'sus2':['mixolídio',[0,2,4,5,7,9,10]],'sus4':['mixolídio',[0,2,4,5,7,9,10]],'7sus4':['mixolídio',[0,2,4,5,7,9,10]],'add9':['jônio (escala maior)',[0,2,4,5,7,9,11]],'7(9)':['mixolídio',[0,2,4,5,7,9,10]],'7M(9)':['lídio',[0,2,4,6,7,9,11]],'m7(9)':['dórico',[0,2,3,5,7,9,10]],'7(13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭9)':['mixolídio ♭9 ♭13 (frígio dominante)',[0,1,4,5,7,8,10]],'7(#9)':['alterada',[0,1,3,4,6,8,10]],'(♭5)':['tons inteiros',[0,2,4,6,8,10]],'m(7M)':['menor melódica',[0,2,3,5,7,9,11]],'m7(♭5)':['lócrio',[0,1,3,5,6,8,10]],'5 (power chord)':['pentatônica menor',[0,3,5,7,10]],'6(9)':['pentatônica maior',[0,2,4,7,9]],'m(add9)':['eólio (menor natural)',[0,2,3,5,7,8,10]],'m7(11)':['dórico',[0,2,3,5,7,9,10]],'7(9,13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭5)':['tons inteiros',[0,2,4,6,8,10]],'7(#5)':['tons inteiros',[0,2,4,6,8,10]],'7M(#11)':['lídio',[0,2,4,6,7,9,11]],'7M(#5)':['lídio aumentado',[0,2,4,6,8,9,11]],'dim (tríade)':['lócrio',[0,1,3,5,6,8,10]],'9sus4':['mixolídio',[0,2,4,5,7,9,10]],'m6(9)':['dórico',[0,2,3,5,7,9,10]],'7(#11)':['lídio dominante',[0,2,4,6,7,9,10]],'7(♭13)':['mixolídio ♭13',[0,2,4,5,7,8,10]],'°7 (diminuto)':['diminuta (tom-semitom)',[0,2,3,5,6,8,9,11]],'aumentado':['tons inteiros',[0,2,4,6,8,10]],'7sus2':['mixolídio',[0,2,4,5,7,9,10]],'7sus4(♭9)':['frígio',[0,1,3,5,7,8,10]],'m7(9,11)':['dórico',[0,2,3,5,7,9,10]],'m7(13)':['dórico',[0,2,3,5,7,9,10]],'7M(13)':['jônio (escala maior)',[0,2,4,5,7,9,11]],'7(9,#11)':['lídio dominante',[0,2,4,6,7,9,10]],'7M(9,#11)':['lídio',[0,2,4,6,7,9,11]],'m(7M,9)':['menor melódica',[0,2,3,5,7,9,11]],'m7(♭5,9)':['lócrio ♮2',[0,2,3,5,6,8,10]],'7(♭9,13)':['dominante diminuta (semitom-tom)',[0,1,3,4,6,7,9,10]],'7(♭9,♭13)':['mixolídio ♭9 ♭13 (frígio dominante)',[0,1,4,5,7,8,10]],'7(#9,♭13)':['alterada',[0,1,3,4,6,8,10]]};
 const FEEL={'maior':'Alegria, estabilidade, chegada.','menor':'Tristeza, seriedade, introspecção.','7':'Tensão com sabor de blues; quer ir pra frente.','7M':'Nostalgia, sofisticação, bossa nova.','m7':'Melancolia suave, groove tranquilo.','6':'Retrô, ensolarado, final de bossa.','m6':'Melancolia doce, jazz cigano.','sus2':'Aberto, etéreo, moderno.','sus4':'Suspense, pergunta no ar; pede resolução.','7sus4':'Expectativa elegante antes do 7.','add9':'Brilho, esperança.','7(9)':'Groove, soul, funk, samba-jazz.','7M(9)':'Sonhador, sofisticado, MPB.','m7(9)':'Tristeza elegante, neo-soul.','7(13)':'Jazz elegante; resolve de forma doce.','7(♭9)':'Drama e sombra; puxa pra acorde menor.','7(#9)':'Cru, agressivo, rock/blues (Hendrix).','(♭5)':'Estranho, tenso, meio desafinado de propósito.','m(7M)':'Mistério, suspense noir.','m7(♭5)':'Melancolia tensa, inquieta.','aumentado':'Estranheza, sonho; algo vai mudar.','5 (power chord)':'Neutro e pesado: rock, punk, metal.','6(9)':'Leve e aberto; ótimo pra terminar uma música.','m(add9)':'Tristeza bonita, cinematográfica.','m7(11)':'Modal, flutuante, neo-soul.','7(9,13)':'Funk, soul, jazz chique.','7(♭5)':'Tensão estranha, jazz moderno.','7(#5)':'Tensão sonhadora que pede resolução.','7M(#11)':'Mágico, flutuante, trilha de filme.','7M(#5)':'Brilhante e estranho ao mesmo tempo.','dim (tríade)':'Instável, de passagem.','°7 (diminuto)':'Drama de cinema; passagem cromática.','9sus4':'Moderno, aberto, gospel e soul.','m6(9)':'Melancolia sofisticada, bossa nova.','7(#11)':'Brilhante e misterioso, jazz e trilha.','7(♭13)':'Tensão sombria que pede resolução em menor.','7sus2':'Aberto e moderno, sem cara de maior nem de menor.','7sus4(♭9)':'Sombrio e exótico, clima frígio e flamenco.','m7(9,11)':'Menor cheio e espaçoso, jazz modal e neo-soul.','m7(13)':'Menor com luz (dórico): groove, soul e funk.','7M(13)':'Maior aveludado, final sofisticado de bossa.','7(9,#11)':'Dominante brilhante e flutuante, sem pressa de resolver.','7M(9,#11)':'Mágico e suspenso, som lídio de trilha de filme.','m(7M,9)':'Mistério e suspense, trilha de filme noir.','m7(♭5,9)':'Meio-diminuto mais macio, pede o V7 de um tom menor.','7(♭9,13)':'Tensão doce e cheia, muito usada no choro e no jazz.','7(♭9,♭13)':'Tensão escura que resolve num acorde menor.','7(#9,♭13)':'Dominante alterado: tensão máxima antes da tônica.'};
-const dic={root:0,type:0};
+const dic={root:0,type:0,bass:0};
 DATA.dic={scale:[],chords:[{}]}; state.dic={mode:'nota',chord:0};
 function shapeFor(pc,key,offs){
   const rs=key==='A'?1:0; let r=(pc-OPEN[rs]+12)%12;
   const v=offs.filter(o=>o!==null), mn=Math.min(...v);
   if(r+mn<0) r+=12;
   return offs.map(o=>o===null?null:r+o);
+}
+/* ---------- acorde com baixo (C/E, C/G, C/A…): inversões e baixo fora do acorde ---------- */
+/* formas com a nota bi (distância da fundamental) no baixo: a pronta (se servir) primeiro, depois as achadas no braço */
+function slashForms(pc,ti,bi,max){
+  const [lbl,,iv]=TYPES[ti], bp=(pc+bi)%12, seen=new Set(), out=[], push=s=>{const J=JSON.stringify(s); if(!seen.has(J)){seen.add(J); out.push(s);}};
+  const lowF=s=>{const p=s.filter(x=>x!==null&&x>0); return p.length?Math.min(...p):0;};
+  const ps=window.VD_PL&&VD_PL.plSlash?VD_PL.plSlash(TYPES[ti],pc,bi):null; if(ps) push(ps);
+  let V=chordVoicings(pc,iv,lbl,bp); if(!V.length) V=chordVoicings(pc,iv,lbl,bp,4);
+  V.sort((a,b)=>b.sc-a.sc).forEach(v=>{ if(out.length<(max||8)) push(v.sh); });
+  return out.slice(0,ps?1:0).concat(out.slice(ps?1:0).sort((a,b)=>lowF(a)-lowF(b)));
+}
+/* "C/A" tem as notas de Am7: mostra o outro nome quando o baixo vira a fundamental de um acorde conhecido */
+function slashAlias(pcs,bp){
+  const rel=[...new Set(pcs.concat(bp).map(p=>(p-bp+12)%12))].sort((a,b)=>a-b);
+  return TYPES.find(t=>{const s=[...new Set(t[2].map(v=>v%12))].sort((a,b)=>a-b); return s.length===rel.length&&s.every((v,i)=>v===rel[i]);})||null;
+}
+var BINT=["1","♭2","2","♭3","3","4","♯4","5","♭6","6","♭7","7M"], BNAME=["fundamental","2ª menor","2ª maior","3ª menor","3ª maior","4ª justa","4ª aumentada","5ª justa","6ª menor","6ª maior","7ª menor","7ª maior"];
+function dicBassName(pc,bi,spell){const bp=(pc+bi)%12; return (spell&&spell[bp])||NAMES[bp];}
+function dicBassPanel(pc,lbl,iv,spell,nm){
+  const inChord=iv.map(v=>v%12), INV={3:'1ª inversão',5:'2ª inversão',7:'3ª inversão'};
+  const chip=(bi,sub)=>`<button class="chipb ${dic.bass===bi?'on':''}" data-bi="${bi}"><b>${bi?'/'+dicBassName(pc,bi,spell):'Normal'}</b> <small>${sub}</small></button>`;
+  const inv=ivOrd(lbl,iv).filter(v=>v%12).map(v=>{const l=ivLab(lbl,iv,v), n=ivNum(lbl,iv,v); return chip(v%12,(INV[n]&&!(n===7&&/^6|𝄫7/.test(l))?INV[n]+' · ':'')+l+' no baixo');}).join('');
+  const out=[...Array(12).keys()].filter(b=>b&&!inChord.includes(b)).map(b=>chip(b,BINT[b]+" no baixo")).join('');
+  let info='';
+  if(dic.bass){const bp=(pc+dic.bass)%12, bn=dicBassName(pc,dic.bass,spell);
+    if(inChord.includes(dic.bass)){const l=ivLab(lbl,iv,dic.bass), n=ivNum(lbl,iv,dic.bass);
+      info=`<b>${nm}/${bn}</b> (lê-se "${nm} com baixo em ${bn}"): as mesmas notas do ${nm}, só que a mais grave é a <b>${(IVNAME[l]||l).split(" (")[0]} (${l})</b>${INV[n]&&!(n===7&&/^6|𝄫7/.test(l))?` (é a <b>${INV[n]}</b>)`:''}. Inversões servem pra fazer o baixo andar de um acorde pro outro por passos curtos (ex.: C → C/B → Am).`;}
+    else{const A=slashAlias(iv.map(v=>(pc+v)%12),bp);
+      info=`<b>${nm}/${bn}</b> (lê-se "${nm} com baixo em ${bn}"): o ${bn} não é nota do ${nm}. É a <b>${BNAME[dic.bass]} (${BINT[dic.bass]})</b> contada a partir do ${spell[pc]||NAMES[pc]}, e entra só no baixo, por baixo do acorde inteiro.${A?` Juntando tudo, as notas são as mesmas de um <b>${bn}${A[1]}</b> (${A[0]}).`:''}`;}}
+  return `<div class="grp" style="margin-top:6px">Baixo: a nota mais grave do acorde</div>
+    <div class="chips">${chip(0,'fundamental no baixo')}</div>
+    <div class="hint" style="margin:6px 0 2px">Inversões: uma nota do próprio acorde no baixo</div><div class="chips">${inv}</div>
+    <details class="dbs-more"${dic.bass&&!inChord.includes(dic.bass)?' open':''}><summary class="hint">Baixo fora do acorde (outras notas)</summary><div class="chips" style="margin-top:6px">${out}</div></details>
+    ${info?`<div class="tens" style="margin-top:8px">${info}</div>`:''}`;
 }
 function renderDic(){
   const [lbl,suf,iv,sh]=TYPES[dic.type], pc=dic.root;
@@ -1498,16 +1533,28 @@ function renderDic(){
   if(Object.values(spell).some(n=>/𝄪|𝄫/.test(n))&&ALT[rn]){const s2=mk(ALT[rn]); if(!Object.values(s2).some(n=>/𝄪|𝄫/.test(n))){rn=ALT[rn];spell=s2;}}
   plainDbl(spell,pc,lbl,iv);
   const nm=rn+suf, ord=ivOrd(lbl,iv), tones=iv.map(i=>(pc+i)%12);
-  document.getElementById('dic-name').textContent=nm;
-  document.getElementById('dic-notes').textContent=ord.map(i=>spell[(pc+i)%12]).join(' · ')+'  ('+ord.map(i=>ivLab(lbl,iv,i)).join(' ')+')';
+  if(dic._t!==dic.type){dic._t=dic.type; dic.bass=0;} /* trocou o tipo: volta pro baixo normal */
+  const bi=dic.bass||0, bn=bi?dicBassName(pc,bi,spell):'', full=nm+(bi?'/'+bn:'');
+  document.getElementById('dic-name').textContent=full;
+  document.getElementById('dic-notes').textContent=ord.map(i=>spell[(pc+i)%12]).join(' · ')+'  ('+ord.map(i=>ivLab(lbl,iv,i)).join(' ')+')'+(bi?'  · baixo: '+bn:'');
+  {const bx=document.getElementById('dic-bass'); if(bx){bx.innerHTML=dicBassPanel(pc,lbl,iv,spell,nm);
+    bx.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{dic.bass=+b.dataset.bi; renderDic(); const s=document.querySelector('#dic-shapes [data-shape]'); if(s) strum(JSON.parse(s.dataset.shape));});}}
   document.getElementById('dic-scale').innerHTML=`<b>Sensação:</b> ${FEEL[lbl]||''}<br>${chordFormation(lbl,iv)}`;
   {const fm=document.getElementById('dic-form'); if(fm) fm.innerHTML=chordRuler(lbl,iv,pc,spell);}
   const lab={}; iv.forEach(v=>lab[(pc+v)%12]=ivLab(lbl,iv,v));
+  if(bi){ /* acorde com baixo: formas com essa nota embaixo */
+    const bp=(pc+bi)%12; if(!lab[bp]) lab[bp]=BINT[bi]; const fs=slashForms(pc,dic.type,bi,8);
+    document.getElementById('dic-shapes').innerHTML=(fs.length?`<div class="hint dsh-h" style="grid-column:1/-1">${fs.length} forma${fs.length>1?'s':''} de tocar ${full}. A nota mais grave é o ${bn} (${lab[bp]}).</div>`
+      :`<div class="hint dsh-h" style="grid-column:1/-1">Não achei forma tocável do ${full}: com ${bn} no baixo, as notas do ${nm} não cabem na mão. Experimente outra nota no baixo.</div>`)+fs.map(s=>{
+      const b=s.findIndex(f=>f!==null);
+      return `<div class="row">${chordSVG(s,pc,null,lab)}<div><div class="notes">Baixo (${bn}) na ${6-b}ª corda${s[b]>0?` · casa ${s[b]}`:' (solta)'}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(s)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(s)}'><i class=lc-play></i> Arpejo</button></div></div></div>`;}).join('');
+  } else {
   const forms=chordForms(pc,dic.type,8);
   document.getElementById('dic-shapes').innerHTML=`<div class="hint dsh-h" style="grid-column:1/-1">${forms.length} formas de tocar ${nm}. Dentro de cada bolinha está o <b>grau</b> da nota (1 = fundamental, em vermelho). <button class="chipb" style="margin-left:4px" onclick="goCaged(${pc},${dic.type})"><i class=lc-hand></i> Ver nas 5 formas do CAGED</button></div>`+forms.map(F=>{
     const s=F.sh, where=F.k==='O'?'Forma aberta (com cordas soltas)':`Fundamental na ${6-F.s}ª corda`+(s[F.s]>0?` · casa ${s[F.s]}`:' (solta)');
     return `<div class="row">${chordSVG(s,pc,null,lab)}<div><div class="notes">${where}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(s)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(s)}'><i class=lc-play></i> Arpejo</button></div></div></div>`;
   }).join('');
+  }
   DATA.dic.scale=sc.map(v=>(pc+v)%12); DATA.dic.spell=spell; DATA.dic.chords=[{name:nm,root:pc,tones}];
   renderBoard('dic');
   document.querySelectorAll('#dic-roots .chipb').forEach((b,i)=>b.classList.toggle('on',i===pc));

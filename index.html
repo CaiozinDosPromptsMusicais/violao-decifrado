@@ -483,6 +483,31 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
 .lp-clist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .lp-clist .chipb{margin:0;display:inline-flex;align-items:center;gap:6px;border-color:#f0c3da;font:800 14px VDMus,VDNota,Sora,sans-serif}
 .lp-clist .chipb button{border:0;background:none;color:#b8306f;font-size:16px;line-height:1;padding:0 2px;cursor:pointer}
+/* trilha linear: etapas e barra fixa do passo atual */
+details.trail .grp[data-et]{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+details.trail .grp .et-c{margin-left:auto;font-size:12px;font-weight:800;color:var(--violet);text-transform:none;letter-spacing:0}
+details.trail .grp.et-done .et-c{color:#2f9e5b}
+details.trail .chipb.cur{background:var(--violet);border-color:var(--violet);color:#fff}
+details.trail .chipb.cur .tn{color:#fff}
+#tbar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 10px max(10px,env(safe-area-inset-bottom));pointer-events:none}
+#tbar[hidden]{display:none}
+.tb-in{pointer-events:auto;max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:4px solid var(--violet);border-radius:18px;box-shadow:0 -6px 30px rgba(40,30,90,.18);padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.tb-top{display:flex;align-items:center;gap:6px}
+.tb-top small{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-new{display:inline-block;background:#2f9e5b;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;margin-right:2px}
+.tb-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--muted);font:700 16px/1 Sora,sans-serif;cursor:pointer}
+.tb-t{font:800 17px/1.25 VDMus,VDNota,Sora,sans-serif;color:var(--ink)}.tb-t .tn{color:var(--violet)}.tb-t i{color:#2f9e5b}
+.tb-goal{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--ink);background:#f3f0ff;border-radius:10px;padding:7px 10px}
+.tb-goal>i{color:var(--violet);flex:0 0 auto;margin-top:2px}
+.tb-act{display:flex;gap:8px;align-items:center}
+.tb-act .chipb,.tb-act .play{margin:0}
+.tb-act .play{flex:1;justify-content:center}
+.tb-act .chipb[disabled]{opacity:.4;cursor:default}
+.tb-nx{font-size:11.5px;color:var(--muted);text-align:right}
+.tb-in.min .tb-goal,.tb-in.min .tn-bar{display:none}
+body.tb-on .wrap{padding-bottom:calc(var(--tbh,180px) + 24px)}
+body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
+@media (max-width:520px){.tb-t{font-size:15.5px}.tb-goal{font-size:12.8px}#tbar{padding:0 6px max(6px,env(safe-area-inset-bottom))}.tb-in{padding:8px 10px 10px;border-radius:16px}}
 /* progressões: guia de solo */
 .plg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .plc{position:relative;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:6px 4px 9px;text-align:center;background:var(--paper);transition:background .15s,box-shadow .15s}
@@ -567,28 +592,36 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
 
   <details class="sec trail" id="trail"><summary>Trilha de estudo <small id='trail-prog'>do básico ao avançado · toque num passo pra ir direto</small></summary>
   <div class="card" style="margin-top:8px">
-    <div class='hint' style='margin-top:0'>Primeiro você toca, depois entende por quê. Cada passo usa o que veio antes, e cada nível termina com uma música inteira. Os passos que você já fez ficam com <i class=lc-check></i>.</div>
-    <div class='grp'><i class=lc-sprout></i> Básico <small>· tocar as primeiras músicas</small></div><div class='chips'>
+    <div class='hint' style='margin-top:0'>Uma etapa de cada vez, um passo depois do outro. Ao abrir um passo, aparece uma <b>barra embaixo da tela</b> com a meta do passo e o botão <b>Concluí, próximo →</b>, que já leva ao passo seguinte. Não precisa voltar aqui pra escolher.</div>
+    <div class='grp' data-et='1' data-tt='Primeiros acordes e a primeira música'><i class=lc-sprout></i> Etapa 1 · Primeiros acordes e a primeira música <small>· básico</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='ler' data-trail='fund|f-ler'>Ler diagrama de acorde e tablatura</button>
       <button class='chipb' data-sid='acordes1' data-trail='vio'>Primeiros acordes abertos (C, G, D, Am, Em)</button>
       <button class='chipb' data-sid='batida' data-trail='rit'>Primeira batida, com metrônomo</button>
       <button class='chipb' data-sid='troca' data-trail='fund|f-troca'>Trocar de acorde no tempo</button>
       <button class='chipb' data-sid='musica1' data-trail='dic|pl-dic' data-pl='0'>Música: toque uma progressão básica inteira</button>
+    </div>
+    <div class='grp' data-et='2' data-tt='Entender o que você toca'><i class=lc-sprout></i> Etapa 2 · Entender o que você toca <small>· básico</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='notas' data-trail='fund|f-notas'>As notas, ♯ e ♭ e a cifra</button>
       <button class='chipb' data-sid='braco' data-trail='fund|f-braco'>Notas no braço do violão</button>
       <button class='chipb' data-sid='figuras' data-trail='fund|f-rit'>Figuras rítmicas e compasso</button>
       <button class='chipb' data-sid='int' data-trail='fund|f-int'>Intervalos</button>
       <button class='chipb' data-sid='acc' data-trail='fund|f-acc'>Como se forma um acorde (tríades)</button>
+    </div>
+    <div class='grp' data-et='3' data-tt='Acordes e escalas no braço todo'><i class=lc-sprout></i> Etapa 3 · Acordes e escalas no braço todo <small>· básico</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='pestana' data-trail='fund|f-pest'>Pestana: F, Bm e acordes que andam pelo braço</button>
       <button class='chipb' data-sid='dic' data-trail='dic'>Acordes maiores e menores em todos os tons</button>
       <button class='chipb' data-sid='esc' data-trail='esc'>Escala maior e pentatônica (posição 1)</button>
-      <button class='chipb' data-sid='ouvint' data-trail='ouv' data-ouv='int,0'>Ouvido: intervalos</button></div>
-    <div class='grp'><i class=lc-leaf></i> Intermediário <small>· entender a harmonia</small></div><div class='chips'>
+      <button class='chipb' data-sid='ouvint' data-trail='ouv' data-ouv='int,0'>Ouvido: intervalos</button>
+    </div>
+    <div class='grp' data-et='4' data-tt='Campo harmônico e tons'><i class=lc-leaf></i> Etapa 4 · Campo harmônico e tons <small>· intermediário</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='campo' data-trail='campo'>Campo harmônico maior, funções e cadências</button>
       <button class='chipb' data-sid='tons' data-trail='tons|t-cq'>Tons, armaduras e ciclo das quintas</button>
       <button class='chipb' data-sid='tet' data-trail='dic|dic-types'>Acordes com sétima (tétrades)</button>
       <button class='chipb' data-sid='menor' data-trail='campo'>Tom menor: natural, harmônica e melódica</button>
       <button class='chipb' data-sid='ouvch' data-trail='ouv' data-ouv='ch,0'>Ouvido: acorde maior ou menor?</button>
+      <button class='chipb' data-sid='musica2' data-trail='dic|pl-dic' data-pl='1'>Música: toque uma progressão intermediária (ii – V – I, turnaround)</button>
+    </div>
+    <div class='grp' data-et='5' data-tt='Ritmo, blues e improviso'><i class=lc-leaf></i> Etapa 5 · Ritmo, blues e improviso <small>· intermediário</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='blues' data-trail='tons|t-bl'>Blues de 12 compassos e escala blues</button>
       <button class='chipb' data-sid='pent5' data-trail='esc|esc-pos'>Pentatônica nas 5 posições</button>
       <button class='chipb' data-sid='inv' data-trail='vio|inv-w'>Inversões</button>
@@ -596,8 +629,8 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
       <button class='chipb' data-sid='ritbr' data-trail='rit'>Ritmos brasileiros: samba, bossa, baião, xote</button>
       <button class='chipb' data-sid='forma' data-trail='fund|f-forma'>Forma musical</button>
       <button class='chipb' data-sid='cant' data-trail='cant'>Descobrir o tom de uma música cantarolando</button>
-      <button class='chipb' data-sid='musica2' data-trail='dic|pl-dic' data-pl='1'>Música: toque uma progressão intermediária (ii – V – I, turnaround)</button></div>
-    <div class='grp'><i class=lc-tree-deciduous></i> Avançado <small>· harmonia de MPB e jazz</small></div><div class='chips'>
+    </div>
+    <div class='grp' data-et='6' data-tt='Harmonia de MPB e jazz'><i class=lc-tree-deciduous></i> Etapa 6 · Harmonia de MPB e jazz <small>· avançado</small><span class='et-c'></span></div><div class='chips'>
       <button class='chipb' data-sid='caged' data-trail='vio|caged-w'>Sistema CAGED</button>
       <button class='chipb' data-sid='guia' data-trail='fund|f-guia'>Notas-guia e condução de vozes</button>
       <button class='chipb' data-sid='modos' data-trail='esc'>Modos gregos</button>
@@ -606,7 +639,8 @@ details.trail .chipb.next{border-color:var(--violet);box-shadow:0 0 0 2px rgba(1
       <button class='chipb' data-sid='jazz' data-trail='esc'>Escalas de jazz: menor melódica, alterada, diminutas</button>
       <button class='chipb' data-sid='mod' data-trail='fund|f-mod'>Modulação</button>
       <button class='chipb' data-sid='ouvfn' data-trail='ouv' data-ouv='fn,1'>Ouvido: graus do campo e escalas</button>
-      <button class='chipb' data-sid='musica3' data-trail='dic|pl-dic' data-pl='2'>Música: toque uma progressão avançada</button></div>
+      <button class='chipb' data-sid='musica3' data-trail='dic|pl-dic' data-pl='2'>Música: toque uma progressão avançada</button>
+    </div>
   </div>
   </details>
   <div id="trail-next"></div>
@@ -3625,28 +3659,98 @@ FP.addEventListener('click',e=>{
 });
 renderFB(); renderGT(); renderMod();
 
-/* trilha: marca os passos já abertos */
-/* guardado por id do passo (vd-trail2); converte o progresso antigo, que era pela posição na lista */
+/* trilha linear: etapas, passo atual, barra fixa com a meta e "Concluí, próximo" (progresso em vd-trail2; passo atual em vd-trail-cur) */
 const TB=[...document.querySelectorAll('#trail [data-sid]')];
 TB.forEach((b,i)=>{b.insertAdjacentHTML('afterbegin',`<span class="tn">${i+1}.</span> `);});
 let V=null; try{V=JSON.parse(localStorage.getItem('vd-trail2')||'null');}catch(e){}
 if(!Array.isArray(V)){V=[]; try{const OLD=['notas','braco','ler','acordes1','int','acc','dic','figuras','batida','esc','ouvint','campo','tet','menor','tons','blues','pent5','inv','sinc','ritbr','forma','cant','caged','guia','modos','sec','tens','jazz','mod','ouvfn'];
   (JSON.parse(localStorage.getItem('vd-trail')||'[]')||[]).forEach(i=>{if(OLD[i]&&!V.includes(OLD[i])) V.push(OLD[i]);});}catch(e){}}
-const save=()=>{try{localStorage.setItem('vd-trail2',JSON.stringify(V));}catch(e){}};
+const LS=(k,v)=>{try{if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){return null;}};
+const save=()=>LS('vd-trail2',JSON.stringify(V));
+const GOAL={
+ ler:'Leia 3 diagramas de acorde e uma tablatura: diga corda, casa e dedo de cada nota.',
+ acordes1:'Monte C, G, D, Am e Em e faça cada um soar limpo, corda por corda, sem nota abafada.',
+ batida:'Toque a primeira batida com o metrônomo a 70 bpm: 4 compassos seguidos sem parar.',
+ troca:'Troque entre dois acordes (ex.: C e G) a cada compasso, 1 minuto sem parar, a 60 bpm.',
+ musica1:'Toque uma progressão básica inteira junto com o app, duas voltas sem parar.',
+ notas:'Diga as 12 notas em ordem, com ♯ e ♭, e leia 5 cifras sem olhar a explicação.',
+ braco:'Ache todos os Dó (C) do braço e as notas das cordas 6 e 5 até a casa 12.',
+ figuras:'Bata palmas nas figuras (semínima, colcheia, semicolcheia) junto com o metrônomo.',
+ int:'Toque e ouça 3ª, 5ª e oitava a partir de várias notas diferentes.',
+ acc:'Monte a tríade maior e a menor a partir de 3 notas diferentes e compare o som.',
+ pestana:'Toque F e Bm com pestana, todas as cordas soando. Depois ande com o desenho por 3 casas.',
+ dic:'Toque o acorde maior e o menor em 4 tons que você ainda não sabia.',
+ esc:'Toque a escala maior e a pentatônica na posição 1, subindo e descendo, com metrônomo.',
+ ouvint:'Acerte 8 de 10 no treino de intervalos.',
+ campo:'Toque os 7 acordes do campo de Dó e a cadência I – IV – V – I.',
+ tons:'No ciclo das quintas, ache a armadura de 3 tons e os tons vizinhos de cada um.',
+ tet:'Toque C7M, Dm7 e G7 e compare com as tríades C, Dm e G.',
+ menor:'Toque o campo de Lá menor e ouça a diferença entre o v menor e o V7 da harmônica.',
+ ouvch:'Acerte 8 de 10 em "acorde maior ou menor?".',
+ musica2:'Toque um ii – V – I (ou um turnaround) inteiro, com batida, duas voltas.',
+ blues:'Toque um blues de 12 compassos inteiro e improvise uma volta com a escala blues.',
+ pent5:'Toque a pentatônica nas 5 posições e ligue duas posições vizinhas.',
+ inv:'Toque um acorde em 3 inversões e use uma delas pra fazer o baixo andar.',
+ sinc:'Toque uma batida com contratempo e outra com swing, junto com o metrônomo.',
+ ritbr:'Toque samba e bossa nova numa progressão: primeiro devagar, depois no andamento.',
+ forma:'Ouça uma música de que você gosta e marque introdução, verso, refrão e ponte.',
+ cant:'Cantarole uma melodia e descubra o tom dela com o app.',
+ caged:'Toque o mesmo acorde nas 5 formas do CAGED, subindo pelo braço.',
+ guia:'Toque só as 3ªs e 7ªs (notas-guia) de um ii – V – I e ouça a linha que elas fazem.',
+ modos:'Toque dórico, mixolídio e lídio sobre o acorde certo e ouça a "cor" de cada um.',
+ sec:'Coloque um dominante secundário e um empréstimo numa progressão (dá pra fazer no Looper).',
+ tens:'Toque 7(9), 7(13) e 7M(9) e ouça onde cada tensão aparece no acorde.',
+ jazz:'Toque a escala alterada sobre um V7 que resolve no I.',
+ mod:'Toque uma progressão que muda de tom e ache o acorde-pivô.',
+ ouvfn:'Acerte 8 de 10 em graus do campo.',
+ musica3:'Toque uma progressão avançada inteira e improvise uma volta por cima dela.'};
+const stg=b=>{const g=b.closest('.chips').previousElementSibling; return {n:+g.dataset.et,t:g.dataset.tt};};
+const NST=Math.max(...TB.map(b=>stg(b).n));
+let cur=TB.findIndex(b=>b.dataset.sid===LS('vd-trail-cur')), on=LS('vd-trail-on')==='1'&&cur>=0, nav=false;
 const NX=document.getElementById('trail-next');
-const upd=()=>{
-  const nxt=TB.find(b=>!V.includes(b.dataset.sid)), done=TB.filter(b=>V.includes(b.dataset.sid)).length;
-  TB.forEach(b=>{b.classList.toggle('done',V.includes(b.dataset.sid)); b.classList.toggle('next',b===nxt);});
-  const p=document.getElementById('trail-prog'); if(p) p.textContent=`${done} de ${TB.length} passos feitos · toque num passo pra ir direto`;
+const BAR=document.createElement('div'); BAR.id='tbar'; BAR.setAttribute('role','region'); BAR.setAttribute('aria-label','Passo atual da trilha'); document.body.appendChild(BAR);
+const firstUndone=()=>{const i=TB.findIndex(b=>!V.includes(b.dataset.sid)); return i;};
+const label=b=>b.innerHTML.replace(/<span class="tn">[^<]*<\/span>\s*/,'');
+function open(i){ if(i<0||i>=TB.length) return; cur=i; on=true; LS('vd-trail-cur',TB[i].dataset.sid); LS('vd-trail-on','1'); nav=true; TB[i].click(); nav=false; upd(); }
+TB.forEach((b,i)=>b.addEventListener('click',()=>{ if(nav) return; cur=i; on=true; LS('vd-trail-cur',b.dataset.sid); LS('vd-trail-on','1'); upd(); }));
+function upd(){
+  const done=TB.filter(b=>V.includes(b.dataset.sid)).length, fu=firstUndone();
+  TB.forEach((b,i)=>{b.classList.toggle('done',V.includes(b.dataset.sid)); b.classList.toggle('next',on?i===cur:i===fu); b.classList.toggle('cur',on&&i===cur);});
+  document.querySelectorAll('#trail .grp[data-et]').forEach(g=>{const bs=[...g.nextElementSibling.querySelectorAll('[data-sid]')], d=bs.filter(b=>V.includes(b.dataset.sid)).length; const c=g.querySelector('.et-c'); if(c) c.textContent=d===bs.length?' ✓':` ${d}/${bs.length}`; g.classList.toggle('et-done',d===bs.length);});
+  const p=document.getElementById('trail-prog'); if(p) p.textContent=`${done} de ${TB.length} passos · ${NST} etapas, em ordem`;
+  /* cartão do topo */
   if(NX){
-    if(!nxt){NX.innerHTML=`<div class="tn-box"><i class=lc-circle-check></i><div><b>Trilha completa!</b><small>Você passou pelos ${TB.length} passos. Revise o que quiser na Trilha de estudo.</small></div></div>`; return;}
-    const lv=nxt.closest('.chips').previousElementSibling, lvl=lv?lv.firstChild.nextSibling.textContent.trim():'';
-    NX.innerHTML=`<div class="tn-box"><div class="tn-bar"><i style="width:${Math.round(done/TB.length*100)}%"></i></div><div class="tn-txt"><small>Próximo passo da trilha · ${lvl} · ${done} de ${TB.length}</small><b>${nxt.innerHTML}</b></div><button class="play" id="tn-go">Ir →</button><button class="chipb" id="tn-skip" title="Já sei isso">Já sei</button></div>`;
-    document.getElementById('tn-go').onclick=()=>nxt.click();
-    document.getElementById('tn-skip').onclick=()=>{if(!V.includes(nxt.dataset.sid)){V.push(nxt.dataset.sid); save();} upd();};
+    const pct=Math.round(done/TB.length*100);
+    if(fu<0&&!on){NX.innerHTML=`<div class="tn-box"><i class=lc-circle-check></i><div><b>Trilha completa!</b><small>Você passou pelos ${TB.length} passos. Revise o que quiser na Trilha de estudo.</small></div></div>`;}
+    else { const i=on?cur:fu, b=TB[i], s=stg(b);
+      NX.innerHTML=`<div class="tn-box"><div class="tn-bar"><i style="width:${pct}%"></i></div><div class="tn-txt"><small>${on?'Você está em':'Próximo passo'} · Etapa ${s.n} de ${NST}: ${s.t} · ${done} de ${TB.length} feitos</small><b><span class="tn">${i+1}.</span> ${label(b)}</b></div><button class="play" id="tn-go">${on?'Abrir de novo':done?'Continuar →':'Começar →'}</button>${on?'':`<button class="chipb" id="tn-skip" title="Marca como feito e vai pro seguinte">Já sei</button>`}</div>`;
+      document.getElementById('tn-go').onclick=()=>open(i);
+      const sk=document.getElementById('tn-skip'); if(sk) sk.onclick=()=>{if(!V.includes(b.dataset.sid)){V.push(b.dataset.sid); save();} upd();};
+    }
   }
-};
-TB.forEach(b=>b.addEventListener('click',()=>{if(!V.includes(b.dataset.sid)){V.push(b.dataset.sid); save();} upd();}));
+  /* barra fixa do passo atual */
+  if(!on||cur<0){BAR.innerHTML=''; BAR.hidden=true; document.body.classList.remove('tb-on'); return;}
+  const b=TB[cur], s=stg(b), isDone=V.includes(b.dataset.sid), newSt=cur===0||stg(TB[cur-1]).n!==s.n, last=cur===TB.length-1, min=LS('vd-tb-min')==='1';
+  const nxs=!last&&stg(TB[cur+1]).n!==s.n;
+  BAR.hidden=false; document.body.classList.add('tb-on');
+  BAR.innerHTML=`<div class="tb-in${min?' min':''}">
+    <div class="tb-top"><small>${newSt?'<b class="tb-new">Nova etapa</b> ':''}Etapa ${s.n} de ${NST} · ${s.t} · passo ${cur+1} de ${TB.length}</small><button class="tb-ic" id="tb-min" aria-label="${min?'Mostrar a meta':'Esconder a meta'}">${min?'▴':'▾'}</button><button class="tb-ic" id="tb-x" aria-label="Sair da trilha">×</button></div>
+    <div class="tn-bar"><i style="width:${Math.round(done/TB.length*100)}%"></i></div>
+    <b class="tb-t">${isDone?'<i class=lc-check></i> ':''}<span class="tn">${cur+1}.</span> ${label(b)}</b>
+    <div class="tb-goal"><i class=lc-target></i><span><b>Meta:</b> ${GOAL[b.dataset.sid]||'Estude este assunto e toque os exemplos.'}</span></div>
+    <div class="tb-act"><button class="chipb" id="tb-prev" ${cur===0?'disabled':''} aria-label="Passo anterior">←</button><button class="chipb" id="tb-here" title="Volta pro assunto deste passo">Abrir de novo</button><button class="play" id="tb-done">${last?(isDone?'Fim da trilha':'Concluí a trilha ✓'):(isDone?'Próximo →':'Concluí, próximo →')}</button></div>
+    ${nxs&&!min?`<small class="tb-nx">Depois deste: Etapa ${s.n+1} · ${stg(TB[cur+1]).t}</small>`:''}
+  </div>`;
+  document.documentElement.style.setProperty('--tbh',BAR.offsetHeight+'px');
+  document.getElementById('tb-prev').onclick=()=>open(cur-1);
+  document.getElementById('tb-here').onclick=()=>open(cur);
+  document.getElementById('tb-min').onclick=()=>{LS('vd-tb-min',min?'0':'1'); upd();};
+  document.getElementById('tb-x').onclick=()=>{on=false; LS('vd-trail-on','0'); upd();};
+  document.getElementById('tb-done').onclick=()=>{ if(!V.includes(b.dataset.sid)){V.push(b.dataset.sid); save();}
+    if(last){on=false; LS('vd-trail-on','0'); upd(); const t=document.getElementById('trail'); if(t){t.open=true; t.scrollIntoView({behavior:'smooth'});} return;}
+    open(cur+1); };
+}
+window.addEventListener('resize',()=>{if(!BAR.hidden) document.documentElement.style.setProperty('--tbh',BAR.offsetHeight+'px');});
 upd();
 }catch(e){console.error(e);} })();
 })();

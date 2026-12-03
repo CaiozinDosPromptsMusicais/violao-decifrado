@@ -518,6 +518,7 @@ body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
 .rk-cap{font-size:12.5px;margin:0}
 .rk .play{align-self:flex-start}
 #dic-shapes .dsh-h{margin:4px 0 2px}
+.dbs-sel select{border:0;background:transparent;font:inherit;font-weight:700;color:inherit;padding:0 2px}.dbs-sel{gap:4px}
 .cg-ch{margin-top:6px;line-height:1.5}.cg-ch div{padding-left:8px;border-left:2px solid var(--line)}
 /* "Entenda": lições de cada aba */
 .les{margin:10px 0 6px}
@@ -892,7 +893,8 @@ E|-----------------|</pre>
     <div class="les" id="les-dic"></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Nota</h3><div class="chips" id="dic-roots"></div>
     <h3><span class="n">2</span>Tipo de acorde <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)">· toque de novo pra voltar ao maior</small></h3><div id="dic-types"></div>
-    <h3><span class="n">3</span>No braço <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)" id="dic-bsub"></small></h3>
+    <h3><span class="n">3</span>Baixo <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)">· opcional: escolha a nota mais grave (C/E, C/G, C/A…)</small></h3><div id="dic-bass"></div>
+    <h3><span class="n">4</span>No braço <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)" id="dic-bsub"></small></h3>
     <div class="boardbox">
       <div class="controls" style="margin-bottom:8px"><button class="play" id="dic-feel"><i class=lc-play></i> Sentir o acorde</button><div class="seg" data-board="dic"><button class="on" data-m="nota">Notas</button><button data-m="grau">Graus</button></div></div>
       <div class="controls" id="dic-show" style="margin-bottom:8px"><span class="hint">Mostrar:</span><button class="chipb tg on" data-sh="r"><i class=lc-dot style=color:var(--root)></i> Fundamental</button><button class="chipb tg on" data-sh="c"><i class=lc-dot style=color:var(--tone)></i> Notas do acorde</button><button class="chipb tg on" data-sh="p"><i class=lc-dot style=color:#ece6da></i> Notas de passagem</button></div>
@@ -906,7 +908,6 @@ E|-----------------|</pre>
       <div class="tens" id="dic-scale"></div>
       <div class="tens" id="dic-fields"></div>
       <div class="tens" id="dic-solo"></div>
-      <div id="dic-bass"></div>
       <div class="grid" id="dic-shapes" style="margin-top:4px"></div>
     </div>
     <h3>Progressões neste tom <span class='hint'>(básico ao avançado)</span></h3>
@@ -1519,11 +1520,9 @@ function dicBassPanel(pc,lbl,iv,spell,nm){
       info=`<b>${nm}/${bn}</b> (lê-se "${nm} com baixo em ${bn}"): as mesmas notas do ${nm}, só que a mais grave é a <b>${(IVNAME[l]||l).split(" (")[0]} (${l})</b>${INV[n]&&!(n===7&&/^6|𝄫7/.test(l))?` (é a <b>${INV[n]}</b>)`:''}. Inversões servem pra fazer o baixo andar de um acorde pro outro por passos curtos (ex.: C → C/B → Am).`;}
     else{const A=slashAlias(iv.map(v=>(pc+v)%12),bp);
       info=`<b>${nm}/${bn}</b> (lê-se "${nm} com baixo em ${bn}"): o ${bn} não é nota do ${nm}. É a <b>${BNAME[dic.bass]} (${BINT[dic.bass]})</b> contada a partir do ${spell[pc]||NAMES[pc]}, e entra só no baixo, por baixo do acorde inteiro.${A?` Juntando tudo, as notas são as mesmas de um <b>${bn}${A[1]}</b> (${A[0]}).`:''}`;}}
-  return `<div class="grp" style="margin-top:6px">Baixo: a nota mais grave do acorde</div>
-    <div class="chips">${chip(0,'fundamental no baixo')}</div>
-    <div class="hint" style="margin:6px 0 2px">Inversões: uma nota do próprio acorde no baixo</div><div class="chips">${inv}</div>
-    <details class="dbs-more"${dic.bass&&!inChord.includes(dic.bass)?' open':''}><summary class="hint">Baixo fora do acorde (outras notas)</summary><div class="chips" style="margin-top:6px">${out}</div></details>
-    ${info?`<div class="tens" style="margin-top:8px">${info}</div>`:''}`;
+  const outSel=`<label class="chipb dbs-sel ${dic.bass&&!inChord.includes(dic.bass)?'on':''}"><small>Outra nota:</small> <select id="dic-bsel"><option value="">escolher…</option>${[...Array(12).keys()].filter(b=>b&&!inChord.includes(b)).map(b=>`<option value="${b}"${dic.bass===b?' selected':''}>/${dicBassName(pc,b,spell)} (${BINT[b]})</option>`).join('')}</select></label>`;
+  return `<div class="chips">${chip(0,'fundamental no baixo')}${inv}${outSel}</div>
+    ${info?`<div class="tens" style="margin-top:8px">${info} <button type="button" class="chipb dbs-go">Ver as formas de tocar ↓</button></div>`:`<div class="hint" style="margin-top:4px">Inversão = outra nota do acorde no baixo. Toque numa pra ver as formas.</div>`}`;
 }
 function renderDic(){
   const [lbl,suf,iv,sh]=TYPES[dic.type], pc=dic.root;
@@ -1538,7 +1537,10 @@ function renderDic(){
   document.getElementById('dic-name').textContent=full;
   document.getElementById('dic-notes').textContent=ord.map(i=>spell[(pc+i)%12]).join(' · ')+'  ('+ord.map(i=>ivLab(lbl,iv,i)).join(' ')+')'+(bi?'  · baixo: '+bn:'');
   {const bx=document.getElementById('dic-bass'); if(bx){bx.innerHTML=dicBassPanel(pc,lbl,iv,spell,nm);
-    bx.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{dic.bass=+b.dataset.bi; renderDic(); const s=document.querySelector('#dic-shapes [data-shape]'); if(s) strum(JSON.parse(s.dataset.shape));});}}
+    const pick=v=>{dic.bass=v; renderDic(); const s=document.querySelector("#dic-shapes [data-shape]"); if(s) strum(JSON.parse(s.dataset.shape));};
+    bx.querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>pick(+b.dataset.bi));
+    const se=bx.querySelector("#dic-bsel"); if(se) se.onchange=()=>{ if(se.value!=="") pick(+se.value); };
+    const go=bx.querySelector(".dbs-go"); if(go) go.onclick=()=>document.getElementById("dic-shapes").scrollIntoView({behavior:"smooth",block:"start"});}}
   document.getElementById('dic-scale').innerHTML=`<b>Sensação:</b> ${FEEL[lbl]||''}<br>${chordFormation(lbl,iv)}`;
   {const fm=document.getElementById('dic-form'); if(fm) fm.innerHTML=chordRuler(lbl,iv,pc,spell);}
   const lab={}; iv.forEach(v=>lab[(pc+v)%12]=ivLab(lbl,iv,v));

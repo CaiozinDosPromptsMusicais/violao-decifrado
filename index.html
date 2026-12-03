@@ -1078,6 +1078,7 @@ E|-----------------|</pre>
 const NAMES=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
 const NAMES_SHARP={1:'C♯',6:'F♯',8:'G♯'};
 const OUTDEG={0:'1',1:'♭2',2:'2',3:'♭3',4:'3',5:'4',6:'♯4',7:'5',8:'♭6',9:'6',10:'♭7',11:'7'};
+var FRETS=19; /* até que casa os braços do app vão (violão clássico: 19) */
 const INT={0:'1',1:'♭9',2:'9',3:'♭3',4:'3',5:'4',6:'♭5',7:'5',8:'♭6',9:'6',10:'♭7',11:'7M'};
 const OPEN=[4,9,2,7,11,4];           // E A D G B E (grave → aguda)
 const OPEN_MIDI=[40,45,50,55,59,64];
@@ -1341,7 +1342,7 @@ const state={maior:{mode:'nota',chord:null},menor:{mode:'nota',chord:null}};
 function renderBoard(key){
   const d=DATA[key], st=state[key], svg=document.getElementById('board-'+key);
   const ch=st.chord!==null?d.chords[st.chord]:null;
-  const NF=d.frets||12,nutX=74,fw=56,top=22,sp=30,W=nutX+NF*fw+14,H=top+5*sp+40;
+  const NF=d.frets||FRETS,nutX=74,fw=56,top=22,sp=30,W=nutX+NF*fw+14,H=top+5*sp+40;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nutX; svg.dataset.fw=fw; svg.dataset.nf=NF; svg.style.minWidth=Math.round(700*NF/12)+'px';
   let s=`<rect x="${nutX}" y="${top-12}" width="${NF*fw}" height="${5*sp+24}" rx="6" fill="var(--wood)"/>`;
   [3,5,7,9,15,17,19].filter(f=>f<=NF).forEach(f=>s+=`<circle cx="${nutX+(f-0.5)*fw}" cy="${top+2.5*sp}" r="6" fill="#8a6440"/>`);
@@ -1351,7 +1352,7 @@ function renderBoard(key){
   for(let r=0;r<6;r++){const y=top+r*sp; s+=`<path class="gs" data-si="${5-r}" data-y="${y}" d="M${nutX} ${y} L${nutX+NF*fw} ${y}" fill="none" stroke="var(--string)" stroke-width="${0.9+r*0.35}" stroke-linecap="round"/>`;}
   const strNames=['e','B','G','D','A','E'];
   for(let r=0;r<6;r++) s+=`<text x="10" y="${top+r*sp+4}" font-size="12" fill="var(--muted)" font-weight="700">${strNames[r]}</text>`;
-  for(let f=0;f<=NF;f++){const x=f===0?nutX-28:nutX+(f-0.5)*fw; s+=`<text x="${x}" y="${top+5*sp+32}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="${[3,5,7,9,12].includes(f)?700:400}">${f}</text>`;}
+  for(let f=0;f<=NF;f++){const x=f===0?nutX-28:nutX+(f-0.5)*fw; s+=`<text x="${x}" y="${top+5*sp+32}" font-size="12" text-anchor="middle" fill="var(--muted)" font-weight="${[3,5,7,9,12,15,17,19].includes(f)?700:400}">${f}</text>`;}
   const refRoot=ch?ch.root:0, WIN=d.win;
   if(WIN){const x1=WIN[0]===0?nutX-46:nutX+(WIN[0]-1)*fw+2, x2=nutX+WIN[1]*fw-2; s+=`<rect x="${x1}" y="${top-17}" width="${x2-x1}" height="${5*sp+34}" rx="10" fill="rgba(255,174,26,.16)" stroke="#ffae1a" stroke-width="2" stroke-dasharray="6 4"/>`;}
   for(let r=0;r<6;r++){
@@ -2142,12 +2143,12 @@ function setPos(i){escx.pos=(i>=0&&i===escx.pos)?-1:i; renderPos();}
 function renderPos(){
   const {P}=curScale(), d=DATA.esc, el=document.getElementById('esc-pos');
   if(escx.pos>=P.length) escx.pos=-1;
-  if(!P.length){el.innerHTML='<span class="hint">A cromática usa todas as casas: não tem "posição".</span>';d.pos=null;d.frets=12;renderBoard('esc');return;}
+  if(!P.length){el.innerHTML='<span class="hint">A cromática usa todas as casas: não tem "posição".</span>';d.pos=null;d.frets=FRETS;renderBoard('esc');return;}
   el.innerHTML=`<button class="chipb ${escx.pos<0?'on':''}" data-ps="-1">Braço todo</button>`+P.map((p,i)=>`<button class="chipb ${i===escx.pos?'on':''}" data-ps="${i}">Posição ${i+1} <small>(casa ${p.lo}–${p.hi})</small></button>`).join('')+(escx.pos>=0?` <button class="play" id="pos-play"><i class=lc-play></i> Tocar posição</button>`:'');
   el.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>setPos(+b.dataset.ps));
   const pp=document.getElementById('pos-play'); if(pp) pp.onclick=()=>playPos(pp);
-  if(escx.pos>=0){const p=P[escx.pos]; d.pos=new Set(p.notes.map(n=>n[0]+','+n[1])); d.extra=new Set(SLIST[esc.type][1].filter(v=>!(PENT_OF[SLIST[esc.type][0]]||SLIST[esc.type][1]).includes(v)).map(v=>(esc.root+v)%12)); d.frets=Math.max(12,p.hi);}
-  else {d.pos=null; d.extra=null; d.frets=12;}
+  if(escx.pos>=0){const p=P[escx.pos]; d.pos=new Set(p.notes.map(n=>n[0]+','+n[1])); d.extra=new Set(SLIST[esc.type][1].filter(v=>!(PENT_OF[SLIST[esc.type][0]]||SLIST[esc.type][1]).includes(v)).map(v=>(esc.root+v)%12)); d.frets=Math.max(FRETS,p.hi);}
+  else {d.pos=null; d.extra=null; d.frets=FRETS;}
   renderBoard('esc');
   {const sc=document.getElementById('board-esc').parentNode, sv=document.getElementById('board-esc'); requestAnimationFrame(()=>{const k=sv.clientWidth/(74+d.frets*56+14); sc.scrollLeft=escx.pos>=0?Math.max(0,(74+(P[escx.pos].lo-1.5)*56)*k):0;});}
   if(escx.pos>=0){const L=document.getElementById('leg-esc'); L.innerHTML+=`<span>Posição ${escx.pos+1}: ${PENT_OF[SLIST[esc.type][0]]?'2 notas por corda + a "blue note" (azul)':P[escx.pos].notes.length/6===2?'2 notas por corda':'3 notas por corda'}; as notas apagadas ficam fora da posição</span>`;}
@@ -3163,11 +3164,11 @@ function acordeExt(name,umaNota){
   return notaExt(r)+' '+SUF_EXT[suf]+(bass?', com baixo em '+notaExt(bass):'');
 }
 function renderVio(){
-  const svg=document.getElementById('vio-board'), sh=VIO.sh, NF=12,nut=74,fw=56,top=26,sp=32, W=nut+NF*fw+14, H=top+5*sp+44;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nut; svg.dataset.fw=fw; svg.dataset.nf=NF; svg.style.minWidth='760px';
+  const svg=document.getElementById("vio-board"), sh=VIO.sh, NF=FRETS,nut=74,fw=56,top=26,sp=32, W=nut+NF*fw+14, H=top+5*sp+44;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nut; svg.dataset.fw=fw; svg.dataset.nf=NF; svg.style.minWidth=Math.round(760*NF/12)+"px";
   const d=vioDetect(sh), R=MIN_ROOTS;
   let s=`<rect x="${nut}" y="${top-14}" width="${NF*fw}" height="${5*sp+28}" rx="6" fill="var(--wood)"/>`;
-  [3,5,7,9].forEach(f=>s+=`<circle cx="${nut+(f-0.5)*fw}" cy="${top+2.5*sp}" r="6" fill="#8a6440"/>`);
+  [3,5,7,9,15,17,19].filter(f=>f<=NF).forEach(f=>s+=`<circle cx="${nut+(f-0.5)*fw}" cy="${top+2.5*sp}" r="6" fill="#8a6440"/>`);
   s+=`<circle cx="${nut+11.5*fw}" cy="${top+1.5*sp}" r="6" fill="#8a6440"/><circle cx="${nut+11.5*fw}" cy="${top+3.5*sp}" r="6" fill="#8a6440"/>`;
   for(let f=1;f<=NF;f++) s+=`<line x1="${nut+f*fw}" y1="${top-14}" x2="${nut+f*fw}" y2="${top+5*sp+14}" stroke="var(--fretwire)" stroke-width="2.5"/>`;
   s+=`<rect x="${nut-4}" y="${top-14}" width="7" height="${5*sp+28}" fill="#efe6d4"/>`;
@@ -3762,7 +3763,7 @@ function plBoardSet(key,R){
   const {ko,mel}=plMel(R), c=R.c; let spell=null;
   if(ko===null){ if(key==='campo') spell=DATA.campo.spell; else if(key==='esc') spell=window.ESC_SPELL;
     else {spell={}; (c.k?NAT_MIN:MAJ).forEach((v,i)=>{let n=spellName(c.tn,c.pc,v,i); if(/𝄪|𝄫/.test(n)) n=NAMES[(c.pc+v)%12]; spell[(c.pc+v)%12]=n;});} }
-  DATA['pl'+key]={scale:mel,spell,chords:R.C.map(x=>Object.assign({},x,{borrowed:x.out})),frets:12,win:PLW[PLS[key].win],avoid:true};
+  DATA['pl'+key]={scale:mel,spell,chords:R.C.map(x=>Object.assign({},x,{borrowed:x.out})),frets:FRETS,win:PLW[PLS[key].win],avoid:true};
   const st=plBS(key); if(!plPlaying(key)||(st.chord!==null&&st.chord>=R.C.length)) st.chord=null;
   renderBoard('pl'+key);
 }
@@ -3836,15 +3837,15 @@ const FB={mode:'nat',pc:0,flat:false,q:null,ok:0,tot:0,fb:''};
 const fbN=pc=>NATS.includes(pc)?SH[pc]:(FB.flat?FL[pc]:SH[pc]);
 const strN=si=>`${6-si}ª corda (${'EADGBe'[si]})`;
 function renderFB(){
-  const svg=document.getElementById('f-board'), NF=12,nut=74,fw=56,top=22,sp=30,W=nut+NF*fw+14,H=top+5*sp+40;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nut; svg.dataset.fw=fw; svg.dataset.nf=NF;
+  const svg=document.getElementById('f-board'), NF=FRETS,nut=74,fw=56,top=22,sp=30,W=nut+NF*fw+14,H=top+5*sp+40;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.dataset.nut=nut; svg.dataset.fw=fw; svg.dataset.nf=NF; svg.style.minWidth=Math.round(700*NF/12)+'px';
   let s=`<rect x='${nut}' y='${top-12}' width='${NF*fw}' height='${5*sp+24}' rx='6' fill='var(--wood)'/>`;
-  [3,5,7,9].forEach(f=>s+=`<circle cx='${nut+(f-0.5)*fw}' cy='${top+2.5*sp}' r='6' fill='#8a6440'/>`);
+  [3,5,7,9,15,17,19].filter(f=>f<=NF).forEach(f=>s+=`<circle cx='${nut+(f-0.5)*fw}' cy='${top+2.5*sp}' r='6' fill='#8a6440'/>`);
   s+=`<circle cx='${nut+11.5*fw}' cy='${top+1.5*sp}' r='6' fill='#8a6440'/><circle cx='${nut+11.5*fw}' cy='${top+3.5*sp}' r='6' fill='#8a6440'/>`;
   for(let f=1;f<=NF;f++) s+=`<line x1='${nut+f*fw}' y1='${top-12}' x2='${nut+f*fw}' y2='${top+5*sp+12}' stroke='var(--fretwire)' stroke-width='2.5'/>`;
   s+=`<rect x='${nut-4}' y='${top-12}' width='7' height='${5*sp+24}' fill='#efe6d4'/>`;
   for(let r=0;r<6;r++){const y=top+r*sp; s+=`<path class='gs' data-si='${5-r}' data-y='${y}' d='M${nut} ${y} L${nut+NF*fw} ${y}' fill='none' stroke='var(--string)' stroke-width='${0.9+r*0.35}' stroke-linecap='round'/><text x='10' y='${y+4}' font-size='12' fill='var(--muted)' font-weight='700'>${['e','B','G','D','A','E'][r]}</text>`;}
-  for(let f=0;f<=NF;f++){const x=f===0?nut-28:nut+(f-0.5)*fw; s+=`<text x='${x}' y='${top+5*sp+32}' font-size='12' text-anchor='middle' fill='var(--muted)' font-weight='${[3,5,7,9,12].includes(f)?700:400}'>${f}</text>`;}
+  for(let f=0;f<=NF;f++){const x=f===0?nut-28:nut+(f-0.5)*fw; s+=`<text x='${x}' y='${top+5*sp+32}' font-size='12' text-anchor='middle' fill='var(--muted)' font-weight='${[3,5,7,9,12,15,17,19].includes(f)?700:400}'>${f}</text>`;}
   for(let r=0;r<6;r++){const si=5-r, y=top+r*sp;
     for(let f=0;f<=NF;f++){const pc=(OPEN[si]+f)%12, x=f===0?nut-28:nut+(f-0.5)*fw, nat=NATS.includes(pc);
       s+=`<rect data-s='${si}' data-f='${f}' x='${x-fw/2}' y='${y-sp/2}' width='${f===0?40:fw}' height='${sp}' fill='transparent' style='cursor:pointer'/>`;
@@ -3861,10 +3862,10 @@ function renderFB(){
   document.getElementById('f-flat').classList.toggle('on',FB.flat);
   const m=FB.mode;
   document.getElementById('f-pick').innerHTML=(m==='quiz'?`<button class='play' id='f-qnew'><i class=lc-play></i> Nova casa</button>`:'')+(m==='one'||m==='quiz'?SH.map((n,i)=>`<button class='chipb ${m==='one'&&i===FB.pc?'on':''}' data-fq='${i}'>${both(i)}</button>`).join(''):'');
-  let cnt=0; for(let si=0;si<6;si++) for(let f=0;f<=12;f++) if((OPEN[si]+f)%12===FB.pc) cnt++;
+  let cnt=0; for(let si=0;si<6;si++) for(let f=0;f<=FRETS;f++) if((OPEN[si]+f)%12===FB.pc) cnt++;
   const M={nat:`As 7 notas naturais. Os <b style='color:var(--root)'>Dós</b> estão em vermelho: repare nos desenhos de oitava que se repetem.`,
     all:`As 12 notas. As escuras são as alteradas: cada uma tem dois nomes (o botão ♭ troca a escrita).`,
-    one:`<b>${both(FB.pc)}</b> aparece <b>${cnt} vezes</b> entre a casa 0 e a 12. Escolha outra nota e compare os desenhos.`,
+    one:`<b>${both(FB.pc)}</b> aparece <b>${cnt} vezes</b> entre a casa 0 e a ${FRETS}. Escolha outra nota e compare os desenhos.`,
     quiz:FB.q?`Que nota é a casa marcada? <b>${strN(FB.q.s)}, casa ${FB.q.f}</b>${FB.fb?'<br>'+FB.fb:''}<br><span class='hint'>${FB.ok}/${FB.tot} acertos</span>`:`Aperte <b><i class=lc-play></i> Nova casa</b>: uma casa aparece marcada e você responde que nota é.`};
   document.getElementById('f-fbmsg').innerHTML=M[m];
 }

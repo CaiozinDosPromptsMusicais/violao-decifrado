@@ -410,6 +410,12 @@ body.ld-on .wrap,body.ld-on #gl-btn,body.ld-on #np-btn,body.ld-on #gl{display:no
 .stepgrid .st.bt{border-color:#b7aee6}
 .viewbar,#dic-view{background:var(--chip)!important}
 .viewbar .chipb.on,#dic-view .chipb.on{background:#fff;color:var(--violet);border-color:var(--violet)}
+/* barras de opções com fundo mais escuro: dá pra ver na hora que ali tem escolhas */
+.viewbar,#dic-view,.seg{background:#e0daf6!important;border:1px solid #cbc2ef!important}
+.viewbar .chipb,#dic-view .chipb,.seg button{color:#3a3556;font-weight:600}
+.viewbar .chipb:hover,#dic-view .chipb:hover,.seg button:hover{background:rgba(255,255,255,.6)}
+.viewbar .chipb.on,#dic-view .chipb.on,.seg button.on{background:var(--violet)!important;color:#fff!important;border-color:var(--violet)!important;box-shadow:0 2px 8px rgba(108,92,231,.35)}
+#lp-quick .seg button.on{background:var(--amber,#ffa62b)!important;color:var(--amber-ink,#1d1305)!important;border-color:transparent!important;box-shadow:none}
 .chipb .lc-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 i.lc-dot[style*="ece6da"],.chipb i.lc-dot[style*="ece6da"]{box-shadow:0 0 0 1.5px #b9a68e}
 #gl-btn{box-shadow:0 8px 22px rgba(255,174,26,.4)}

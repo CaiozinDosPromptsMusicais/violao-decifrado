@@ -508,6 +508,16 @@ details.trail .chipb.cur .tn{color:#fff}
 body.tb-on .wrap{padding-bottom:calc(var(--tbh,180px) + 24px)}
 body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
 @media (max-width:520px){.tb-t{font-size:15.5px}.tb-goal{font-size:12.8px}#tbar{padding:0 6px max(6px,env(safe-area-inset-bottom))}.tb-in{padding:8px 10px 10px;border-radius:16px}}
+/* régua da formação do acorde */
+.rk{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}
+.rk-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px 2px}
+.rk-svg{display:block;font-family:VDMus,VDNota,Manrope,sans-serif}
+.rk-d{transition:opacity .25s}.rk-d.rk-off{opacity:.12}
+.rk-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.rk-leg span{display:inline-flex;align-items:center;gap:5px}.rk-leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rk-cap{font-size:12.5px;margin:0}
+.rk .play{align-self:flex-start}
+#dic-shapes .dsh-h{margin:4px 0 2px}
 /* "Entenda": lições de cada aba */
 .les{margin:10px 0 6px}
 .les-what{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;line-height:1.65;font-size:15px}
@@ -891,6 +901,7 @@ E|-----------------|</pre>
     </div>
     <div class="card" style="margin:12px 0">
       <div class="top"><span class="name" id="dic-name"></span><span class="notes" id="dic-notes"></span></div>
+      <div id="dic-form"></div>
       <div class="tens" id="dic-scale"></div>
       <div class="tens" id="dic-fields"></div>
       <div class="tens" id="dic-solo"></div>
@@ -1292,7 +1303,7 @@ function vibLoop(now){
 }
 
 /* ---------- Desenho de acorde ---------- */
-function chordSVG(shape,rootPC,extraColor){
+function chordSVG(shape,rootPC,extraColor,lab){
   const pressed=shape.filter(f=>f!==null&&f>0);
   const maxF=pressed.length?Math.max(...pressed):0;
   const base=maxF<=4?1:Math.min(...pressed);
@@ -1309,9 +1320,9 @@ function chordSVG(shape,rootPC,extraColor){
     const x=x0+i*dx;
     if(f===null){s+=`<path d="M${x-4} ${y0-18}l8 8m0 -8l-8 8" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/>`;return;}
     const pc=(OPEN[i]+f)%12, isRoot=pc===rootPC;
-    if(f===0){s+=`<circle cx="${x}" cy="${y0-14}" r="5" fill="none" stroke="${isRoot?'var(--root)':'var(--ink)'}" stroke-width="1.8"/>`;return;}
+    if(f===0){s+=lab&&lab[pc]?`<circle cx="${x}" cy="${y0-14}" r="7" fill="var(--paper)" stroke="${isRoot?'var(--root)':'var(--ink)'}" stroke-width="1.6"/><text x="${x}" y="${y0-11.2}" font-size="${lab[pc].length>2?6:7.5}" font-weight="800" text-anchor="middle" fill="${isRoot?'var(--root)':'var(--ink)'}">${lab[pc]}</text>`:`<circle cx="${x}" cy="${y0-14}" r="5" fill="none" stroke="${isRoot?'var(--root)':'var(--ink)'}" stroke-width="1.8"/>`;return;}
     const y=y0+(f-base+0.5)*dy;
-    s+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${isRoot?'var(--root)':'var(--ink)'}"/>`;
+    s+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${isRoot?'var(--root)':'var(--ink)'}"/>`; if(lab&&lab[pc]) s+=`<text x="${x}" y="${y+3}" font-size="${lab[pc].length>2?6.5:8}" font-weight="800" text-anchor="middle" fill="#fff">${lab[pc]}</text>`;
   });
   return s+'</svg>';
 }
@@ -1445,7 +1456,20 @@ const TYPES=[
  ['7(#11)','7(#11)',[0,4,6,10],{A:[x,0,1,0,2,x]}],
  ['7(♭13)','7(♭13)',[0,4,8,10],{A:[x,0,x,0,2,1]}],
  ['°7 (diminuto)','°7',[0,3,6,9],{A:[x,0,1,-1,1,x],E:[0,x,-1,0,-1,x]}],
- ['aumentado','(#5)',[0,4,8],{A:[x,0,-1,-2,-2,x],E:[0,x,2,1,1,x]}]
+ ['aumentado','(#5)',[0,4,8],{A:[x,0,-1,-2,-2,x],E:[0,x,2,1,1,x]}],
+ /* tipos novos (sempre no fim: os índices antigos não mudam) */
+ ['7sus2','7sus2',[0,2,7,10],{A:[x,0,2,0,0,0]}],
+ ['7sus4(♭9)','7sus4(♭9)',[0,1,5,7,10],{A:[x,0,0,0,-1,0]}],
+ ['m7(9,11)','m7(9,11)',[0,2,3,5,7,10],{A:[x,0,-2,0,0,-2]}],
+ ['m7(13)','m7(13)',[0,3,7,9,10],{E:[0,x,0,0,2,x]}],
+ ['7M(13)','7M(13)',[0,4,7,9,11],{E:[0,x,1,1,2,x]}],
+ ['7(9,#11)','7(9,#11)',[0,2,4,6,10],{A:[x,0,-1,0,0,-1]}],
+ ['7M(9,#11)','7M(9,#11)',[0,2,4,6,7,11],{A:[x,0,-1,1,0,-1]}],
+ ['m(7M,9)','m(7M,9)',[0,2,3,7,11],{A:[x,0,-2,1,0,x]}],
+ ['m7(♭5,9)','m7(♭5,9)',[0,2,3,6,10],{A:[x,0,-2,0,0,-1]}],
+ ['7(♭9,13)','7(♭9,13)',[0,1,4,9,10],{E:[0,x,0,1,2,1]}],
+ ['7(♭9,♭13)','7(♭9,♭13)',[0,1,4,8,10],{E:[0,x,0,1,1,1]}],
+ ['7(#9,♭13)','7(#9,♭13)',[0,3,4,8,10],{A:[x,0,-1,0,1,1]}]
 ];
 const LET='CDEFGAB', NAT={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, ACC={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'};
 const GDEG={0:0,1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:5,9:5,10:6,11:6};
@@ -1455,8 +1479,8 @@ const MIN_ROOTS=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B']
 
 const DIC_ROOTS=MIN_ROOTS;
 const ALT={'C♯':'D♭','D♭':'C♯','E♭':'D♯','F♯':'G♭','G♯':'A♭','A♭':'G♯','B♭':'A♯'};
-const CS={'maior':['jônio (escala maior)',[0,2,4,5,7,9,11]],'menor':['eólio (menor natural)',[0,2,3,5,7,8,10]],'7':['mixolídio',[0,2,4,5,7,9,10]],'7M':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m7':['dórico',[0,2,3,5,7,9,10]],'6':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m6':['dórico',[0,2,3,5,7,9,10]],'sus2':['mixolídio',[0,2,4,5,7,9,10]],'sus4':['mixolídio',[0,2,4,5,7,9,10]],'7sus4':['mixolídio',[0,2,4,5,7,9,10]],'add9':['jônio (escala maior)',[0,2,4,5,7,9,11]],'7(9)':['mixolídio',[0,2,4,5,7,9,10]],'7M(9)':['lídio',[0,2,4,6,7,9,11]],'m7(9)':['dórico',[0,2,3,5,7,9,10]],'7(13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭9)':['mixolídio ♭9 ♭13 (frígio dominante)',[0,1,4,5,7,8,10]],'7(#9)':['alterada',[0,1,3,4,6,8,10]],'(♭5)':['tons inteiros',[0,2,4,6,8,10]],'m(7M)':['menor melódica',[0,2,3,5,7,9,11]],'m7(♭5)':['lócrio',[0,1,3,5,6,8,10]],'5 (power chord)':['pentatônica menor',[0,3,5,7,10]],'6(9)':['pentatônica maior',[0,2,4,7,9]],'m(add9)':['eólio (menor natural)',[0,2,3,5,7,8,10]],'m7(11)':['dórico',[0,2,3,5,7,9,10]],'7(9,13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭5)':['tons inteiros',[0,2,4,6,8,10]],'7(#5)':['tons inteiros',[0,2,4,6,8,10]],'7M(#11)':['lídio',[0,2,4,6,7,9,11]],'7M(#5)':['lídio aumentado',[0,2,4,6,8,9,11]],'dim (tríade)':['lócrio',[0,1,3,5,6,8,10]],'9sus4':['mixolídio',[0,2,4,5,7,9,10]],'m6(9)':['dórico',[0,2,3,5,7,9,10]],'7(#11)':['lídio dominante',[0,2,4,6,7,9,10]],'7(♭13)':['mixolídio ♭13',[0,2,4,5,7,8,10]],'°7 (diminuto)':['diminuta (tom-semitom)',[0,2,3,5,6,8,9,11]],'aumentado':['tons inteiros',[0,2,4,6,8,10]]};
-const FEEL={'maior':'Alegria, estabilidade, chegada.','menor':'Tristeza, seriedade, introspecção.','7':'Tensão com sabor de blues; quer ir pra frente.','7M':'Nostalgia, sofisticação, bossa nova.','m7':'Melancolia suave, groove tranquilo.','6':'Retrô, ensolarado, final de bossa.','m6':'Melancolia doce, jazz cigano.','sus2':'Aberto, etéreo, moderno.','sus4':'Suspense, pergunta no ar; pede resolução.','7sus4':'Expectativa elegante antes do 7.','add9':'Brilho, esperança.','7(9)':'Groove, soul, funk, samba-jazz.','7M(9)':'Sonhador, sofisticado, MPB.','m7(9)':'Tristeza elegante, neo-soul.','7(13)':'Jazz elegante; resolve de forma doce.','7(♭9)':'Drama e sombra; puxa pra acorde menor.','7(#9)':'Cru, agressivo, rock/blues (Hendrix).','(♭5)':'Estranho, tenso, meio desafinado de propósito.','m(7M)':'Mistério, suspense noir.','m7(♭5)':'Melancolia tensa, inquieta.','aumentado':'Estranheza, sonho; algo vai mudar.','5 (power chord)':'Neutro e pesado: rock, punk, metal.','6(9)':'Leve e aberto; ótimo pra terminar uma música.','m(add9)':'Tristeza bonita, cinematográfica.','m7(11)':'Modal, flutuante, neo-soul.','7(9,13)':'Funk, soul, jazz chique.','7(♭5)':'Tensão estranha, jazz moderno.','7(#5)':'Tensão sonhadora que pede resolução.','7M(#11)':'Mágico, flutuante, trilha de filme.','7M(#5)':'Brilhante e estranho ao mesmo tempo.','dim (tríade)':'Instável, de passagem.','°7 (diminuto)':'Drama de cinema; passagem cromática.','9sus4':'Moderno, aberto, gospel e soul.','m6(9)':'Melancolia sofisticada, bossa nova.','7(#11)':'Brilhante e misterioso, jazz e trilha.','7(♭13)':'Tensão sombria que pede resolução em menor.'};
+const CS={'maior':['jônio (escala maior)',[0,2,4,5,7,9,11]],'menor':['eólio (menor natural)',[0,2,3,5,7,8,10]],'7':['mixolídio',[0,2,4,5,7,9,10]],'7M':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m7':['dórico',[0,2,3,5,7,9,10]],'6':['jônio (escala maior)',[0,2,4,5,7,9,11]],'m6':['dórico',[0,2,3,5,7,9,10]],'sus2':['mixolídio',[0,2,4,5,7,9,10]],'sus4':['mixolídio',[0,2,4,5,7,9,10]],'7sus4':['mixolídio',[0,2,4,5,7,9,10]],'add9':['jônio (escala maior)',[0,2,4,5,7,9,11]],'7(9)':['mixolídio',[0,2,4,5,7,9,10]],'7M(9)':['lídio',[0,2,4,6,7,9,11]],'m7(9)':['dórico',[0,2,3,5,7,9,10]],'7(13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭9)':['mixolídio ♭9 ♭13 (frígio dominante)',[0,1,4,5,7,8,10]],'7(#9)':['alterada',[0,1,3,4,6,8,10]],'(♭5)':['tons inteiros',[0,2,4,6,8,10]],'m(7M)':['menor melódica',[0,2,3,5,7,9,11]],'m7(♭5)':['lócrio',[0,1,3,5,6,8,10]],'5 (power chord)':['pentatônica menor',[0,3,5,7,10]],'6(9)':['pentatônica maior',[0,2,4,7,9]],'m(add9)':['eólio (menor natural)',[0,2,3,5,7,8,10]],'m7(11)':['dórico',[0,2,3,5,7,9,10]],'7(9,13)':['mixolídio',[0,2,4,5,7,9,10]],'7(♭5)':['tons inteiros',[0,2,4,6,8,10]],'7(#5)':['tons inteiros',[0,2,4,6,8,10]],'7M(#11)':['lídio',[0,2,4,6,7,9,11]],'7M(#5)':['lídio aumentado',[0,2,4,6,8,9,11]],'dim (tríade)':['lócrio',[0,1,3,5,6,8,10]],'9sus4':['mixolídio',[0,2,4,5,7,9,10]],'m6(9)':['dórico',[0,2,3,5,7,9,10]],'7(#11)':['lídio dominante',[0,2,4,6,7,9,10]],'7(♭13)':['mixolídio ♭13',[0,2,4,5,7,8,10]],'°7 (diminuto)':['diminuta (tom-semitom)',[0,2,3,5,6,8,9,11]],'aumentado':['tons inteiros',[0,2,4,6,8,10]],'7sus2':['mixolídio',[0,2,4,5,7,9,10]],'7sus4(♭9)':['frígio',[0,1,3,5,7,8,10]],'m7(9,11)':['dórico',[0,2,3,5,7,9,10]],'m7(13)':['dórico',[0,2,3,5,7,9,10]],'7M(13)':['jônio (escala maior)',[0,2,4,5,7,9,11]],'7(9,#11)':['lídio dominante',[0,2,4,6,7,9,10]],'7M(9,#11)':['lídio',[0,2,4,6,7,9,11]],'m(7M,9)':['menor melódica',[0,2,3,5,7,9,11]],'m7(♭5,9)':['lócrio ♮2',[0,2,3,5,6,8,10]],'7(♭9,13)':['dominante diminuta (semitom-tom)',[0,1,3,4,6,7,9,10]],'7(♭9,♭13)':['mixolídio ♭9 ♭13 (frígio dominante)',[0,1,4,5,7,8,10]],'7(#9,♭13)':['alterada',[0,1,3,4,6,8,10]]};
+const FEEL={'maior':'Alegria, estabilidade, chegada.','menor':'Tristeza, seriedade, introspecção.','7':'Tensão com sabor de blues; quer ir pra frente.','7M':'Nostalgia, sofisticação, bossa nova.','m7':'Melancolia suave, groove tranquilo.','6':'Retrô, ensolarado, final de bossa.','m6':'Melancolia doce, jazz cigano.','sus2':'Aberto, etéreo, moderno.','sus4':'Suspense, pergunta no ar; pede resolução.','7sus4':'Expectativa elegante antes do 7.','add9':'Brilho, esperança.','7(9)':'Groove, soul, funk, samba-jazz.','7M(9)':'Sonhador, sofisticado, MPB.','m7(9)':'Tristeza elegante, neo-soul.','7(13)':'Jazz elegante; resolve de forma doce.','7(♭9)':'Drama e sombra; puxa pra acorde menor.','7(#9)':'Cru, agressivo, rock/blues (Hendrix).','(♭5)':'Estranho, tenso, meio desafinado de propósito.','m(7M)':'Mistério, suspense noir.','m7(♭5)':'Melancolia tensa, inquieta.','aumentado':'Estranheza, sonho; algo vai mudar.','5 (power chord)':'Neutro e pesado: rock, punk, metal.','6(9)':'Leve e aberto; ótimo pra terminar uma música.','m(add9)':'Tristeza bonita, cinematográfica.','m7(11)':'Modal, flutuante, neo-soul.','7(9,13)':'Funk, soul, jazz chique.','7(♭5)':'Tensão estranha, jazz moderno.','7(#5)':'Tensão sonhadora que pede resolução.','7M(#11)':'Mágico, flutuante, trilha de filme.','7M(#5)':'Brilhante e estranho ao mesmo tempo.','dim (tríade)':'Instável, de passagem.','°7 (diminuto)':'Drama de cinema; passagem cromática.','9sus4':'Moderno, aberto, gospel e soul.','m6(9)':'Melancolia sofisticada, bossa nova.','7(#11)':'Brilhante e misterioso, jazz e trilha.','7(♭13)':'Tensão sombria que pede resolução em menor.','7sus2':'Aberto e moderno, sem cara de maior nem de menor.','7sus4(♭9)':'Sombrio e exótico, clima frígio e flamenco.','m7(9,11)':'Menor cheio e espaçoso, jazz modal e neo-soul.','m7(13)':'Menor com luz (dórico): groove, soul e funk.','7M(13)':'Maior aveludado, final sofisticado de bossa.','7(9,#11)':'Dominante brilhante e flutuante, sem pressa de resolver.','7M(9,#11)':'Mágico e suspenso, som lídio de trilha de filme.','m(7M,9)':'Mistério e suspense, trilha de filme noir.','m7(♭5,9)':'Meio-diminuto mais macio, pede o V7 de um tom menor.','7(♭9,13)':'Tensão doce e cheia, muito usada no choro e no jazz.','7(♭9,♭13)':'Tensão escura que resolve num acorde menor.','7(#9,♭13)':'Dominante alterado: tensão máxima antes da tônica.'};
 const dic={root:0,type:0};
 DATA.dic={scale:[],chords:[{}]}; state.dic={mode:'nota',chord:0};
 function shapeFor(pc,key,offs){
@@ -1468,18 +1492,20 @@ function shapeFor(pc,key,offs){
 function renderDic(){
   const [lbl,suf,iv,sh]=TYPES[dic.type], pc=dic.root;
   const [sn,sc]=CS[lbl]||CS['maior'];
-  const ov=lbl==='°7 (diminuto)'?{9:6}:lbl==='7(#9)'?{3:1}:/#11/.test(lbl)?{6:3}:/aumentado|♭5|#5/.test(lbl)?{8:4,6:4}:/♭13/.test(lbl)?{8:5}:{};
-  const mk=rn=>{const sp={}; sc.forEach(v=>sp[(pc+v)%12]=spellName(rn,pc,v,GDEG[v])); iv.forEach(v=>sp[(pc+v)%12]=spellName(rn,pc,v,v in ov?ov[v]:GDEG[v])); return sp;};
+  const mk=rn=>{const sp={}; sc.forEach(v=>sp[(pc+v)%12]=spellName(rn,pc,v,GDEG[v])); iv.forEach(v=>sp[(pc+v)%12]=spellName(rn,pc,v%12,ivDeg(lbl,iv,v))); return sp;};
   let rn=(iv.includes(4)?MAJ_ROOTS:DIC_ROOTS)[pc], spell=mk(rn);
   if(Object.values(spell).some(n=>/𝄪|𝄫/.test(n))&&ALT[rn]){const s2=mk(ALT[rn]); if(!Object.values(s2).some(n=>/𝄪|𝄫/.test(n))){rn=ALT[rn];spell=s2;}}
-  const nm=rn+suf;
-  const tones=iv.map(i=>(pc+i)%12);
+  plainDbl(spell,pc,lbl,iv);
+  const nm=rn+suf, ord=ivOrd(lbl,iv), tones=iv.map(i=>(pc+i)%12);
   document.getElementById('dic-name').textContent=nm;
-  document.getElementById('dic-notes').textContent=tones.map(t=>spell[t]).join(' · ')+'  ('+iv.map(i=>ivLab(lbl,iv,i)).join(' ')+')';
+  document.getElementById('dic-notes').textContent=ord.map(i=>spell[(pc+i)%12]).join(' · ')+'  ('+ord.map(i=>ivLab(lbl,iv,i)).join(' ')+')';
   document.getElementById('dic-scale').innerHTML=`<b>Sensação:</b> ${FEEL[lbl]||''}<br>${chordFormation(lbl,iv)}`;
-  const forms=Object.entries(sh).map(([k,o])=>[k,shapeFor(pc,k,o)]); const op=(typeof openShape==='function')?openShape(pc,suf):null; if(op) forms.unshift(['O',op]);
-  document.getElementById('dic-shapes').innerHTML=forms.map(([k,s])=>{
-    return `<div class="row">${chordSVG(s,pc)}<div><div class="notes">${k==='O'?'Forma aberta (com cordas soltas)':'Fundamental na '+(k==='A'?'5ª':'6ª')+' corda'}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(s)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(s)}'><i class=lc-play></i> Arpejo</button></div></div></div>`;
+  {const fm=document.getElementById('dic-form'); if(fm) fm.innerHTML=chordRuler(lbl,iv,pc,spell);}
+  const lab={}; iv.forEach(v=>lab[(pc+v)%12]=ivLab(lbl,iv,v));
+  const forms=chordForms(pc,dic.type,8);
+  document.getElementById('dic-shapes').innerHTML=`<div class="hint dsh-h" style="grid-column:1/-1">${forms.length} formas de tocar ${nm}. Dentro de cada bolinha está o <b>grau</b> da nota (1 = fundamental, em vermelho).</div>`+forms.map(F=>{
+    const s=F.sh, where=F.k==='O'?'Forma aberta (com cordas soltas)':`Fundamental na ${6-F.s}ª corda`+(s[F.s]>0?` · casa ${s[F.s]}`:' (solta)');
+    return `<div class="row">${chordSVG(s,pc,null,lab)}<div><div class="notes">${where}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(s)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(s)}'><i class=lc-play></i> Arpejo</button></div></div></div>`;
   }).join('');
   DATA.dic.scale=sc.map(v=>(pc+v)%12); DATA.dic.spell=spell; DATA.dic.chords=[{name:nm,root:pc,tones}];
   renderBoard('dic');
@@ -1493,10 +1519,10 @@ const firstShape=()=>JSON.parse(document.querySelector('#dic-shapes [data-shape]
 document.getElementById('dic-roots').innerHTML=['C','C♯/D♭','D','E♭','E','F','F♯/G♭','G','G♯/A♭','A','B♭','B'].map(n=>`<button class='chipb'>${n}</button>`).join('');
 const TGROUPS=[['<i class=lc-sprout></i> Básicos (tríades)',['maior','menor','5 (power chord)','dim (tríade)','aumentado']],
  ['<i class=lc-sprout></i> Com sétima (tétrades)',['7','7M','m7','m7(♭5)','°7 (diminuto)','m(7M)']],
- ['<i class=lc-leaf></i> Suspensos',['sus2','sus4','7sus4','9sus4']],
+ ['<i class=lc-leaf></i> Suspensos',['sus2','sus4','7sus2','7sus4','9sus4','7sus4(♭9)']],
  ['<i class=lc-leaf></i> Com 6ª e add9 (cor, sem 7ª)',['6','m6','add9','m(add9)','6(9)','m6(9)']],
- ['<i class=lc-tree-deciduous></i> Com tensões naturais (9, 11, 13)',['7(9)','7M(9)','m7(9)','m7(11)','7(13)','7(9,13)','7(#11)','7M(#11)']],
- ['<i class=lc-tree-deciduous></i> Com notas alteradas (♭5, ♯5, ♭9, ♯9, ♭13)',['(♭5)','7(♭5)','7(#5)','7M(#5)','7(♭9)','7(#9)','7(♭13)']]];
+ ['<i class=lc-tree-deciduous></i> Com tensões naturais (9, 11, 13)',['7(9)','7(13)','7(9,13)','7(#11)','7(9,#11)','7M(9)','7M(13)','7M(#11)','7M(9,#11)','m7(9)','m7(11)','m7(9,11)','m7(13)','m(7M,9)','m7(♭5,9)']],
+ ['<i class=lc-tree-deciduous></i> Com notas alteradas (♭5, ♯5, ♭9, ♯9, ♭13)',['(♭5)','7(♭5)','7(#5)','7M(#5)','7(♭9)','7(#9)','7(♭13)','7(♭9,13)','7(♭9,♭13)','7(#9,♭13)']]];
 document.getElementById('dic-types').innerHTML=TGROUPS.map(([g,l])=>`<div class="grp">${g}</div><div class="chips">${l.map(n=>`<button class="chipb" data-ti="${TYPES.findIndex(t=>t[0]===n)}">${n}</button>`).join('')}</div>`).join('');
 document.querySelectorAll('#dic-roots .chipb').forEach((b,i)=>b.onclick=()=>{dic.root=i;renderDic();strum(firstShape())});
 document.querySelectorAll('#dic-types .chipb').forEach(b=>b.onclick=()=>{const t=+b.dataset.ti; dic.type=(t===dic.type&&t!==0)?0:t;renderDic();strum(firstShape())});
@@ -2812,16 +2838,114 @@ function ivLab(lbl,ints,v){v=v%12; const h=x=>ints.some(i=>i%12===x);
   if(v===6) return /#11/.test(lbl)||h(7)?'♯11':'♭5';
   if(v===3&&h(4)) return '♯9';
   if(v===5&&(h(3)||h(4))) return '11';
-  if(v===2) return (h(3)||h(4)||h(10))?'9':'2';
+  if(v===2) return /sus2/.test(lbl)?'2':(h(3)||h(4)||h(10))?'9':'2';
   if(v===9) return /°7/.test(lbl)?'𝄫7':/13/.test(lbl)?'13':'6';
   return INT[v];}
+/* ---------- formação dos acordes: graus, nomes, régua e formas no braço ---------- */
+var IVNAME={'1':'fundamental','♭3':'3ª menor','3':'3ª maior','2':'2ª','4':'4ª justa','5':'5ª justa','♭5':'5ª diminuta','♯5':'5ª aumentada','6':'6ª maior','𝄫7':'7ª diminuta (soa como a 6ª)','♭7':'7ª menor','7M':'7ª maior','9':'9ª (a 2ª uma oitava acima)','♭9':'9ª menor','♯9':'9ª aumentada','11':'11ª (a 4ª uma oitava acima)','♯11':'11ª aumentada','13':'13ª (a 6ª uma oitava acima)','♭13':'13ª menor'};
+function ivNum(lbl,ints,v){return parseInt(ivLab(lbl,ints,v).replace(/\D/g,''))||1;}
+function ivDeg(lbl,ints,v){return (ivNum(lbl,ints,v)-1)%7;}
+function ivPos(lbl,ints,v){return v%12+(ivNum(lbl,ints,v)>=8?12:0);}
+function ivOrd(lbl,ints){return ints.slice().sort((a,b)=>ivPos(lbl,ints,a)-ivPos(lbl,ints,b));}
+/* papel de cada nota: r fundamental · b 3ª/5ª (a base) · s 6ª/7ª · t tensão natural · a tensão alterada */
+function ivRole(lab){return lab==='1'?'r':/^(♭3|3|2|4|5|♭5|♯5)$/.test(lab)?'b':/^(6|𝄫7|♭7|7M)$/.test(lab)?'s':/^(9|11|13)$/.test(lab)?'t':'a';}
+/* nomes das notas do acorde, letra por grau (C7(♯9) tem D♯, não E♭) */
+function chordSpell(pc,lbl,ints){
+  const mk=rn=>{const sp={}; ints.forEach(v=>sp[(pc+v)%12]=spellName(rn,pc,v%12,ivDeg(lbl,ints,v))); return sp;}, dbl=sp=>Object.values(sp).some(n=>/𝄪|𝄫/.test(n));
+  let rn=(ints.includes(4)?MAJ_ROOTS:DIC_ROOTS)[pc], sp=mk(rn);
+  if(dbl(sp)&&ALT[rn]){const s2=mk(ALT[rn]); if(!dbl(s2)){rn=ALT[rn]; sp=s2;}}
+  return {rn,sp:plainDbl(sp,pc,lbl,ints)};
+}
+/* 𝄪 e 𝄫 assustam quem está aprendendo: só o 𝄫7 do diminuto fica (é a grafia que se usa); o resto vira o nome simples (F𝄪 → G) */
+function plainDbl(sp,pc,lbl,ints){
+  ints.forEach(v=>{const k=(pc+v)%12; if(/𝄪|𝄫/.test(sp[k])&&!(ivLab(lbl,ints,v)==="𝄫7")) sp[k]=NAMES[k];}); return sp;
+}
 function chordFormation(lbl,ints){
-  const has=v=>ints.includes(v);
-  const tri=has(4)&&has(7)?'tríade maior (1 3 5)':has(3)&&has(7)?'tríade menor (1 ♭3 5)':has(3)&&has(6)?'tríade diminuta (1 ♭3 ♭5)':has(4)&&has(8)&&!/♭13/.test(lbl)?'tríade aumentada (1 3 ♯5)':has(4)&&has(6)&&!has(7)&&!/#11/.test(lbl)?'tríade maior com a 5ª diminuta (1 3 ♭5)':has(2)&&has(7)&&!has(3)&&!has(4)?'acorde suspenso: a 3ª vira 2ª (1 2 5)':has(5)&&has(7)&&!has(3)&&!has(4)?'acorde suspenso: a 3ª vira 4ª (1 4 5)':ints.length===2?'só fundamental e 5ª (sem 3ª: nem maior nem menor)':has(4)?'3ª maior, sem a 5ª justa':'base';
-  const used=new Set([0]); if(/^tríade maior \(/.test(tri)){used.add(4);used.add(7);} else if(/menor/.test(tri)){used.add(3);used.add(7);} else if(/diminuta/.test(tri)){used.add(3);used.add(6);} else if(/aumentada/.test(tri)){used.add(4);used.add(8);} else if(/5ª diminuta/.test(tri)){used.add(4);used.add(6);} else if(/2ª/.test(tri)){used.add(2);used.add(7);} else if(/4ª/.test(tri)){used.add(5);used.add(7);} else if(/sem 3ª/.test(tri)) used.add(7); else if(/sem a 5ª/.test(tri)) used.add(4);
-  const NM={10:'7ª menor (♭7)',11:'7ª maior (7M)',9:/°7/.test(lbl)?'7ª diminuta (soa como a 6ª)':/13/.test(lbl)?'13ª (a 6ª uma oitava acima)':'6ª maior',2:'9ª',1:'9ª menor (♭9)',3:'9ª aumentada (♯9)',5:'11ª (a 4ª uma oitava acima)',6:/#11/.test(lbl)?'11ª aumentada (♯11)':'5ª diminuta (♭5)',8:/♭13/.test(lbl)?'13ª menor (♭13)':'5ª aumentada (♯5)',7:'5ª justa',4:'3ª maior'};
-  const add=ints.filter(v=>!used.has(v)).map(v=>NM[v]||INT[v]);
-  return '<b>Como se forma:</b> '+tri+(add.length?' + '+add.join(' + '):'')+'.';
+  const L={}; ints.forEach(v=>L[ivLab(lbl,ints,v)]=v);
+  const th=['3','♭3','2','4'].find(x=>x in L)||null, fi=['5','♭5','♯5'].find(x=>x in L)||null;
+  const BASE={'3|5':'tríade maior (1 3 5)','♭3|5':'tríade menor (1 ♭3 5)','♭3|♭5':'tríade diminuta (1 ♭3 ♭5)','3|♯5':'tríade aumentada (1 3 ♯5)','3|♭5':'tríade maior com a 5ª diminuta (1 3 ♭5)',
+    '2|5':'tríade suspensa: a 3ª vira 2ª (1 2 5)','4|5':'tríade suspensa: a 3ª vira 4ª (1 4 5)','null|5':'fundamental + 5ª (sem 3ª: nem maior nem menor)','3|null':'fundamental + 3ª maior (a 5ª fica de fora)','♭3|null':'fundamental + 3ª menor (a 5ª fica de fora)'};
+  const base=BASE[th+'|'+fi]||'fundamental';
+  const add=ivOrd(lbl,ints).map(v=>ivLab(lbl,ints,v)).filter(l=>l!=='1'&&l!==th&&l!==fi).map(l=>IVNAME[l].includes(' (')?IVNAME[l].replace(' (',' ('+l+', '):IVNAME[l]+' ('+l+')');
+  return '<b>Como se forma:</b> '+base+(add.length?' + '+add.join(' + '):'')+'.';
+}
+/* régua: as notas do acorde numa corda só, casa por casa, com as distâncias entre elas */
+function chordRuler(lbl,ints,pc,sp){
+  const N=ivOrd(lbl,ints).map(v=>{const lab=ivLab(lbl,ints,v); return {v,lab,pos:ivPos(lbl,ints,v),pc:(pc+v)%12,role:ivRole(lab)};});
+  const cells=Math.max(13,N[N.length-1].pos+2), CW=30, P=8, W=P*2+cells*CW, H=140, y=70, cx=p=>P+p*CW+CW/2;
+  const COL={r:'var(--root)',b:'var(--tone)',s:'#3d6fb6',t:'#7a4bd1',a:'#d9822b'};
+  let s=`<svg class="rk-svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px${cells>14?';min-width:'+Math.round(W*0.78)+'px':''}" aria-hidden="true">`;
+  if(cells>12) s+=`<rect x="${P+12*CW}" y="${y-44}" width="${(cells-12)*CW}" height="${H-y+42}" rx="8" fill="var(--chip)" opacity=".7"/><text x="${P+12*CW+5}" y="${H-3}" font-size="9" fill="var(--muted)" font-weight="700">2ª OITAVA →</text>`;
+  for(let i=0;i<=cells;i++) s+=`<line x1="${P+i*CW}" y1="${y-9}" x2="${P+i*CW}" y2="${y+9}" stroke="#cdbfa9" stroke-width="${i===12?2.2:1}"/>`;
+  s+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="#9c8a74" stroke-width="2"/>`;
+  for(let i=0;i<cells;i++) s+=`<text x="${cx(i)}" y="${H-16}" font-size="9" text-anchor="middle" fill="var(--muted)">${i}</text>`;
+  N.forEach((a,k)=>{ if(!k) return; const b=N[k-1], d=a.pos-b.pos, x1=cx(b.pos)+6, x2=cx(a.pos)-6, m=(x1+x2)/2, pk=y-24-Math.min(12,d*1.6);
+    s+=`<path d="M${x1} ${y-13}Q${m} ${pk-8} ${x2} ${y-13}" fill="none" stroke="#b9a68e" stroke-width="1.3"/><text x="${m}" y="${pk-6}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ink)">+${d}</text>`; });
+  N.forEach((a,k)=>{ s+=`<g class="rk-d" data-k="${k}"><circle cx="${cx(a.pos)}" cy="${y}" r="12.5" fill="${COL[a.role]}"/><text x="${cx(a.pos)}" y="${y+4}" font-size="${a.lab.length>2?9.5:11}" font-weight="800" text-anchor="middle" fill="#fff">${a.lab}</text><text x="${cx(a.pos)}" y="${y+29}" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">${sp[a.pc]||NAMES[a.pc]}</text></g>`; });
+  s+='</svg>';
+  const RL={r:'fundamental',b:'3ª e 5ª (a base)',s:'6ª ou 7ª',t:'tensão (9, 11, 13)',a:'nota alterada'}, used=[...new Set(N.map(a=>a.role))];
+  const ms=N.map(a=>48+pc+a.pos);
+  return `<div class="rk"><div class="rk-sc">${s}</div>
+    <div class="rk-leg">${['r','b','s','t','a'].filter(r=>used.includes(r)).map(r=>`<span><i style="background:${COL[r]}"></i>${RL[r]}</span>`).join('')}</div>
+    <div class="hint rk-cap">As notas numa corda só, contando as casas a partir da fundamental. O <b>+número</b> é a distância até a próxima nota: <b>+3</b> = terça menor, <b>+4</b> = terça maior. Acorde é isso: terças empilhadas (quando uma nota fica de fora, como a 5ª, o salto fica maior).</div>
+    <button class="play" data-rkplay='${JSON.stringify(ms)}'><i class=lc-play></i> Montar nota por nota</button></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-rkplay]'); if(!b) return;
+  const ms=JSON.parse(b.dataset.rkplay), ds=[...b.closest('.rk').querySelectorAll('.rk-d')], show=()=>ds.forEach(d=>d.classList.remove('rk-off'));
+  if(!toggleBtn(b)){show(); return;} ds.forEach(d=>d.classList.add('rk-off')); const st=0.5;
+  playList(ms.map((m,k)=>({t:k*st,fn:t=>{at(t,()=>ds[k]&&ds[k].classList.remove('rk-off')); const [s,f]=sfNear(m,5); pluck(m,t,{vol:0.34,dur:1.8,ch:'rk'+k,si:s,f});}}))
+    .concat(ms.map(m=>({t:ms.length*st+0.25,fn:t=>pluck(m,t,{vol:0.22,dur:2.4})}))),1.6);
+  setTimeout(show,(ms.length*st+3)*1000);
+});
+/* procura formas tocáveis no braço: fundamental no baixo (6ª, 5ª ou 4ª corda), todas as notas que dão a cara do acorde,
+   até 4 dedos (pestana conta como 1), abertura de no máximo 4 casas. A 5ª justa pode ficar de fora nos acordes de 4+ notas. */
+function chordVoicings(pc,ints,lbl){
+  const pcs=[...new Set(ints.map(v=>(pc+v)%12))], opt=new Set();
+  if(ints.length>=4&&ints.includes(7)&&ivLab(lbl,ints,7)==='5') opt.add((pc+7)%12);
+  const req=pcs.filter(x=>!opt.has(x)), minN=ints.length<=2?2:3, best={};
+  for(let s=0;s<=2;s++) for(let f0=0;f0<=14;f0++){
+    if((OPEN[s]+f0)%12!==pc) continue; const bm=OPEN_MIDI[s]+f0;
+    const los=f0===0?[1]:[]; for(let lo=Math.max(1,f0-3);f0>0&&lo<=f0;lo++) los.push(lo);
+    for(const lo of los){
+      const opts=[]; for(let i=s+1;i<6;i++){const o=[null]; for(let f=0;f<=lo+3;f++){ if(f>0&&f<lo) continue; if(pcs.includes((OPEN[i]+f)%12)&&OPEN_MIDI[i]+f>bm) o.push(f);} opts.push(o);}
+      const cur=Array(6).fill(null); cur[s]=f0;
+      const ev=()=>{
+        const snd=cur.map((f,i)=>[f,i]).filter(([f])=>f!==null); if(snd.length<minN) return;
+        const have=new Set(snd.map(([f,i])=>(OPEN[i]+f)%12)); if(!req.every(x=>have.has(x))) return;
+        const top=snd[snd.length-1][1]; let inner=0, innerBad=false; for(let i=s+1;i<top;i++) if(cur[i]===null){inner++; if(i!==s+1) innerBad=true;}
+        if(inner>1||innerBad) return;
+        const fr=snd.filter(([f])=>f>0); let fingers=fr.length, span=0;
+        if(fr.length){const fs=fr.map(([f])=>f), mn=Math.min(...fs), mx=Math.max(...fs); span=mx-mn; if(span>3) return;
+          const at0=fr.filter(([f])=>f===mn).map(([,i])=>i);
+          if(at0.length>=2){const a=Math.min(...at0), b=Math.max(...at0); let ok=true; for(let i=a;i<=b;i++) if(cur[i]===0) ok=false; if(ok) fingers=1+fr.filter(([f])=>f>mn).length;}}
+        if(fingers>4) return;
+        const cnt={}; snd.forEach(([f,i])=>{const x=(OPEN[i]+f)%12; cnt[x]=(cnt[x]||0)+1;});
+        let dup=0; Object.entries(cnt).forEach(([x,c])=>{if(+x!==pc&&!opt.has(+x)&&c>1) dup+=c-1;});
+        const opens=snd.filter(([f])=>f===0).length, hiF=fr.length?Math.max(...fr.map(([f])=>f)):0;
+        const sc=snd.length*1.0-span*0.6-fingers*0.35-inner*1.2-dup*1.1-(opt.size&&!have.has([...opt][0])?0.4:0)-(opens&&hiF>5?0.8:0)-(span===3&&fingers===4?0.6:0);
+        const key=s+'|'+f0, sh=cur.slice(), J=JSON.stringify(sh);
+        (best[key]=best[key]||[]); if(!best[key].some(o=>o.J===J)) best[key].push({sh,J,sc,s,f0,top,n:snd.length});
+      };
+      const rec=k=>{ if(k===opts.length){ev(); return;} for(const o of opts[k]){cur[s+1+k]=o; rec(k+1);} cur[s+1+k]=null; };
+      rec(0);
+    }
+  }
+  const out=[];
+  Object.values(best).forEach(l=>{ l.sort((a,b)=>b.sc-a.sc); const a=l[0]; if(!a) return; out.push(a);
+    const b=l.find(o=>o!==a&&(o.top!==a.top||Math.abs(o.n-a.n)>=2)&&o.sc>=a.sc-2.5); if(b) out.push(b); });
+  return out;
+}
+/* todas as formas de um acorde: abertas e feitas à mão primeiro, depois as achadas no braço (sem repetir) */
+function chordForms(pc,ti,max){
+  const [lbl,suf,ints,sh]=TYPES[ti], seen=new Set(), out=[];
+  const push=(k,s,o)=>{const J=JSON.stringify(s); if(seen.has(J)) return; seen.add(J); out.push(Object.assign({k,sh:s},o||{}));};
+  const op=(typeof openShape==='function')?openShape(pc,suf):null; if(op) push('O',op);
+  Object.entries(sh).forEach(([k,o])=>push(k,shapeFor(pc,k,o),{s:k==='A'?1:0}));
+  chordVoicings(pc,ints,lbl).sort((a,b)=>b.sc-a.sc).forEach(v=>{ if(out.length<(max||8)) push('G',v.sh,{s:v.s}); });
+  const lowF=f=>{const p=f.sh.filter(x=>x!==null&&x>0); return p.length?Math.min(...p):0;};
+  const head=out.filter(f=>f.k!=='G'), rest=out.filter(f=>f.k==='G').sort((a,b)=>lowF(a)-lowF(b));
+  return head.concat(rest);
 }
 function playArp(sh,b){
   if(!toggleBtn(b)) return; const ev=[]; let k=0;
@@ -4146,12 +4270,11 @@ try{render();}catch(e){console.error(e);}
       const draw=()=>{
         const rows=TGROUPS.map(([g,l],gi)=>`<div class="lt-gh" data-g="${gi}">${g.replace(/<[^>]+>/g,'').trim()}</div>`+l.map(nm=>{
           const ti=TYPES.findIndex(t=>t[0]===nm); if(ti<0) return ''; const T=TYPES[ti];
-          const rn=(T[2].includes(4)?MAJ_ROOTS:DIC_ROOTS)[r]; const c=mkChord(rn,r,nm);
-          const dg=v=>parseInt(ivLab(nm,T[2],v).replace(/\D/g,''))||0, ord=T[2].slice().sort((a,b)=>dg(a)-dg(b));
+          const CSP=chordSpell(r,nm,T[2]), c={name:CSP.rn+T[1],sp:CSP.sp}, ord=ivOrd(nm,T[2]);
           const f=ord.map(v=>ivLab(nm,T[2],v)).join(' '), notes=ord.map(v=>c.sp[(r+v)%12]).join(' ');
           const how=chordFormation(nm,T[2]).replace(/<b>Como se forma:<\/b>\s*/,'');
-          return `<details class="lt" data-g="${gi}" data-q="${esc_(plain(c.name+' '+nm+' '+f+' '+T[1]+' '+(FEEL[nm]||'')))}"><summary><b class="lt-c">${c.name}</b><span class="lt-f">${f}</span><span class="lt-n">${notes}</span></summary>
-            <div class="lt-d"><div><b>${nm}</b>: ${how.charAt(0).toUpperCase()+how.slice(1)}</div>${FEEL[nm]?`<div class="hint"><b>Som:</b> ${FEEL[nm]}</div>`:''}
+          return `<details class="lt" data-g="${gi}" data-ti="${ti}" data-q="${esc_(plain(c.name+' '+nm+' '+f+' '+T[1]+' '+(FEEL[nm]||'')))}"><summary><b class="lt-c">${c.name}</b><span class="lt-f">${f}</span><span class="lt-n">${notes}</span></summary>
+            <div class="lt-d"><div><b>${nm}</b>: ${how.charAt(0).toUpperCase()+how.slice(1)}</div>${FEEL[nm]?`<div class="hint"><b>Som:</b> ${FEEL[nm]}</div>`:''}<div class="lt-rk"></div>
             <div class="controls"><button class="play" data-lpl="${ti}"><i class=lc-play></i> Ouvir</button><button class="play" data-lsee="${ti}"><i class=lc-guitar></i> Ver no braço</button></div></div></details>`;}).join('')).join('');
         const keep=box.querySelector('.lf-q')&&box.querySelector('.lf-q').value;
         box.innerHTML=`<div class="lf-top">${rootSel(r,'ls-r')}<span class="hint">Toque numa linha pra ver como se forma.</span></div>${filterBar(TGROUPS.map(([g])=>short(g)),'Buscar: 7M, menor, sus, ♭9…')}
@@ -4159,6 +4282,7 @@ try{render();}catch(e){console.error(e);}
         if(keep) box.querySelector('.lf-q').value=keep;
         box.querySelector('.ls-r').onchange=e=>{r=+e.target.value; draw();};
         box.querySelectorAll('[data-lpl]').forEach(b=>b.onclick=()=>{const T=TYPES[+b.dataset.lpl]; strum(bestShape(T,r));});
+        box.querySelectorAll('details.lt').forEach(d=>d.addEventListener('toggle',()=>{const k=d.querySelector('.lt-rk'); if(!d.open||!k||k.innerHTML) return; const ti=+d.dataset.ti, T=TYPES[ti]; k.innerHTML=chordRuler(T[0],T[2],r,chordSpell(r,T[0],T[2]).sp);}));
         box.querySelectorAll('[data-lsee]').forEach(b=>b.onclick=()=>{dic.root=r; dic.type=+b.dataset.lsee; renderDic(); goView('dic','acorde'); try{strum(firstShape());}catch(e){}});
         wireFilter(box,'.lt');
         if(keep){const qi=box.querySelector('.lf-q'); qi.dispatchEvent(new Event('input'));}

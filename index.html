@@ -518,6 +518,7 @@ body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
 .rk-cap{font-size:12.5px;margin:0}
 .rk .play{align-self:flex-start}
 #dic-shapes .dsh-h{margin:4px 0 2px}
+.cg-ch{margin-top:6px;line-height:1.5}.cg-ch div{padding-left:8px;border-left:2px solid var(--line)}
 /* "Entenda": lições de cada aba */
 .les{margin:10px 0 6px}
 .les-what{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;line-height:1.65;font-size:15px}
@@ -925,7 +926,7 @@ E|-----------------|</pre>
     <div class="boardbox"><div class="scroll"><svg id="vio-board"></svg></div></div>
     <h3 style="margin-top:14px">Comece por um exemplo</h3><div class="chips" id="vio-ex"></div>
     <details class="sec" id="inv-w"><summary><i class=lc-refresh-cw></i> Inversões <small>tríades em 3 cordas: fundamental, 1ª e 2ª inversão</small></summary><div class="card" id="inv" style="margin-top:8px"></div></details>
-    <details class="sec" id="caged-w"><summary><i class=lc-hand></i> Sistema CAGED <small>as 5 formas do acorde maior pelo braço</small></summary><div class="card" id="caged" style="margin-top:8px"></div></details>
+    <details class="sec" id="caged-w"><summary><i class=lc-hand></i> Sistema CAGED <small>as 5 formas de qualquer acorde pelo braço</small></summary><div class="card" id="caged" style="margin-top:8px"></div></details>
   </section>
   <section class="panel" id="p-tons">
     <h2>Tons e formas</h2>
@@ -1503,7 +1504,7 @@ function renderDic(){
   {const fm=document.getElementById('dic-form'); if(fm) fm.innerHTML=chordRuler(lbl,iv,pc,spell);}
   const lab={}; iv.forEach(v=>lab[(pc+v)%12]=ivLab(lbl,iv,v));
   const forms=chordForms(pc,dic.type,8);
-  document.getElementById('dic-shapes').innerHTML=`<div class="hint dsh-h" style="grid-column:1/-1">${forms.length} formas de tocar ${nm}. Dentro de cada bolinha está o <b>grau</b> da nota (1 = fundamental, em vermelho).</div>`+forms.map(F=>{
+  document.getElementById('dic-shapes').innerHTML=`<div class="hint dsh-h" style="grid-column:1/-1">${forms.length} formas de tocar ${nm}. Dentro de cada bolinha está o <b>grau</b> da nota (1 = fundamental, em vermelho). <button class="chipb" style="margin-left:4px" onclick="goCaged(${pc},${dic.type})"><i class=lc-hand></i> Ver nas 5 formas do CAGED</button></div>`+forms.map(F=>{
     const s=F.sh, where=F.k==='O'?'Forma aberta (com cordas soltas)':`Fundamental na ${6-F.s}ª corda`+(s[F.s]>0?` · casa ${s[F.s]}`:' (solta)');
     return `<div class="row">${chordSVG(s,pc,null,lab)}<div><div class="notes">${where}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(s)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(s)}'><i class=lc-play></i> Arpejo</button></div></div></div>`;
   }).join('');
@@ -3331,23 +3332,96 @@ function renderInv(){
     playList(L.map((x,k)=>({t:k*1.2,fn:t=>strumAt(x.sh,t,'D',{spread:0.04,vol:0.34,dur:2.2})})),1.8);};
 }
 
-/* ================= VIOLÃO: sistema CAGED ================= */
-const CAGED={root:0};
+/* ================= VIOLÃO: sistema CAGED (qualquer tipo de acorde) ================= */
+const CAGED={root:0,type:0};
 const CAGT=[['C',0,[null,3,2,0,1,0],'Fundamental na 5ª corda (dedo 4 ou 3) e na 2ª corda.'],['A',9,[null,0,2,2,2,0],'Fundamental na 5ª corda, com pestana.'],['G',7,[3,2,0,0,0,3],'Fundamental na 6ª, na 3ª e na 1ª corda. É a forma mais difícil: muita gente toca só parte dela.'],['E',4,[0,2,2,1,0,0],'Fundamental na 6ª corda, com pestana. A mais usada.'],['D',2,[null,null,0,2,3,2],'Fundamental na 4ª corda. Fica só nas 4 cordas agudas.']];
 function cagedShapes(pc){return CAGT.map(([n,tr,t,tip])=>{const s=(pc-tr+12)%12, sh=t.map(f=>f===null?null:f+s), fr=sh.filter(f=>f!==null); return {n,sh,tip,lo:Math.min(...fr),hi:Math.max(...fr)};}).sort((a,b)=>a.lo-b.lo);}
+/* Uma forma do CAGED para qualquer tipo: parte da forma do acorde maior e só mexe as notas que mudam (no máximo 3 casas),
+   sem sair da região. O baixo continua sendo a fundamental da forma. Exige todas as notas do acorde (a 5ª justa pode
+   sair nos de 4+ notas), até 4 dedos (pestana conta 1), abertura de até 4 casas, e no máximo 1 corda abafada no meio. */
+function cagedForm(pc,ti,F,ban){
+  const [lbl,,ints]=TYPES[ti], [n,tr,T]=F, pcs=[...new Set(ints.map(v=>(pc+v)%12))], opt=new Set();
+  if(ints.length>=4&&ints.includes(7)&&ivLab(lbl,ints,7)==='5') opt.add((pc+7)%12);
+  const req=pcs.filter(x=>!opt.has(x)), bs=T.findIndex(f=>f!==null), minN=pcs.length<=2?2:3, s1=(pc-tr+12)%12;
+  for(const s0 of [s1,s1+12]){
+    if(s0>s1&&T[bs]+s0>14) break;
+    const base=T.map(f=>f===null?null:f+s0), bm=OPEN_MIDI[bs]+base[bs];
+    for(const relax of [0,1]){
+      let best=null; const cur=Array(6).fill(null);
+      const opts=base.map((f,i)=>{ if(f===null) return [[null,0]]; if(i===bs) return [[f,0]];
+        const o=[[null,1.6]]; for(let d=-3;d<=3;d++){const g=f+d; if(g<0) continue; if(pcs.includes((OPEN[i]+g)%12)&&OPEN_MIDI[i]+g>bm) o.push([g,Math.abs(d)+(Math.abs(d)===3?0.5:0)+(d?i*0.01:0)]);} return o;});
+      const ev=cost=>{
+        const snd=cur.map((f,i)=>[f,i]).filter(([f])=>f!==null); if(snd.length<minN) return;
+        const have=new Set(snd.map(([f,i])=>(OPEN[i]+f)%12)); if(!req.every(x=>have.has(x))) return;
+        const top=snd[snd.length-1][1]; let inner=[]; for(let i=bs+1;i<top;i++) if(cur[i]===null) inner.push(i);
+        if(inner.length>1||(!relax&&inner.length&&inner[0]!==bs+1)) return;
+        const fr=snd.filter(([f])=>f>0); let fingers=fr.length;
+        if(fr.length){const fs=fr.map(([f])=>f), mn=Math.min(...fs), mx=Math.max(...fs); if(mx-mn>3) return;
+          const at0=fr.filter(([f])=>f===mn).map(([,i])=>i);
+          if(at0.length>=2){const a=Math.min(...at0), b=Math.max(...at0); let ok=true; for(let i=a;i<=b;i++) if(cur[i]===0||cur[i]===null) ok=false; if(ok) fingers=1+fr.filter(([f])=>f>mn).length;}
+          if(snd.some(([f])=>f===0)&&mx>5) cost+=1;}
+        if(fingers>4) return;
+        if(ban&&ban.has(JSON.stringify(cur))) return;
+        if(!best||cost<best.cost) best={sh:cur.slice(),cost};
+      };
+      const rec=(i,cost)=>{ if(i===6){ev(cost); return;} for(const [g,c] of opts[i]){cur[i]=g; rec(i+1,cost+c);} cur[i]=null; };
+      rec(0,0);
+      if(best){
+        const fr=best.sh.filter(f=>f!==null), deg=v=>ivLab(lbl,ints,v), maj={0:'1',4:'3',7:'5'};
+        const ch=[]; base.forEach((f,i)=>{ if(f===null||best.sh[i]===f) return; const g=best.sh[i];
+          ch.push({c:6-i,from:maj[(OPEN[i]+f-pc+120)%12],to:g===null?null:deg((OPEN[i]+g-pc+120)%12),d:g===null?0:g-f}); });
+        return {n,sh:best.sh,lo:Math.min(...fr),hi:Math.max(...fr),ch,relax,cost:best.cost+relax*2+(s0>s1?3:0)};
+      }
+    }
+  }
+  const b=T.map(f=>f===null?null:f+s1).filter(f=>f!==null);
+  return {n,miss:true,lo:Math.min(...b),hi:Math.max(...b)};
+}
+/* duas formas vizinhas às vezes chegam no mesmo desenho: fica com a que mexeu menos, a outra procura o próximo melhor */
+function cagedFormsFor(pc,ti){
+  const ban=CAGT.map(()=>new Set()), L=CAGT.map((F,k)=>cagedForm(pc,ti,F));
+  for(let it=0;it<6;it++){ let hit=false;
+    for(let a=0;a<L.length;a++) for(let b=a+1;b<L.length;b++){ if(L[a].miss||L[b].miss) continue; const J=JSON.stringify(L[a].sh); if(J!==JSON.stringify(L[b].sh)) continue;
+      const k=L[a].cost<=L[b].cost?b:a; ban[k].add(J); L[k]=cagedForm(pc,ti,CAGT[k],ban[k]); hit=true; }
+    if(!hit) break; }
+  return L.map((x,k)=>Object.assign(x,{tip:CAGT[k][3]})).sort((a,b)=>a.lo-b.lo);
+}
+const CG_CN=['','1ª','2ª','3ª','4ª','5ª','6ª'];
 function renderCaged(){
-  const el=document.getElementById('caged'); if(!el) return; const pc=CAGED.root, rn=MAJ_ROOTS[pc], L=cagedShapes(pc);
-  el.innerHTML=`<p class="hint" style="margin-top:0"><b>CAGED</b> são as 5 formas de acorde maior com cordas soltas (C, A, G, E e D) arrastadas pelo braço. Pra qualquer acorde maior, elas se encaixam sempre nesta ordem: C → A → G → E → D → C… Onde uma termina, a próxima começa (as duas dividem notas).</p>
-   <div class="grp">Acorde maior</div><div class="chips">${MAJ_ROOTS.map((n,i)=>`<button class="chipb ${i===pc?'on':''}" data-cgr="${i}">${n}</button>`).join('')}</div>
-   <div class="controls" style="margin-top:8px"><button class="play" id="cg-all"><i class=lc-play></i> As 5 formas subindo o braço</button></div>
-   <div class="grid">${L.map(x=>`<div class="card"><div class="top"><span class="name" style="font-size:22px">${rn} <small style="font:600 13px VDMus,VDNota,Manrope;color:var(--muted)">forma de ${x.n}</small></span><span class="rn">casas ${x.lo}–${x.hi}</span></div>
-     <div class="row">${chordSVG(x.sh,pc)}<div class="notes">${x.tip}</div></div>
-     <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="play" data-shape='${JSON.stringify(x.sh)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(x.sh)}'><i class=lc-play></i> Arpejo</button></div></div>`).join('')}</div>
+  const el=document.getElementById('caged'); if(!el) return; const pc=CAGED.root, ti=CAGED.type, [lbl,suf,ints]=TYPES[ti];
+  const {rn,sp}=chordSpell(pc,lbl,ints), nm=rn+suf, L=cagedFormsFor(pc,ti), ok=L.filter(x=>!x.miss);
+  const lab={}; ints.forEach(v=>lab[(pc+v)%12]=ivLab(lbl,ints,v));
+  const roots=[...Array(12)].map((_,i)=>chordSpell(i,lbl,ints).rn);
+  const grp=TGROUPS.map(([g,l])=>`<optgroup label="${g.replace(/<[^>]+>/g,'').trim()}">${l.map(t=>{const k=TYPES.findIndex(x=>x[0]===t); return `<option value="${k}"${k===ti?' selected':''}>${t}</option>`;}).join('')}</optgroup>`).join('');
+  const mv=d=>d>0?`sobe ${d} casa${d>1?'s':''}`:`desce ${-d} casa${d<-1?'s':''}`;
+  const chg=x=>!x.ch.length?'':`<div class="hint cg-ch"><b>O que muda em relação ao maior:</b>${x.ch.sort((a,b)=>b.c-a.c).map(c=>`<div>${c.c}ª corda: ${c.from} → ${c.to===null?'abafada':`<b>${c.to}</b> (${mv(c.d)})`}</div>`).join('')}</div>`;
+  const rootStr=x=>{const c=x.sh.map((f,i)=>f!==null&&(OPEN[i]+f)%12===pc?CG_CN[6-i]:null).filter(Boolean).reverse(); return `Fundamental (vermelha) na ${c.length>1?c.slice(0,-1).join(', ')+' e na '+c[c.length-1]:c[0]} corda.`;};
+  const head=x=>`<div class="top"><span class="name" style="font-size:20px;white-space:nowrap">Forma de ${x.n}</span><span class="rn">casas ${x.lo}–${x.hi}</span></div>`;
+  el.innerHTML=`<p class="hint" style="margin-top:0"><b>CAGED</b> são as 5 formas de acorde maior com cordas soltas (C, A, G, E e D) arrastadas pelo braço. Pra qualquer acorde, elas se encaixam sempre nesta ordem: C → A → G → E → D → C… Onde uma termina, a próxima começa (as duas dividem notas).</p>
+   <p class="hint"><b>Pra outros tipos de acorde</b>, cada forma fica no mesmo lugar do braço: só as notas que mudam andam uma ou duas casas. A 3ª desce 1 casa e vira ♭3 (menor), a fundamental desce 2 casas e vira ♭7, e por aí vai. Dentro de cada bolinha está o grau.</p>
+   <div class="controls" style="flex-wrap:wrap;gap:8px"><label class="hint">Tipo <select id="cg-type">${grp}</select></label></div>
+   <div class="grp">Fundamental</div><div class="chips">${roots.map((n,i)=>`<button class="chipb ${i===pc?'on':''}" data-cgr="${i}">${n}</button>`).join('')}</div>
+   <div class="controls" style="margin-top:8px"><span class="name" style="font-size:22px">${nm}</span><span class="hint">${ivOrd(lbl,ints).map(v=>(sp[(pc+v)%12]||NAMES[(pc+v)%12])+' ('+ivLab(lbl,ints,v)+')').join(' · ')}</span><button class="play" id="cg-all"><i class=lc-play></i> As ${ok.length} formas subindo o braço</button></div>
+   <div class="grid">${L.map(x=>x.miss?`<div class="card" style="opacity:.75">${head(x)}
+     <div class="notes">Nesta forma não cabem todas as notas do ${nm} com a mão numa posição só (precisaria de mais dedos ou de esticar demais). Use as outras formas.</div></div>`
+    :`<div class="card">${head(x)}
+     <div style="display:flex;justify-content:center">${chordSVG(x.sh,pc,null,lab)}</div><div class="notes">${ti===0?x.tip:rootStr(x)}</div>${chg(x)}
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="play" data-shape='${JSON.stringify(x.sh)}'><i class=lc-play></i> Ouvir</button><button class="play" data-arp='${JSON.stringify(x.sh)}'><i class=lc-play></i> Arpejo</button></div></div>`).join('')}</div>
    <div class="tens" style="margin-top:10px"><b>Por que estudar:</b> com as 5 formas você acha o mesmo acorde em qualquer região do braço. Cada forma também é a "caixinha" de uma das 5 posições da pentatônica (veja em Escalas → posições).</div>`;
   el.querySelectorAll('[data-cgr]').forEach(b=>b.onclick=()=>{CAGED.root=+b.dataset.cgr; renderCaged();});
+  document.getElementById('cg-type').onchange=e=>{CAGED.type=+e.target.value; renderCaged();};
   document.getElementById('cg-all').onclick=e=>{const b=e.currentTarget; if(!toggleBtn(b)) return;
-    playList(L.map((x,k)=>({t:k*1.3,fn:t=>strumAt(x.sh,t,'D',{spread:0.04,vol:0.34,dur:2.2})})),1.8);};
+    playList(ok.map((x,k)=>({t:k*1.3,fn:t=>strumAt(x.sh,t,'D',{spread:0.04,vol:0.34,dur:2.2})})),1.8);};
 }
+/* abre o CAGED já no acorde escolhido (botão na aba Acordes) */
+function goCaged(pc,ti){
+  CAGED.root=pc; CAGED.type=ti; renderCaged();
+  const t=document.querySelector('.tab[data-p="vio"]'); if(t) t.click();
+  const S=window.VD_VW&&VD_VW.vio, el=document.getElementById('caged-w');
+  if(S&&el){const sec=S.secs.find(([,,els])=>els.some(x=>x===el||x.contains(el))); if(sec&&S.cur!=='tudo'&&S.cur!==sec[0]) S.set(sec[0],true);}
+  if(el){el.open=true; setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),400);}
+}
+Object.assign(window,{goCaged,cagedFormsFor,cagedShapes,renderCaged,CAGED});
 
 /* ================= Trilha de estudo ================= */
 document.querySelectorAll('[data-trail]').forEach(b=>b.onclick=()=>{

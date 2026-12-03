@@ -508,6 +508,45 @@ details.trail .chipb.cur .tn{color:#fff}
 body.tb-on .wrap{padding-bottom:calc(var(--tbh,180px) + 24px)}
 body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
 @media (max-width:520px){.tb-t{font-size:15.5px}.tb-goal{font-size:12.8px}#tbar{padding:0 6px max(6px,env(safe-area-inset-bottom))}.tb-in{padding:8px 10px 10px;border-radius:16px}}
+/* "Entenda": lições de cada aba */
+.les{margin:10px 0 6px}
+.les-what{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;line-height:1.65;font-size:15px}
+.les-what>b:first-child{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet,var(--root));margin-bottom:2px}
+.les-steps{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.les-st{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.les-st>summary{list-style:none;cursor:pointer;padding:10px 14px;font:700 16px VDMus,VDNota,Sora,sans-serif;display:flex;align-items:center;gap:10px}
+.les-st>summary::-webkit-details-marker{display:none}
+.les-st>summary::after{content:'+';margin-left:auto;color:var(--muted);font-weight:400;font-size:20px;line-height:1}
+.les-st[open]>summary::after{content:'−'}
+.les-st .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--violet,var(--ink));color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.les-st[open]{box-shadow:0 2px 10px rgba(43,33,24,.08)}
+.les-b{padding:0 16px 12px 48px;line-height:1.65;font-size:14.5px}
+.les-b ul{margin:6px 0;padding-left:18px}.les-b li{margin:2px 0}
+.les-iv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.les-iv span{background:var(--chip);border-radius:10px;padding:5px 9px;text-align:center;min-width:66px}
+.les-iv b{display:block;font-size:17px}.les-iv small{color:var(--muted);font-size:11px;line-height:1.25;display:block}
+.les-h{margin-top:22px}
+.lf-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.lf-r select{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-left:4px}
+.lf{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.lf-g{margin:0!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lf-g::-webkit-scrollbar{display:none}.lf-g .chipb{white-space:nowrap}
+.lf-q{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink)}
+.lt-head,.lt>summary{display:grid;grid-template-columns:minmax(96px,1fr) 1.3fr 1.3fr;gap:10px;align-items:baseline}
+.lt-head{padding:4px 15px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.lt-gh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.lt{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:4px 0}
+.lt>summary{padding:8px 14px;cursor:pointer;list-style:none}.lt>summary::-webkit-details-marker{display:none}
+.lt[open]{box-shadow:0 2px 10px rgba(43,33,24,.08)}
+.lt-c{font:800 17px VDMus,VDNota,Sora,sans-serif}
+.lt-f{font-weight:700;color:var(--root)}.lt-n{color:var(--muted)}
+.lt-d{padding:0 14px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55}
+.lt-d .controls{margin:2px 0 0}
+.lt-t td{vertical-align:middle}
+.play.sm{padding:4px 10px;min-height:30px;font-size:12px}
+.fnb{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.fn-t{background:#dcefe9;color:#1f5d50}.fn-s{background:#f6e6c8;color:#7a5414}.fn-d{background:#f7d9d1;color:#9a2f1b}
+.les-go{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 4px}
+@media(max-width:560px){.lt-head,.lt>summary{grid-template-columns:auto 1fr}.lt-n{grid-column:1/-1;font-size:13px;margin-top:-4px}.lt-head span:nth-child(3){display:none}.les-b{padding-left:16px}}
 /* progressões: guia de solo */
 .plg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .plc{position:relative;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:6px 4px 9px;text-align:center;background:var(--paper);transition:background .15s,box-shadow .15s}
@@ -646,15 +685,15 @@ body.tb-on #np-btn,body.tb-on #gl-btn{bottom:calc(var(--tbh,180px) + 14px)}
   <div id="trail-next"></div>
 
   <div class='tabs' role='tablist'>
-    <button class='tab on' data-p='dic'>Acordes</button>
+    <button class='tab' data-p='fund'>Fundamentos</button>
     <button class='tab' data-p='vio'>Violão</button>
-    <button class='tab' data-p='tons'>Tons</button>
-    <button class='tab' data-p='cant'>Descobrir tom</button>
+    <button class='tab on' data-p='dic'>Acordes</button>
+    <button class='tab' data-p='rit'>Ritmos</button>
     <button class='tab' data-p='campo'>Campo harmônico</button>
     <button class='tab' data-p='esc'>Escalas</button>
-    <button class='tab' data-p='rit'>Ritmos</button>
+    <button class='tab' data-p='tons'>Tons</button>
+    <button class='tab' data-p='cant'>Descobrir tom</button>
     <button class='tab' data-p='ouv'>Ouvido</button>
-    <button class='tab' data-p='fund'>Fundamentos</button>
     <button class='tab gl' data-p='gl'>Glossário</button>
   </div>
 
@@ -839,6 +878,7 @@ E|-----------------|</pre>
     <h2>Dicionário de acordes</h2>
     
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Escolha a <b>nota</b> e o <b>tipo</b>. Toque nos desenhos pra ouvir. Termo estranho? Abra o <b>Glossário</b>.<br><span class='hint'><i class=lc-sprout></i> Começando? Fique nos grupos marcados com <i class=lc-sprout></i>. Os <i class=lc-leaf></i> e <i class=lc-tree-deciduous></i> vêm depois (veja a Trilha). Nunca viu cifra? Comece em Fundamentos.</span></div></div>
+    <div class="les" id="les-dic"></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Nota</h3><div class="chips" id="dic-roots"></div>
     <h3><span class="n">2</span>Tipo de acorde <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)">· toque de novo pra voltar ao maior</small></h3><div id="dic-types"></div>
     <h3><span class="n">3</span>No braço <small style="font:500 12px VDMus,VDNota,Manrope;color:var(--muted)" id="dic-bsub"></small></h3>
@@ -865,6 +905,7 @@ E|-----------------|</pre>
   <section class="panel" id="p-vio">
     <h2>Monte acordes no violão</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Toque nas <b>casas</b> pra colocar os dedos, um por corda. Toque na casa de novo pra tirar. Na coluna da esquerda, cada corda alterna entre <b>solta (<i class=lc-ring></i>)</b> e <b>abafada (<i class=lc-x></i>)</b>. O app diz <b>que acorde você montou</b>.</div></div>
+    <div class="les" id="les-vio"></div>
     <div class="card" style="margin:12px 0">
       <div class="top" style="align-items:center"><div><span class="name" id="vio-name" style="font:800 40px VDMus,VDNota,Sora,sans-serif">—</span><div class="rn" id="vio-alt" style="color:var(--root);font-weight:700;font-size:14px"></div></div><div id="vio-dia"></div></div>
       <div class="notes" id="vio-notes"></div>
@@ -878,6 +919,7 @@ E|-----------------|</pre>
   <section class="panel" id="p-tons">
     <h2>Tons e formas</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Toque num <b>tom</b> do ciclo pra ver a armadura, a escala e os acordes. Mais abaixo, o <b>blues de 12 compassos</b>.</div></div>
+    <div class="les" id="les-tons"></div>
     <h3 id="t-cq" style="margin-top:14px"><span class="n">1</span>Ciclo das quintas e armaduras</h3>
     <div class="boardbox"><div id="cq"></div></div>
     <div class="card" id="cq-info" style="margin:12px 0"></div>
@@ -894,11 +936,13 @@ E|-----------------|</pre>
   <section class="panel" id="p-cant">
     <h2>Descobrir o tom</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Cantarole ou assobie a música por uns <b>20 segundos</b>. O app ouve as notas e mostra o <b>tom provável</b>, o <b>campo harmônico</b> e as <b>escalas</b> que encaixam.</div></div>
+    <div class="les" id="les-cant"></div>
     <div class="card" id="ct" style="margin-top:12px"></div>
   </section>
   <section class="panel" id="p-campo">
     <h2 id="h-campo">Campo harmônico</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Escolha a <b>tônica</b> e o <b>tipo de campo</b>. Depois toque num acorde pra ver no braço, ou numa progressão pra ouvir.<br><span class='hint'><i class=lc-sprout></i> Comece pelo campo <b>Maior</b> em tríades · <i class=lc-leaf></i> depois tétrades e os campos menores · <i class=lc-tree-deciduous></i> modais e “Além do campo” (lá embaixo).</span></div></div>
+    <div class="les" id="les-campo"></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Tônica</h3><div class="chips" id="keys-campo"></div>
     <h3><span class="n">2</span>Tipo de campo</h3><div id="ftypes"></div>
     <div class="tens" id="campo-info" style="margin:12px 0"></div>
@@ -925,6 +969,7 @@ E|-----------------|</pre>
   <section class="panel" id="p-esc">
     <h2 id="esc-title">Escalas</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Escolha a <b>tônica</b> e a <b>escala</b>. Use as <b>posições</b> pra estudar por regiões do braço e o <b>solo</b> logo abaixo pra praticar.<br><span class='hint'><i class=lc-sprout></i> Maior (jônio) e pentatônicas · <i class=lc-leaf></i> menores, blues e as 5 posições · <i class=lc-tree-deciduous></i> modos gregos e escalas de jazz.</span></div></div>
+    <div class="les" id="les-esc"></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Tônica</h3><div class="chips" id="esc-roots"></div>
     <h3><span class="n">2</span>Tipo de escala</h3><div id="esc-types"></div>
     <div class="card" style="margin:12px 0">
@@ -950,6 +995,7 @@ E|-----------------|</pre>
   <section class="panel" id="p-rit">
     <h2>Ritmos e batidas</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Escolha a <b>batida</b>, o <b>tom</b> e a <b>progressão</b> e aperte <b><i class=lc-play></i> Tocar</b>. Toque junto seguindo a grade.<br><span class='hint'>Não sabe contar “1 e 2 e”? Veja Fundamentos → Figuras rítmicas. As batidas estão separadas por nível.</span></div></div>
+    <div class="les" id="les-rit"></div>
     <h3 style="margin-top:14px"><span class="n">1</span>Batida</h3><div id="rit-types"></div>
     <div class="card" style="margin:12px 0">
       <div class="top"><span class="name" id="rit-name"></span></div>
@@ -982,6 +1028,7 @@ E|-----------------|</pre>
   <section class="panel" id="p-ouv">
     <h2>Treino de ouvido</h2>
     <div class="lead"><b class="i"><i class=lc-info></i></b><div>Escolha o <b>tipo</b> e o <b>nível</b>, aperte <b><i class=lc-play></i> Nova pergunta</b>, ouça e responda. Comece no Básico.</div></div>
+    <div class="les" id="les-ouv"></div>
     <div class="controls" style="margin-top:10px"><div class="seg" id="ouv-mode"><button data-om="int">Intervalos</button><button data-om="ch">Acordes</button><button data-om="sc">Escalas</button><button data-om="fn">Graus do campo</button></div></div>
     <div class="controls"><div class="seg" id="ouv-lvl"><button data-lv="0">Básico</button><button data-lv="1">Médio</button><button data-lv="2">Completo</button></div><div class="seg" id="ouv-dir"><button data-dr="up">Subindo</button><button data-dr="down">Descendo</button><button data-dr="harm">Juntas</button></div></div>
     <div class="card" style="margin:12px 0">
@@ -4027,6 +4074,279 @@ try{render();}catch(e){console.error(e);}
 })();
 </script>
 <script>
+/* ---------- "Entenda": explicação de cada aba, em ordem de aprendizado, com tabelas filtráveis ---------- */
+(function(){
+  const id=s=>document.getElementById(s);
+  const esc_=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const plain=s=>String(s).replace(/<[^>]+>/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  /* vai pra uma visão da aba (Acordes usa VD_FLT, as outras VD_VW) */
+  function goView(tab,v){
+    if(tab==='dic'&&window.VD_FLT) VD_FLT.setView(v,true);
+    else if(window.VD_VW&&VD_VW[tab]) VD_VW[tab].set(v,true);
+    const P=id('p-'+tab), bar=P&&P.querySelector('#dic-view,.viewbar'); if(bar) bar.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  /* monta a lição: o que é → conceitos numerados (sanfona) → tabela/explorador → pratique */
+  function lesson(tab,o){
+    const el=id('les-'+tab); if(!el) return null;
+    el.innerHTML=`<div class="les-what"><b>O que é</b>${o.what}</div>
+      <div class="les-steps">${o.steps.map(([t,h],i)=>`<details class="les-st"${i===0?' open':''}><summary><span class="n">${i+1}</span>${t}</summary><div class="les-b">${h}</div></details>`).join('')}</div>
+      ${o.table?`<h3 class="les-h">${o.table}</h3><div class="les-tbl"></div>`:''}
+      ${o.go&&o.go.length?`<div class="les-go"><span class="hint">Agora pratique:</span>${o.go.map(([l,v])=>`<button class="chipb" data-lgo="${v}">${l} →</button>`).join('')}</div>`:''}`;
+    el.querySelectorAll('[data-lgo]').forEach(b=>b.onclick=()=>goView(tab,b.dataset.lgo));
+    el.querySelectorAll('.les-st').forEach(d=>d.addEventListener('toggle',()=>{if(d.open) el.querySelectorAll('.les-st').forEach(x=>{if(x!==d) x.open=false;});}));
+    return el.querySelector('.les-tbl');
+  }
+  /* barra de filtros: chips de grupo + busca */
+  function filterBar(groups,ph){
+    return `<div class="lf"><div class="chips lf-g"><button class="chipb on" data-lg="-1">Todos</button>${groups.map((g,i)=>`<button class="chipb" data-lg="${i}">${g}</button>`).join('')}</div>${ph?`<input class="lf-q" type="search" placeholder="${ph}" autocomplete="off">`:''}</div>`;
+  }
+  function wireFilter(box,rowsSel){
+    let g=-1, q='';
+    const apply=()=>{let n=0; box.querySelectorAll(rowsSel).forEach(r=>{const ok=(g<0||+r.dataset.g===g)&&(!q||r.dataset.q.includes(q)); r.style.display=ok?'':'none'; if(ok) n++;});
+      box.querySelectorAll('.lt-gh').forEach(h=>{h.style.display=(g<0||+h.dataset.g===g)&&[...box.querySelectorAll(rowsSel+'[data-g="'+h.dataset.g+'"]')].some(r=>r.style.display!=='none')?'':'none';});
+      const e=box.querySelector('.lt-empty'); if(e) e.style.display=n?'none':'';};
+    box.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{g=+b.dataset.lg; box.querySelectorAll('[data-lg]').forEach(x=>x.classList.toggle('on',x===b)); apply();});
+    const qi=box.querySelector('.lf-q'); if(qi) qi.oninput=()=>{q=plain(qi.value.trim()); apply();};
+    apply();
+  }
+  const rootSel=(cur,cls)=>`<label class="lf-r hint">Tônica <select class="${cls}">${DIC_ROOTS.map((n,i)=>`<option value="${i}"${i===cur?' selected':''}>${n}</option>`).join('')}</select></label>`;
+  const playNotes=(b,ms)=>{ if(!toggleBtn(b)) return; playList(ms.map((m,k)=>({t:k*0.24,fn:t=>{const [s,f]=sfNear(m,5); pluck(m,t,{vol:0.36,dur:1.4,ch:s,si:s,f});}}))); };
+  const short=g=>g.replace(/<[^>]+>/g,'').replace(/\s*\(.*\)\s*/,'').trim();
+
+  /* ===================== ACORDES ===================== */
+  try{
+    const box=lesson('dic',{
+      what:'Um acorde são <b>três ou mais notas tocadas juntas</b>. Todo acorde tem uma nota principal, a <b>fundamental</b>, que dá o nome a ele (o C de C7M). O resto da cifra diz <b>quais notas</b> entram, sempre contando a distância a partir da fundamental. Entendendo essa conta, você lê e monta qualquer acorde.',
+      steps:[
+        ['Intervalos: a régua dos acordes',`Cada nota do acorde é um <b>intervalo</b> a partir da fundamental, contado em casas (semitons) no violão:
+          <div class="les-iv">${[[0,'1','fundamental'],[3,'♭3','3ª menor'],[4,'3','3ª maior'],[5,'4','4ª justa'],[6,'♭5','5ª diminuta'],[7,'5','5ª justa'],[8,'♯5','5ª aumentada'],[9,'6','6ª maior'],[10,'♭7','7ª menor'],[11,'7M','7ª maior']].map(([c,l,n])=>`<span><b>${l}</b><small>${n}<br>${c} casa${c===1?'':'s'}</small></span>`).join('')}</div>
+          Depois da oitava (12 casas) os números continuam: <b>9 = 2</b>, <b>11 = 4</b> e <b>13 = 6</b>, só que uma oitava acima. Por isso C9 tem o mesmo Ré que o Csus2, mas com outra função.`],
+        ['Tríades: o esqueleto (1 3 5)',`O acorde básico empilha <b>duas terças</b>: fundamental, 3ª e 5ª (em C: <b>C E G</b>). Trocando o tamanho das terças, saem 4 tríades:
+          <ul><li><b>Maior</b> (C) = 1 3 5: 3ª maior + 3ª menor. Som alegre, estável.</li><li><b>Menor</b> (Cm) = 1 ♭3 5: a 3ª desce 1 casa. Som triste.</li><li><b>Diminuta</b> (Cdim) = 1 ♭3 ♭5: duas 3ªs menores. Tensa, instável.</li><li><b>Aumentada</b> (C(♯5)) = 1 3 ♯5: duas 3ªs maiores. Suspensa, de sonho.</li></ul>
+          A <b>3ª decide se é maior ou menor</b>. O <b>power chord</b> (C5 = 1 5) tira a 3ª: não é maior nem menor, por isso soa bem com distorção.`],
+        ['Tétrades: some a 7ª',`Pondo mais uma terça em cima da tríade chega-se na <b>7ª</b>. Existem duas: a <b>7ª menor (♭7)</b>, 10 casas acima, e a <b>7ª maior (7M)</b>, 11 casas.
+          <ul><li><b>C7M</b> = maior + 7M: sofisticado, bossa nova.</li><li><b>C7</b> (dominante) = maior + ♭7: tensão que pede pra resolver.</li><li><b>Cm7</b> = menor + ♭7: menor suave.</li><li><b>Cm7(♭5)</b> ou Cø (meio-diminuto) = diminuta + ♭7.</li><li><b>C°7</b> (diminuto) = diminuta + 𝄫7 (soa como a 6ª): três 3ªs menores, simétrico.</li><li><b>Cm(7M)</b> = menor + 7M: clima de suspense.</li></ul>
+          Atenção: na cifra, <b>"7" sozinho é sempre a 7ª menor</b>. A maior se escreve 7M (ou maj7, Δ).`],
+        ['Suspensos: sem 3ª',`Nos <b>sus</b> a 3ª é trocada pela <b>2ª</b> (sus2 = 1 2 5) ou pela <b>4ª</b> (sus4 = 1 4 5). Sem 3ª o acorde fica "no ar", nem maior nem menor, e costuma resolver depois no acorde normal (Csus4 → C). Com 7ª: <b>7sus4</b> e <b>9sus4</b>, muito usados no lugar do V7.`],
+        ['Cores sem 7ª: 6 e add9',`Dá pra colorir a tríade sem pôr 7ª:
+          <ul><li><b>C6</b> = 1 3 5 6 · <b>Cm6</b> = 1 ♭3 5 6</li><li><b>Cadd9</b> = 1 3 5 + 9 (sem 7ª) · <b>Cm(add9)</b></li><li><b>C6(9)</b> = 1 3 5 6 9: o final clássico da bossa nova.</li></ul>
+          Regra da cifra: se <b>não tem 7ª</b>, a 9ª entra como "add9" (o "add" avisa que a 7ª não está lá).`],
+        ['Tensões: 9, 11 e 13',`Em cima de uma <b>tétrade</b> dá pra empilhar mais terças: a <b>9ª</b>, a <b>11ª</b> e a <b>13ª</b>. São as mesmas notas 2, 4 e 6, só que agora junto com a 7ª. Vêm entre parênteses: C7(9), Cm7(11), C7(13), C7M(♯11).
+          <br>No violão (6 cordas, 4 dedos) quase nunca cabem todas: tira-se a <b>5ª</b> primeiro, depois às vezes a fundamental (o baixo faz ela).`],
+        ['Notas alteradas: mais tensão',`Alterar uma nota em meio tom cria tensão extra, usada sobretudo no <b>acorde dominante (7)</b> antes de voltar pra tônica:
+          <ul><li><b>♭5 / ♯5</b>: a 5ª desce ou sobe 1 casa (C7(♭5), C7(♯5)).</li><li><b>♭9 / ♯9</b>: a 9ª desce ou sobe (C7(♭9) dramático; C7(♯9) é o "acorde do Hendrix").</li><li><b>♯11</b> e <b>♭13</b>: soam como ♭5 e ♯5, mas aparecem junto com a 5ª justa.</li></ul>`],
+        ['Como ler qualquer cifra',`<ul><li><b>Letra</b> = fundamental (C, D♭, F♯…).</li><li><b>m</b> = menor. Sem "m" = maior.</li><li><b>7</b> = 7ª menor · <b>7M</b> = 7ª maior.</li><li><b>°</b> = diminuto · <b>ø</b> ou m7(♭5) = meio-diminuto · <b>(♯5)</b> ou + = aumentado.</li><li><b>sus2 / sus4</b> = troca a 3ª · <b>add9</b> = 9ª sem 7ª · <b>6</b> = 6ª.</li><li><b>(9), (11), (13)</b> e alterações entre parênteses = tensões.</li><li><b>Barra</b>: C/E = acorde de C com <b>E no baixo</b> (inversão ou baixo trocado).</li></ul>
+          Na tabela abaixo estão todos os tipos do app, em ordem, com a fórmula e as notas.`]],
+      table:'Todos os tipos de acorde',
+      go:[['Ver acorde no braço','acorde'],['Progressões','prog'],['Monte seu acorde','mk']]
+    });
+    if(box){
+      let r=dic.root;
+      const fam=t=>TGROUPS.findIndex(([,l])=>l.includes(t));
+      const draw=()=>{
+        const rows=TGROUPS.map(([g,l],gi)=>`<div class="lt-gh" data-g="${gi}">${g.replace(/<[^>]+>/g,'').trim()}</div>`+l.map(nm=>{
+          const ti=TYPES.findIndex(t=>t[0]===nm); if(ti<0) return ''; const T=TYPES[ti];
+          const rn=(T[2].includes(4)?MAJ_ROOTS:DIC_ROOTS)[r]; const c=mkChord(rn,r,nm);
+          const dg=v=>parseInt(ivLab(nm,T[2],v).replace(/\D/g,''))||0, ord=T[2].slice().sort((a,b)=>dg(a)-dg(b));
+          const f=ord.map(v=>ivLab(nm,T[2],v)).join(' '), notes=ord.map(v=>c.sp[(r+v)%12]).join(' ');
+          const how=chordFormation(nm,T[2]).replace(/<b>Como se forma:<\/b>\s*/,'');
+          return `<details class="lt" data-g="${gi}" data-q="${esc_(plain(c.name+' '+nm+' '+f+' '+T[1]+' '+(FEEL[nm]||'')))}"><summary><b class="lt-c">${c.name}</b><span class="lt-f">${f}</span><span class="lt-n">${notes}</span></summary>
+            <div class="lt-d"><div><b>${nm}</b>: ${how.charAt(0).toUpperCase()+how.slice(1)}</div>${FEEL[nm]?`<div class="hint"><b>Som:</b> ${FEEL[nm]}</div>`:''}
+            <div class="controls"><button class="play" data-lpl="${ti}"><i class=lc-play></i> Ouvir</button><button class="play" data-lsee="${ti}"><i class=lc-guitar></i> Ver no braço</button></div></div></details>`;}).join('')).join('');
+        const keep=box.querySelector('.lf-q')&&box.querySelector('.lf-q').value;
+        box.innerHTML=`<div class="lf-top">${rootSel(r,'ls-r')}<span class="hint">Toque numa linha pra ver como se forma.</span></div>${filterBar(TGROUPS.map(([g])=>short(g)),'Buscar: 7M, menor, sus, ♭9…')}
+          <div class="lt-head"><span>Cifra</span><span>Fórmula</span><span>Notas</span></div>${rows}<div class="lt-empty hint" style="display:none">Nada encontrado.</div>`;
+        if(keep) box.querySelector('.lf-q').value=keep;
+        box.querySelector('.ls-r').onchange=e=>{r=+e.target.value; draw();};
+        box.querySelectorAll('[data-lpl]').forEach(b=>b.onclick=()=>{const T=TYPES[+b.dataset.lpl]; strum(bestShape(T,r));});
+        box.querySelectorAll('[data-lsee]').forEach(b=>b.onclick=()=>{dic.root=r; dic.type=+b.dataset.lsee; renderDic(); goView('dic','acorde'); try{strum(firstShape());}catch(e){}});
+        wireFilter(box,'.lt');
+        if(keep){const qi=box.querySelector('.lf-q'); qi.dispatchEvent(new Event('input'));}
+      };
+      draw();
+    }
+  }catch(e){console.error(e);}
+
+  /* ===================== ESCALAS ===================== */
+  try{
+    const box=lesson('esc',{
+      what:'Uma escala é uma <b>sequência de notas</b> que parte de uma <b>tônica</b> e segue um padrão de distâncias. Ela é o "estoque" de notas de uma música: as melodias, os solos e os acordes saem dela. Cada escala tem um som próprio por causa desse padrão.',
+      steps:[
+        ['Tons e semitons',`No violão, <b>1 casa = 1 semitom (S)</b> e <b>2 casas = 1 tom (T)</b>. A escala maior segue o padrão <b>T T S T T T S</b>. Começando em C dá C D E F G A B (só as notas naturais). Começando em qualquer outra nota, o mesmo padrão gera a escala maior daquele tom.`],
+        ['Graus e fórmula',`Cada nota da escala é um <b>grau</b>: 1, 2, 3, 4, 5, 6, 7. A <b>fórmula</b> compara a escala com a maior: <b>♭3</b> quer dizer "3ª uma casa abaixo da da escala maior". Exemplo: menor natural = 1 2 ♭3 4 5 ♭6 ♭7. A fórmula é o que dá a cor: ♭3 deixa menor, ♯4 deixa mágico (lídio), ♭2 deixa sombrio (frígio).`],
+        ['Maior e menor relativas',`A escala menor natural de <b>A</b> tem as mesmas notas da maior de <b>C</b>, só começa em outro lugar. São <b>relativas</b>: dividem as notas e a armadura. Toda maior tem a relativa menor no seu 6º grau (C → Am, G → Em).`],
+        ['Os 7 modos',`Começando a escala maior em cada um dos seus graus nascem os <b>modos</b>. Do mais claro pro mais escuro:
+          <ul><li><b>Lídio</b> (♯4) · <b>Jônio</b> = maior · <b>Mixolídio</b> (♭7)</li><li><b>Dórico</b> (♭3, 6 maior) · <b>Eólio</b> = menor natural · <b>Frígio</b> (♭2) · <b>Lócrio</b> (♭2, ♭5)</li></ul>
+          A nota que difere da maior ou da menor é a <b>nota característica</b>: é ela que você destaca pra o modo aparecer.`],
+        ['Menor harmônica e melódica',`A menor natural não tem a <b>sensível</b> (a 7ª meio tom abaixo da tônica), então o V fica menor e "não puxa". A <b>menor harmônica</b> sobe a 7ª (1 2 ♭3 4 5 ♭6 7): o V vira V7 e aparece o som árabe/flamenco. A <b>menor melódica</b> sobe a 6ª e a 7ª (1 2 ♭3 4 5 6 7): som de jazz.`],
+        ['Pentatônicas e blues',`A <b>pentatônica</b> usa só 5 notas e tira os semitons, por isso quase nenhuma nota "erra": maior = 1 2 3 5 6, menor = 1 ♭3 4 5 ♭7. A <b>blues</b> é a pentatônica menor + a <b>♭5</b> (blue note). É a porta de entrada do improviso no violão.`],
+        ['Escalas simétricas e exóticas',`Algumas escalas repetem o mesmo desenho: a <b>tons inteiros</b> (só tons) e as <b>diminutas</b> (tom-semitom alternados). Outras vêm de tradições específicas (frígio dominante, cigana, japonesa). Use como tempero, em pontos de tensão.`],
+        ['Escala certa pro acorde certo',`Pra solar, escolha uma escala que <b>contenha as notas do acorde</b>: Am7 → pentatônica menor de A ou dórico; G7 → mixolídio de G. A regra de ouro: nos <b>tempos fortes</b> mire uma nota do acorde (1, 3, 5); as outras servem de passagem.`]],
+      table:'Todas as escalas',
+      go:[['Escala no braço','escala'],['Solos','solo'],['Progressões','prog']]
+    });
+    if(box){
+      let r=esc.root; const stepN={1:'S',2:'T',3:'T½',4:'2T'};
+      const draw=()=>{
+        let k=0; const rows=SCALES.map(([g,l],gi)=>`<div class="lt-gh" data-g="${gi}">${g}</div>`+l.map(s=>{
+          const si=k++, [nm,iv,ds]=s, inf=scaleInfo(r,iv), notes=iv.map(v=>inf.spell[(r+v)%12]).join(' ');
+          const pat=iv.map((v,i)=>((i<iv.length-1?iv[i+1]:12)-v)).map(d=>stepN[d]||d+'S').join(' ');
+          return `<details class="lt" data-g="${gi}" data-q="${esc_(plain(nm+' '+ds+' '+inf.lab.join(' ')))}"><summary><b class="lt-c">${nm}</b><span class="lt-f">${inf.lab.join(' ')}</span><span class="lt-n">${notes}</span></summary>
+            <div class="lt-d"><div>${ds}</div><div class="hint"><b>Distâncias:</b> ${pat} · <b>${iv.length} notas</b></div>
+            <div class="controls"><button class="play" data-lps="${si}"><i class=lc-play></i> Ouvir</button><button class="play" data-lss="${si}"><i class=lc-guitar></i> Ver no braço</button></div></div></details>`;}).join('')).join('');
+        box.innerHTML=`<div class="lf-top">${rootSel(r,'ls-r')}<span class="hint">Toque numa linha pra ver a descrição.</span></div>${filterBar(SCALES.map(([g])=>short(g)),'Buscar: dórico, blues, ♭7…')}
+          <div class="lt-head"><span>Escala</span><span>Fórmula</span><span>Notas</span></div>${rows}<div class="lt-empty hint" style="display:none">Nada encontrado.</div>`;
+        box.querySelector('.ls-r').onchange=e=>{r=+e.target.value; draw();};
+        box.querySelectorAll('[data-lps]').forEach(b=>b.onclick=()=>{const iv=SLIST[+b.dataset.lps][1], base=48+r; playNotes(b,iv.map(v=>base+v).concat([base+12]));});
+        box.querySelectorAll('[data-lss]').forEach(b=>b.onclick=()=>{esc.root=r; esc.type=+b.dataset.lss; if(typeof escx!=='undefined') escx.pos=-1; renderEsc(); goView('esc','escala');});
+        wireFilter(box,'.lt');
+      };
+      draw();
+    }
+  }catch(e){console.error(e);}
+
+  /* ===================== CAMPO HARMÔNICO ===================== */
+  try{
+    const box=lesson('campo',{
+      what:'O campo harmônico é o <b>conjunto de acordes que nasce de uma escala</b>. Em cada nota da escala você empilha terças usando <b>só notas da própria escala</b>: 7 notas, 7 acordes. É por isso que esses acordes "combinam" entre si, e é daí que saem quase todas as progressões das músicas.',
+      steps:[
+        ['Como os acordes nascem',`Pegue a escala de C maior: C D E F G A B. Em cada nota, pule uma e pegue a seguinte (terças): <b>C</b>-E-G = C · <b>D</b>-F-A = Dm · <b>E</b>-G-B = Em · <b>F</b>-A-C = F · <b>G</b>-B-D = G · <b>A</b>-C-E = Am · <b>B</b>-D-F = B°. Empilhando mais uma terça saem as tétrades (C7M, Dm7, …, Bm7(♭5)).`],
+        ['Graus em algarismos romanos',`Cada acorde ganha o número do grau: <b>I ii iii IV V vi vii°</b>. <b>Maiúsculo = maior</b>, <b>minúsculo = menor</b>, <b>°</b> = diminuto. A vantagem: "I–V–vi–IV" vale em qualquer tom. Em C é C G Am F; em G é G D Em C.`],
+        ['O padrão do campo maior',`Em todo tom maior a sequência é a mesma: <b>maior, menor, menor, maior, maior, menor, diminuto</b>. Com 7ª: <b>I7M ii7 iii7 IV7M V7 vi7 viiø</b>. Só o V tem a 7ª menor (dominante), e isso faz dele o acorde de tensão.`],
+        ['Funções: casa, saída e tensão',`Os acordes têm papéis:
+          <ul><li><b>Tônica (T)</b>: repouso, a "casa". I, e também vi e iii (que dividem notas com ele).</li><li><b>Subdominante (S)</b>: afasta da casa. IV e ii.</li><li><b>Dominante (D)</b>: tensão que pede pra voltar. V7 e vii°.</li></ul>
+          Uma música anda quase sempre <b>T → S → D → T</b>.`],
+        ['Cadências: os finais de frase',`<ul><li><b>V → I</b> (perfeita): o final mais forte.</li><li><b>IV → I</b> (plagal): o "amém", mais suave.</li><li><b>ii → V → I</b>: a fórmula do jazz e da bossa.</li><li><b>V → vi</b> (de engano): prepara o I e cai no vi, surpresa.</li><li>Parar no <b>V</b> (meia cadência): frase que fica no ar.</li></ul>`],
+        ['Campo menor',`Na menor natural (A B C D E F G) o padrão é <b>i ii° III iv v VI VII</b>. O v menor quase não puxa pra tônica, então na prática se usa a <b>menor harmônica</b> (7ª elevada) pra ter o <b>V7</b> (E7 em Lá menor). Por isso muita música menor mistura as duas.`],
+        ['Modos e além do campo',`Os modos (dórico, mixolídio…) têm seus próprios campos, com um <b>acorde característico</b>. E dá pra sair do campo de propósito: <b>dominantes secundários</b> (o V7 de outro acorde), <b>empréstimos modais</b> (acordes do tom menor no maior, como o iv ou o ♭VII) e o <b>SubV7</b>. Tudo isso está em "Além do campo".`]],
+      table:'Monte o campo de qualquer tom',
+      go:[['Acordes no braço','braco'],['Progressões','prog'],['Monte a sua','build'],['Além do campo','extra']]
+    });
+    if(box){
+      const KINDS=[['Maior',[0,2,4,5,7,9,11],['Tônica','Subdominante','Tônica (anti-relativa)','Subdominante','Dominante','Tônica (relativa)','Dominante']],
+        ['Menor natural',[0,2,3,5,7,8,10],['Tônica','Subdominante','Tônica (relativa)','Subdominante','Dominante (fraca)','Subdominante','Dominante (subtônica)']],
+        ['Menor harmônica',[0,2,3,5,7,8,11],['Tônica','Subdominante','Tônica (relativa)','Subdominante','Dominante','Subdominante','Dominante']]];
+      const ROM=['I','II','III','IV','V','VI','VII'], MAJ7=[0,2,4,5,7,9,11];
+      let r=typeof fsel!=='undefined'?fsel.root:0, kd=0, tet=false;
+      const FN={T:'Tônica',S:'Subdominante',D:'Dominante'};
+      const draw=()=>{
+        const [kn,sc,fns]=KINDS[kd], inf=scaleInfo(r,sc), rows=sc.map((v,i)=>{
+          const st=[0,2,4].concat(tet?[6]:[]).map(k=>sc[(i+k)%7]+(i+k>=7?12:0)-v);
+          const T=findType(st)||TYPES[0], root=(r+v)%12;
+          const minor=st[1]===3, base=(()=>{const d=v-MAJ7[i]; return (d<0?'♭':d>0?'♯':'')+(minor?ROM[i].toLowerCase():ROM[i]);})();
+          const suf={'dim (tríade)':'°','aumentado':'+','7M':'7M','7':'7','m7':'7','m7(♭5)':'ø','°7 (diminuto)':'°7','m(7M)':'(7M)','7M(#5)':'+7M'}[T[0]]||'';
+          const nm=inf.spell[root]+T[1], notes=st.map(x=>inf.spell[(root+x)%12]).join(' ');
+          const fc=fns[i].startsWith('Tônica')?'t':fns[i].startsWith('Sub')?'s':'d';
+          return `<tr data-ci="${i}"><td><b>${base}${suf}</b></td><td><b class="lt-c">${nm}</b></td><td class="lt-n">${notes}</td><td><span class="fnb fn-${fc}">${fns[i]}</span></td><td><button class="play sm" data-lcp="${i}" aria-label="Ouvir ${nm}"><i class=lc-play></i></button></td></tr>`;}).join('');
+        box.innerHTML=`<div class="lf-top">${rootSel(r,'ls-r')}<div class="seg ls-k">${KINDS.map(([n],i)=>`<button data-lk="${i}" class="${i===kd?'on':''}">${n}</button>`).join('')}</div><div class="seg ls-t"><button data-t="0" class="${tet?'':'on'}">Tríades</button><button data-t="1" class="${tet?'on':''}">Com 7ª</button></div></div>
+          <div class="hint" style="margin:4px 0">Escala de ${inf.spell[r]} ${kn.toLowerCase()}: <b>${sc.map(v=>inf.spell[(r+v)%12]).join(' ')}</b></div>
+          <div class="tblwrap"><table class="lt-t"><tr><th>Grau</th><th>Acorde</th><th>Notas</th><th>Função</th><th></th></tr>${rows}</table></div>
+          <div class="hint">Cores: <span class="fnb fn-t">Tônica</span> repouso · <span class="fnb fn-s">Subdominante</span> afasta · <span class="fnb fn-d">Dominante</span> tensão.</div>`;
+        box.querySelector('.ls-r').onchange=e=>{r=+e.target.value; draw();};
+        box.querySelectorAll('.ls-k [data-lk]').forEach(b=>b.onclick=()=>{kd=+b.dataset.lk; draw();});
+        box.querySelectorAll('.ls-t [data-t]').forEach(b=>b.onclick=()=>{tet=b.dataset.t==='1'; draw();});
+        box.querySelectorAll('[data-lcp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lcp, v=sc[i]; const st=[0,2,4].concat(tet?[6]:[]).map(k=>sc[(i+k)%7]+(i+k>=7?12:0)-v); const T=findType(st)||TYPES[0]; strum(bestShape(T,(r+v)%12));});
+      };
+      draw();
+    }
+  }catch(e){console.error(e);}
+
+  /* ===================== TONS ===================== */
+  try{
+    const box=lesson('tons',{
+      what:'O <b>tom</b> de uma música é a nota que soa como "casa" (a <b>tônica</b>) junto com a escala usada, maior ou menor. Uma música "em Sol maior" usa principalmente as notas e os acordes de G maior. Saber o tom diz quais acordes esperar, qual escala usar no solo e onde pôr o capotraste.',
+      steps:[
+        ['Tônica e escala',`O tom tem duas partes: a <b>tônica</b> (o centro) e o <b>modo</b> (maior ou menor). Dó maior e Dó menor têm a mesma tônica, mas escalas diferentes. Dó maior e Lá menor têm a mesma escala, mas tônicas diferentes.`],
+        ['Armadura',`Cada tom maior tem um número fixo de <b>♯ ou ♭</b>: é a <b>armadura</b>, escrita no começo da partitura. C não tem nenhum; G tem 1♯ (F♯); F tem 1♭ (B♭). Olhando a armadura você já sabe as notas da música.`],
+        ['O ciclo das quintas',`Organizando os tons por <b>quintas</b> (C → G → D → A…), cada passo no sentido horário <b>ganha 1 sustenido</b>. No sentido contrário (C → F → B♭…), cada passo <b>ganha 1 bemol</b>. Do outro lado do círculo os dois caminhos se encontram (F♯ = G♭).`],
+        ['Relativos',`Todo tom maior tem um <b>relativo menor</b> com a mesma armadura, 3 casas abaixo: C ↔ Am, G ↔ Em, F ↔ Dm. Por isso uma música pode passear entre o maior e o relativo menor sem trocar de notas.`],
+        ['Tons vizinhos e modulação',`Tons lado a lado no ciclo dividem 6 das 7 notas, então é fácil <b>modular</b> (mudar de tom no meio da música) entre eles. Os acordes <b>I, IV e V</b> de um tom são justamente ele e seus dois vizinhos.`],
+        ['Transpor e capotraste',`<b>Transpor</b> é mudar o tom mantendo os graus: I–V–vi–IV em C (C G Am F) vira, em D, D A Bm G. O <b>capotraste</b> faz isso sozinho: com capo na 2ª casa, as formas de C soam em D.`],
+        ['Blues de 12 compassos',`Uma forma fixa com I, IV e V, normalmente todos com 7ª (dominantes): <b>I I I I · IV IV I I · V IV I V</b>. É a base do blues, do rock antigo e de muito improviso.`]],
+      table:'Os 12 tons maiores, pela ordem do ciclo',
+      go:[['Ciclo das quintas','cq'],['Blues de 12 compassos','bl']]
+    });
+    if(box){
+      const SH=['F♯','C♯','G♯','D♯','A♯','E♯'], FL=['B♭','E♭','A♭','D♭','G♭','C♭'];
+      const KEYS=[['C',0],['G',1],['D',2],['A',3],['E',4],['B',5],['F♯',6],['G♭',-6],['D♭',-5],['A♭',-4],['E♭',-3],['B♭',-2],['F',-1]];
+      const pcOf=n=>(NAT[n[0]]+(n.includes('♯')?1:n.includes('♭')?11:0))%12;
+      const rows=KEYS.map(([k,a])=>{const pc=pcOf(k), sp=scaleInfo(pc,[0,2,4,5,7,9,11],k).spell, at=d=>sp[(pc+d)%12];
+        const arm=a>0?`${a}♯ <small>(${SH.slice(0,a).join(' ')})</small>`:a<0?`${-a}♭ <small>(${FL.slice(0,-a).join(' ')})</small>`:'nenhum';
+        return `<tr data-g="${a>0?1:a<0?2:0}" data-q="${esc_(plain(k+' '+at(9)+'m'))}"><td><b class="lt-c">${k}</b></td><td>${arm}</td><td><b>${at(9)}m</b></td><td class="lt-n">${at(0)} · ${at(5)} · ${at(7)}7</td></tr>`;}).join('');
+      box.innerHTML=`${filterBar(['Sem acidentes','Com ♯','Com ♭'],'Buscar tom: G, Em…')}<div class="tblwrap"><table class="lt-t"><tr><th>Tom</th><th>Armadura</th><th>Relativo</th><th>I · IV · V7</th></tr>${rows}</table></div><div class="lt-empty hint" style="display:none">Nada encontrado.</div><div class="hint">F♯ e G♭ são o mesmo som (enarmônicos): por isso o ciclo fecha.</div>`;
+      wireFilter(box,'tr[data-g]');
+    }
+  }catch(e){console.error(e);}
+
+  /* ===================== RITMOS ===================== */
+  try{
+    const box=lesson('rit',{
+      what:'Ritmo é <b>como o som se organiza no tempo</b>. No violão, a <b>batida</b> (ou o dedilhado) é a mão direita fazendo o papel da bateria: um desenho que se repete a cada compasso. Pra tocar qualquer batida você só precisa de três coisas: o <b>pulso</b>, a <b>contagem</b> e a <b>mão que não para</b>.',
+      steps:[
+        ['Pulso e andamento',`O <b>pulso</b> é a batida que você marca com o pé. O <b>andamento</b> é a velocidade desse pulso em <b>bpm</b> (batidas por minuto): 60 bpm = 1 por segundo; balada ~70, pop ~100, samba ~100 contado em 2.`],
+        ['Compasso',`O compasso agrupa os pulsos e diz onde cai o <b>tempo forte</b> (o 1):
+          <ul><li><b>4/4</b>: 1 2 3 4. A maioria do pop, rock, sertanejo.</li><li><b>3/4</b>: 1 2 3. Valsa, guarânia.</li><li><b>2/4</b>: 1 2. Marcha, samba, baião, xote.</li><li><b>6/8</b>: dois grupos de três (<b>1</b> 2 3 <b>4</b> 5 6). Baladas de rock, folk.</li></ul>`],
+        ['Subdivisão: o "1 e 2 e"',`Cada tempo pode ser dividido. Em <b>colcheias</b> conta-se "<b>1</b> e <b>2</b> e <b>3</b> e <b>4</b> e" (2 por tempo). Em <b>semicolcheias</b>, 4 por tempo ("<b>1</b> e & a"). A grade da batida mostra exatamente essas casinhas: os números são os tempos, os "&" estão entre eles.`],
+        ['Como ler a grade',`<ul><li><b>↓</b> batida pra baixo · <b>↑</b> pra cima</li><li><b>✕</b> abafada (a mão bate e cala as cordas: faz a caixa da bateria)</li><li><b>1</b> / <b>5</b>: baixo na fundamental / na 5ª (polegar)</li><li><b>i m a</b>: dedos nas cordas 3, 2 e 1 (dedilhado)</li><li>casinha vazia: a mão passa <b>sem tocar</b></li></ul>`],
+        ['A mão que não para',`O segredo: a mão direita <b>sobe e desce o tempo todo</b>, como um pêndulo, no ritmo da subdivisão. ↓ cai sempre nos números, ↑ sempre nos "e". Quando a grade tem pausa, a mão continua o movimento e só <b>não encosta</b> nas cordas. Assim você nunca perde o tempo.`],
+        ['Acento e síncope',`O <b>acento</b> é a batida mais forte (no rock, a abafada no 2 e no 4). A <b>síncope</b> acontece quando o acento cai <b>fora do tempo</b>, no "e": é o balanço do samba, do reggae e do funk. Comece pelas batidas básicas antes das sincopadas.`],
+        ['Como estudar',`Ligue o <b>metrônomo</b> num andamento em que você não erra (60 bpm é ótimo), conte em voz alta e repita até sair sem pensar. Só depois suba 5 bpm. Troque de acorde sem parar a mão: errar a nota é melhor que perder o tempo.`]],
+      table:'Todas as batidas',
+      go:[['Batidas','bat'],['Metrônomo','met']]
+    });
+    if(box){
+      const RL=(()=>{const m={}; [['Básico',[0,1,2,3,10]],['Intermediário',[4,9,8,7]],['Avançado',[5,6,11]]].forEach(([,l],gi)=>l.forEach(i=>m[i]=gi)); return m;})();
+      const rows=RHY.map((p,i)=>`<tr data-g="${RL[i]??2}" data-q="${esc_(plain(p.n+' '+p.sig+' '+p.ref))}"><td><b>${p.n}</b><div class="hint" style="font-size:12px">${p.ref}</div></td><td>${p.sig}</td><td>${p.bpm}</td><td><button class="play sm" data-lrt="${i}">Abrir →</button></td></tr>`).join('');
+      box.innerHTML=`${filterBar(['Básico','Intermediário','Avançado'],'Buscar: samba, 6/8, rock…')}<div class="tblwrap"><table class="lt-t"><tr><th>Batida</th><th>Compasso</th><th>bpm</th><th></th></tr>${rows}</table></div><div class="lt-empty hint" style="display:none">Nada encontrado.</div>`;
+      box.querySelectorAll('[data-lrt]').forEach(b=>b.onclick=()=>{goView('rit','bat'); const x=document.querySelector(`#rit-types [data-ri="${b.dataset.lrt}"]`); if(x) x.click(); const n=id('rit-name'); if(n) setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'center'}),60);});
+      wireFilter(box,'tr[data-g]');
+    }
+  }catch(e){console.error(e);}
+
+  /* ===================== VIOLÃO ===================== */
+  try{
+    lesson('vio',{
+      what:'Esta aba é um <b>violão de mentira</b>: você põe os dedos nas casas e o app diz que acorde saiu. Antes, vale entender como o braço funciona, porque tudo no app (diagramas, escalas, formas) usa essa mesma "planta".',
+      steps:[
+        ['As 6 cordas e a afinação',`Da mais grossa (de cima, <b>6ª corda</b>) pra mais fina (<b>1ª corda</b>): <b>E A D G B E</b> (Mi Lá Ré Sol Si Mi). Decore como "<b>E</b>u <b>A</b>mo <b>D</b>oce <b>G</b>elado <b>B</b>em <b>E</b>stalado". A 6ª e a 1ª são Mi, a duas oitavas de distância.`],
+        ['Casas, trastes e semitons',`Os trastes (as barrinhas de metal) dividem o braço em <b>casas</b>. Cada casa sobe <b>1 semitom</b>: 5ª corda solta = A, casa 1 = A♯/B♭, casa 2 = B, casa 3 = C… Na <b>casa 12</b> as notas se repetem uma oitava acima (por isso as bolinhas duplas).`],
+        ['Como ler um diagrama',`As linhas verticais (ou horizontais, no braço deitado) são as cordas; os números são <b>as casas</b> (ou os dedos). <b>○</b> = corda solta (toca sem apertar), <b>✕</b> = corda abafada (não toca). O ponto vermelho marca a <b>fundamental</b>, a nota que dá nome ao acorde.`],
+        ['Os dedos',`Mão que aperta: <b>1</b> indicador, <b>2</b> médio, <b>3</b> anelar, <b>4</b> mínimo. Mão que toca: <b>p</b> polegar (cordas graves), <b>i m a</b> indicador, médio, anelar (cordas agudas). Aperte perto do traste, com a ponta do dedo, sem encostar nas cordas vizinhas.`],
+        ['Pestana e formas móveis',`Na <b>pestana</b> o dedo 1 deita e aperta todas as cordas de uma casa, fazendo o papel do capotraste. Assim as formas de <b>E</b> e de <b>A</b> viram <b>móveis</b>: a mesma forma, em outra casa, dá outro acorde (forma de E na casa 3 = G; forma de A na casa 3 = C).`],
+        ['Inversões e CAGED',`O mesmo acorde pode ser tocado em vários lugares. <b>Inversões</b> trocam qual nota fica embaixo (C, C/E, C/G). O <b>sistema CAGED</b> mostra as 5 formas abertas (C A G E D) emendadas pelo braço todo: com elas você acha qualquer acorde em qualquer região.`]],
+      go:[['Montar no braço','pratica']]
+    });
+  }catch(e){console.error(e);}
+
+  /* ===================== DESCOBRIR O TOM ===================== */
+  try{
+    lesson('cant',{
+      what:'Uma ferramenta pra <b>achar o tom de uma música de ouvido</b>: você canta ou assobia, o app reconhece as notas e compara com todas as escalas pra dizer qual tom combina melhor. Daí ele já mostra o campo harmônico e as escalas pra tocar junto.',
+      steps:[
+        ['Como funciona',`O microfone capta a <b>altura</b> de cada nota que você canta. O app conta quanto tempo cada uma das 12 notas apareceu e compara esse "perfil" com o de cada tom maior e menor. A nota onde a melodia <b>repousa</b> (normalmente o fim das frases) pesa mais: é a candidata a tônica.`],
+        ['Como cantar pra dar certo',`<ul><li>Cante uns <b>20 segundos</b>, de preferência o refrão e o fim de uma frase.</li><li>Uma nota por vez, sem vibrato exagerado; "lá-lá-lá" ou assobio funcionam bem.</li><li>Ambiente silencioso, sem música tocando ao fundo.</li><li>Não precisa afinar perfeito: o app arredonda pra nota mais próxima.</li></ul>`],
+        ['Lendo o resultado',`O app mostra o <b>tom mais provável</b> e alternativas. Se aparecerem um maior e o <b>relativo menor</b> (C e Am), os dois têm as mesmas notas: decida pelo clima (alegre ou triste) ou pela nota onde a música termina.`],
+        ['E agora?',`Abra o <b>campo harmônico</b> do tom pra achar os acordes (comece testando I, IV, V e vi) e use a <b>escala</b> sugerida pra solar por cima. Se nada encaixar, a música pode modular ou usar um modo (dórico, mixolídio).`]],
+      go:[['Começar a ouvir','pratica']]
+    });
+  }catch(e){console.error(e);}
+
+  /* ===================== OUVIDO ===================== */
+  try{
+    lesson('ouv',{
+      what:'Treinar o ouvido é aprender a <b>reconhecer pelo som</b> o que você já conhece pela teoria: a distância entre duas notas, o tipo de acorde, a escala, o grau dentro do tom. É o que permite tirar músicas de ouvido e improvisar sem ficar olhando pro braço.',
+      steps:[
+        ['Intervalos',`A base de tudo: a distância entre duas notas. Associe cada intervalo ao começo de uma música conhecida (a tabela de referências fica no fim desta aba). Comece por <b>3ª maior, 4ª, 5ª e 8ª</b>, que são os mais fáceis de diferenciar.`],
+        ['Acordes',`Primeiro <b>maior × menor</b> (alegre × triste). Depois as tétrades: <b>7M</b> (sonhador), <b>7</b> (tenso, pede resolução), <b>m7</b> (menor suave), <b>dim</b> (suspense). Ouça a 3ª e a 7ª: são elas que dão o caráter.`],
+        ['Escalas',`Compare cada escala com a maior: o que mudou? Menor = 3ª baixa; dórico = menor com a 6ª "clara"; mixolídio = maior com a 7ª baixa; frígio = o meio-tom sombrio logo no começo.`],
+        ['Graus do campo',`O passo que mais ajuda a tirar música: ouvir <b>qual grau</b> o acorde ocupa no tom (I, IV, V, vi…). Pense na tônica como "casa" e sinta se o acorde descansa (tônica), se afasta (subdominante) ou puxa de volta (dominante).`],
+        ['Como treinar',`<ul><li><b>10 minutos por dia</b> rendem mais que uma hora por semana.</li><li><b>Cante</b> a resposta antes de clicar: cantar fixa o som.</li><li>Fique no <b>Básico</b> até acertar 8 em 10, depois suba de nível.</li><li>Use "Ouvir de novo" quantas vezes precisar.</li></ul>`]],
+      go:[['Começar o treino','pratica']]
+    });
+  }catch(e){console.error(e);}
+})();
+</script>
+<script>
 /* ---------- Aba Acordes: filtros pra tela não ficar poluída ---------- */
 (function(){
   const P=document.getElementById('p-dic'); if(!P) return;
@@ -4034,9 +4354,9 @@ try{render();}catch(e){console.error(e);}
   const h3Before=el=>{let p=el&&el.previousElementSibling; return p&&p.tagName==='H3'?p:null;};
   const box=document.querySelector('#p-dic .boardbox'), info=document.getElementById('dic-name')&&document.getElementById('dic-name').closest('.card');
   const pl=document.getElementById('pl-dic'), lp=document.getElementById('lp'), mk=document.getElementById('dic-mk')&&document.getElementById('dic-mk').closest('details');
-  const SEC={acorde:[h3Before(box),box,info],prog:[h3Before(pl),pl],loop:[h3Before(lp),lp],mk:[mk]};
-  const VIEWS=[['acorde','Acorde no braço'],['prog','Progressões'],['loop','Looper'],['mk','Monte seu acorde'],['tudo','Tudo']];
-  let view=ls('vd-dview')||'acorde'; if(!VIEWS.some(v=>v[0]===view)) view='acorde';
+  const SEC={entenda:[document.getElementById('les-dic')],acorde:[h3Before(box),box,info],prog:[h3Before(pl),pl],loop:[h3Before(lp),lp],mk:[mk]};
+  const VIEWS=[['entenda','<i class=lc-lightbulb></i> Entenda'],['acorde','Acorde no braço'],['prog','Progressões'],['loop','Looper'],['mk','Monte seu acorde'],['tudo','Tudo']];
+  let view=ls('vd-les1')?(ls('vd-dview')||'entenda'):'entenda'; if(!VIEWS.some(v=>v[0]===view)) view='entenda';
   if(mk) mk.open=true;
   const bar=document.createElement('div'); bar.id='dic-view'; bar.className='card'; bar.style.cssText='margin:12px 0 4px;padding:10px 12px;gap:4px';
   bar.innerHTML=`<div class="hint" style="font-weight:700">Ver</div><div class="chips" style="margin:0">${VIEWS.map(([k,l])=>`<button class="chipb" data-dv="${k}">${l}</button>`).join('')}</div>`;
@@ -4076,21 +4396,27 @@ try{render();}catch(e){console.error(e);}
   const wH=el=>[h3B(el),el];
   const range=(tab,startFn,stopFn)=>{const P=id('p-'+tab), out=[]; if(!P) return out; let on=false; [...P.children].forEach(c=>{if(stopFn&&stopFn(c)) on=false; if(startFn(c)){on=true; const h=h3B(c); if(h&&!out.includes(h)) out.push(h);} if(on) out.push(c);}); return out;};
   const isMet=c=>c.tagName==='H2'&&/Metr/.test(c.textContent);
+  const LES=tab=>['entenda','<i class=lc-lightbulb></i> Entenda',()=>[id('les-'+tab)]];
+  /* abas sem visões próprias: "Entenda" e "Praticar" (o resto do painel) */
+  const REST=tab=>()=>{const P=id('p-'+tab); return P?[...P.children].filter(c=>c.tagName!=='H2'&&!c.classList.contains('lead')&&!c.classList.contains('les')&&!c.classList.contains('viewbar')):[];};
   const CFG={
-    campo:{def:'braco',v:[
+    vio:{def:'entenda',v:[LES('vio'),['pratica','<i class=lc-guitar></i> Montar no braço',REST('vio')]]},
+    cant:{def:'entenda',v:[LES('cant'),['pratica','<i class=lc-mic></i> Ouvir e descobrir',REST('cant')]]},
+    ouv:{def:'entenda',v:[LES('ouv'),['pratica','<i class=lc-headphones></i> Treinar',REST('ouv')]]},
+    campo:{def:'entenda',v:[LES('campo'),
       ['braco','Acordes no braço',()=>[id('campo-info'),id('f-campo'),$('#p-campo .boardbox'),...wH(id('cards-campo'))]],
       ['prog','<i class=lc-list-music></i> Progressões',()=>{const c=id('prog-mode')&&id('prog-mode').closest('.controls'); return [h3B(c),c,id('solo-hint'),id('prog-campo'),...wH(id('pl-campo'))];}],
       ['build','<i class=lc-wrench></i> Monte a sua',()=>wH(id('campo-build'))],
       ['extra','<i class=lc-door-open></i> Além do campo',()=>[id('campo-extra-w')]]]},
-    esc:{def:'escala',v:[
+    esc:{def:'entenda',v:[LES('esc'),
       ['escala','<i class=lc-guitar></i> Escala no braço',()=>[id('esc-name')&&id('esc-name').closest('.card'),$('#p-esc .boardbox')]],
       ['solo','<i class=lc-music></i> Solos',()=>[...wH(id('esc-prog')),id('esc-solo')]],
       ['prog','<i class=lc-list-music></i> Progressões',()=>{const p=id('pl-esc'); return [p&&p.previousElementSibling,p];}],
       ['treino','<i class=lc-library></i> Melodias e diminutos',()=>[id('esc-mel-w'),id('esc-dim-w')]]]},
-    tons:{def:'cq',v:[
+    tons:{def:'entenda',v:[LES('tons'),
       ['cq','<i class=lc-compass></i> Ciclo das quintas',()=>{const ci=id('cq-info'); return [id('t-cq'),id('cq')&&id('cq').closest('.boardbox'),ci,ci&&ci.nextElementSibling];}],
       ['bl','<i class=lc-guitar></i> Blues de 12 compassos',()=>{const h=id('t-bl'); return [h,h&&h.nextElementSibling,id('bl')];}]]},
-    rit:{def:'bat',v:[
+    rit:{def:'entenda',v:[LES('rit'),
       ['bat','<i class=lc-drum></i> Batidas',()=>range('rit',c=>c.id==='rit-types',isMet)],
       ['met','<i class=lc-timer></i> Metrônomo',()=>range('rit',isMet)]]}
   };
@@ -4111,14 +4437,16 @@ try{render();}catch(e){console.error(e);}
       S[tab].cur=v; if(save) ls('vd-v-'+tab,v);
     };
     S[tab]={secs,set,cur:null};
-    let v=ls('vd-v-'+tab)||cfg.def; if(v!=='tudo'&&!secs.some(s=>s[0]===v)) v=cfg.def;
+    let v=ls('vd-les1')?(ls('vd-v-'+tab)||cfg.def):cfg.def; if(v!=='tudo'&&!secs.some(s=>s[0]===v)) v=cfg.def;
     bar.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>set(b.dataset.vw,true));
     set(v);
   }catch(e){console.error(e);} });
+  ls('vd-les1','1');
   /* a trilha de estudo abre a visão certa antes de rolar até o assunto */
   document.addEventListener('click',e=>{
     const b=e.target.closest&&e.target.closest('[data-trail]'); if(!b) return;
-    const [tab,tid]=b.dataset.trail.split('|'), s=S[tab]; if(!s||!tid) return; const el=id(tid); if(!el) return;
+    const [tab,tid]=b.dataset.trail.split('|'), s=S[tab]; if(!s) return;
+    if(!tid){ if(s.cur==='entenda'&&s.secs[1]) s.set(s.secs[1][0],true); return; } const el=id(tid); if(!el) return;
     const sec=s.secs.find(([,,els])=>els.some(x=>x===el||x.contains(el))); if(sec&&s.cur!=='tudo'&&s.cur!==sec[0]) s.set(sec[0],true);
   });
   window.VD_VW=S;

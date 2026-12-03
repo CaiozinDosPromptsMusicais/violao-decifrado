@@ -2475,7 +2475,7 @@ function renderLooper(){
        <div class="hint" style="font-size:13px;margin:2px 0 6px">Digite a cifra, aperte <b>Gerar</b> e arraste pro relógio (ou toque nela).</div>
        <div class="lp-cin"><input id="lp-cin" type="text" value="${String(LP.ctxt).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" placeholder="Ex.: D7, F#m7(b5), Bb7M, G7(13), C/E" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="play" id="lp-cgo">Gerar</button></div>
        ${LP.cerr?`<div class="lp-cerr"><i class=lc-triangle-alert></i> ${LP.cerr}</div>`:''}
-       ${LP.cprev?(()=>{const c=lpCusChord(F,Object.assign({},LP.cprev,{id:'prev'})); return c?`<button class="lp-cprev" id="lp-cprev" title="Arraste pro relógio ou toque pra colocar"><span class="lp-grip" aria-hidden="true">⠿</span><span class="dg">${chordSVG(c.shape,c.root)}</span><span class="tx"><b>${c.name}</b><small>${c.rn} em ${F.rn} ${k?'menor':'maior'} · notas ${c.tones.map(t=>c.sp[t]||NAMES[t]).join(' ')}</small><small class="go">Arraste pro relógio ou toque pra colocar</small></span></button>`:'';})():''}
+       ${LP.cprev?(()=>{const c=lpCusChord(F,Object.assign({},LP.cprev,{id:'prev'})); return c?`<button class="lp-cprev" id="lp-cprev" title="Arraste pro relógio ou toque pra colocar"><span class="lp-grip" aria-hidden="true">⠿</span><span class="dg">${chordSVG(c.shape,c.root)}</span><span class="tx"><b>${c.name}</b><small>${c.rn} em ${F.rn} ${k?'menor':'maior'} · notas ${c.tones.map(t=>c.sp[t]||NAMES[t]).join(' ')}</small>${c.noBass?`<small style="color:var(--root)">Não achei forma tocável desse acorde com ${c.noBass} no baixo. Ficou sem o baixo.</small>`:''}<small class="go">Arraste pro relógio ou toque pra colocar</small></span></button>`:'';})():''}
        ${LP.cus.length?`<div class="lp-clist">${F.chords.filter(c=>c.cus).map(c=>`<span class="chipb">${c.name}<button data-cdel="${c.cus}" aria-label="Tirar ${c.name}">×</button></span>`).join('')}</div>`:''}
      </div>
    </div>
@@ -2595,7 +2595,7 @@ function lpCusChord(F,u){
   const tp=F.scale[0], d=(u.root-tp+12)%12, ROM=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'], minor=T[2].includes(3)&&!T[2].includes(4);
   let rn=minor?ROM[d].toLowerCase():ROM[d]; rn=(rn+(minor?T[1].replace(/^m/,''):T[1])).replace('dim','°');
   const c=mkChord(u.rootNm,u.root,u.type,{rn,fn:'Acorde seu',cus:u.id,key:'c:'+u.id,feel:'Acorde que você digitou'});
-  if(u.bass!==null&&u.bass!==undefined&&u.bass!==u.root){const PS=window.VD_PL&&VD_PL.plSlash, sh=PS?PS(T,u.root,(u.bass-u.root+12)%12):null; if(sh) c.shape=sh; c.name+='/'+u.bassNm; c.rn+='/'+u.bassNm; c.bass=u.bass;}
+  if(u.bass!==null&&u.bass!==undefined&&u.bass!==u.root){const PS=window.VD_PL&&VD_PL.plSlash, sh=PS?PS(T,u.root,(u.bass-u.root+12)%12):null; if(sh){c.shape=sh; c.name+='/'+u.bassNm; c.rn+='/'+u.bassNm; c.bass=u.bass;} else c.noBass=u.bassNm;}
   return c;
 }
 /* muda a lista de acordes da roda mantendo o loop: cada acorde tem uma chave (f0…, e:iv, c:id) */
@@ -2901,15 +2901,17 @@ document.addEventListener('click',e=>{
 });
 /* procura formas tocáveis no braço: fundamental no baixo (6ª, 5ª ou 4ª corda), todas as notas que dão a cara do acorde,
    até 4 dedos (pestana conta como 1), abertura de no máximo 4 casas. A 5ª justa pode ficar de fora nos acordes de 4+ notas. */
-function chordVoicings(pc,ints,lbl){
+function chordVoicings(pc,ints,lbl,bp,MS){
+  MS=MS||3; /* MS = abertura máxima (casas entre o dedo mais baixo e o mais alto) */
+  if(bp===undefined||bp===null) bp=pc; /* bp = nota do baixo (acorde com barra: B9/A tem A no baixo) */
   const pcs=[...new Set(ints.map(v=>(pc+v)%12))], opt=new Set();
   if(ints.length>=4&&ints.includes(7)&&ivLab(lbl,ints,7)==='5') opt.add((pc+7)%12);
   const req=pcs.filter(x=>!opt.has(x)), minN=ints.length<=2?2:3, best={};
   for(let s=0;s<=2;s++) for(let f0=0;f0<=14;f0++){
-    if((OPEN[s]+f0)%12!==pc) continue; const bm=OPEN_MIDI[s]+f0;
-    const los=f0===0?[1]:[]; for(let lo=Math.max(1,f0-3);f0>0&&lo<=f0;lo++) los.push(lo);
+    if((OPEN[s]+f0)%12!==bp) continue; const bm=OPEN_MIDI[s]+f0;
+    const los=f0===0?[1]:[]; for(let lo=Math.max(1,f0-MS);f0>0&&lo<=f0;lo++) los.push(lo);
     for(const lo of los){
-      const opts=[]; for(let i=s+1;i<6;i++){const o=[null]; for(let f=0;f<=lo+3;f++){ if(f>0&&f<lo) continue; if(pcs.includes((OPEN[i]+f)%12)&&OPEN_MIDI[i]+f>bm) o.push(f);} opts.push(o);}
+      const opts=[]; for(let i=s+1;i<6;i++){const o=[null]; for(let f=0;f<=lo+MS;f++){ if(f>0&&f<lo) continue; {const q=(OPEN[i]+f)%12; if((pcs.includes(q)||q===bp)&&OPEN_MIDI[i]+f>bm) o.push(f);}} opts.push(o);}
       const cur=Array(6).fill(null); cur[s]=f0;
       const ev=()=>{
         const snd=cur.map((f,i)=>[f,i]).filter(([f])=>f!==null); if(snd.length<minN) return;
@@ -2917,7 +2919,7 @@ function chordVoicings(pc,ints,lbl){
         const top=snd[snd.length-1][1]; let inner=0, innerBad=false; for(let i=s+1;i<top;i++) if(cur[i]===null){inner++; if(i!==s+1) innerBad=true;}
         if(inner>1||innerBad) return;
         const fr=snd.filter(([f])=>f>0); let fingers=fr.length, span=0;
-        if(fr.length){const fs=fr.map(([f])=>f), mn=Math.min(...fs), mx=Math.max(...fs); span=mx-mn; if(span>3) return;
+        if(fr.length){const fs=fr.map(([f])=>f), mn=Math.min(...fs), mx=Math.max(...fs); span=mx-mn; if(span>MS) return;
           const at0=fr.filter(([f])=>f===mn).map(([,i])=>i);
           if(at0.length>=2){const a=Math.min(...at0), b=Math.max(...at0); let ok=true; for(let i=a;i<=b;i++) if(cur[i]===0) ok=false; if(ok) fingers=1+fr.filter(([f])=>f>mn).length;}}
         if(fingers>4) return;
@@ -3579,14 +3581,18 @@ function plSlash(T,r,bi){
   for(const [k,o] of Object.entries(T[3])) cands.push(shapeFor(r,k,o));
   const ok=s=>{const ns=s.map((f,i)=>f===null?null:OPEN_MIDI[i]+f).filter(v=>v!==null); if(ns.length<3) return false;
     if(Math.min(...ns)%12!==bp) return false; const pcs=new Set(ns.map(m=>m%12)); if(!pcs.has(r)) return false;
-    if(third!==undefined&&!pcs.has((r+third)%12)) return false; for(const p of pcs) if(p!==bp&&!T[2].some(x=>(r+x)%12===p)) return false;
+    if(third!==undefined&&!pcs.has((r+third)%12)) return false; if(!T[2].every(x=>pcs.has((r+x)%12)||(x===7&&T[2].length>=4&&ivLab(T[0],T[2],7)==="5"))) return false; for(const p of pcs) if(p!==bp&&!T[2].some(x=>(r+x)%12===p)) return false;
     const pr=s.filter(f=>f!==null&&f>0); return !pr.length||Math.max(...pr)-Math.min(...pr)<=3;};
   for(const sh of cands){
     const b=sh.findIndex(f=>f!==null);
     for(let s=b-1;s>=Math.max(0,b-2);s--) for(let f=0;f<=15;f++){ if((OPEN[s]+f)%12!==bp) continue; const t=sh.slice(); t[s]=f; if(ok(t)) return t; }
     const t=sh.slice(); for(let i=b;i<5;i++){ t[i]=null; if(ok(t)) return t; }
   }
-  return null;
+  /* nenhuma forma pronta serve: procura no braço uma forma com essa nota no baixo e todas as notas do acorde em cima */
+  const lowF=v=>{const p=v.sh.filter(x=>x!==null&&x>0); return p.length?Math.min(...p):0;};
+  let V=chordVoicings(r,T[2],T[0],bp).sort((a,b)=>b.sc-a.sc||lowF(a)-lowF(b));
+  if(!V.length) V=chordVoicings(r,T[2],T[0],bp,4).sort((a,b)=>b.sc-a.sc||lowF(a)-lowF(b)); /* último recurso: abre 1 casa a mais */
+  return V.length?V[0].sh:null;
 }
 /* monta os acordes de uma progressão num tom: tn = nome da tônica, pc = classe, col 0 tríades · 1 como escrito · 2 tétrades */
 function plBuild(p,tn,pc,col,sc7,scale){

@@ -30,9 +30,9 @@ O conteúdo segue uma trilha de estudo em três níveis (🌱 iniciante, 🌿 in
 
 ## 🚀 Como usar
 
-1. Baixe o projeto: botão **Code → Download ZIP** no GitHub, ou `git clone`.
-2. Abra o arquivo `index.html` em um navegador moderno (Chrome, Edge, Firefox ou Safari).
-3. Pronto. Não há instalação, build nem dependências.
+1. Acesse o site: **https://caiozindospromptsmusicais.github.io/violao-decifrado/**
+2. Funciona em qualquer navegador moderno (Chrome, Edge, Firefox ou Safari), no computador e no celular.
+3. Pronto. Não há instalação nem cadastro.
 
 > Na aba **Descobrir o tom**, o navegador vai pedir permissão para usar o microfone.
 
@@ -46,3 +46,9 @@ O conteúdo segue uma trilha de estudo em três níveis (🌱 iniciante, 🌿 in
 - **Teoria musical modelada em código**: acordes, escalas e campos harmônicos são calculados a partir de intervalos, não de tabelas fixas, então funcionam em qualquer um dos 12 tons e com a grafia correta (♯ ou ♭) de cada tonalidade.
 - **localStorage** para guardar o progresso na trilha de estudo e o recorde do treino de ouvido.
 - **Layout responsivo**, que funciona no celular e no computador.
+
+## ©️ Licença
+
+© 2026 CaiozinDosPromptsMusicais. **Todos os direitos reservados.**
+
+O código está visível aqui, mas **não é livre**: é proibido copiar, modificar, redistribuir, republicar ou usar este projeto (ou partes dele) em outros sites, apps ou produtos sem autorização por escrito do autor. Usar o site para estudar é livre e gratuito. Detalhes no arquivo [LICENSE](LICENSE).
